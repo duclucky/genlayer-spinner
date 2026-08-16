@@ -1,22 +1,22 @@
-# GenLayer Minimalist Matte Titanium 3D Animated Spinner
+# GenLayer Iconic Narrative Motion Suite Spinner
 
-[![Minimalist Design](https://img.shields.io/badge/Design-Minimalist%20Monochrome%20Matte-white)](#minimalist)
-[![No Gradient](https://img.shields.io/badge/Style-Zero%20Gradient%20%7C%20High%20Contrast-black)](#style)
-[![3D Mesh](https://img.shields.io/badge/3D-Three.js%20WebGL%20%2B%20CSS%203D-silver)](#3d-mesh)
+[![Iconic Narrative](https://img.shields.io/badge/Concept-The%20Consensus%20Weaver-emerald)](#concept)
+[![Unmistakably GenLayer](https://img.shields.io/badge/Identity-100%25%20GenLayer%20Storytelling-white)](#identity)
+[![Format](https://img.shields.io/badge/Format-SVG%20%7C%20CSS%20%7C%20React%20%7C%20Lottie-blueviolet)](#format)
 [![60FPS](https://img.shields.io/badge/Performance-60FPS%20GPU--Accelerated-brightgreen)](#performance)
 
-> An authentic, sleek, minimalist animated loading spinner built directly from the **Authentic GenLayer Emblem Logo** (in Matte Titanium Silver & Stark Monochrome White) for modern dark-mode interfaces.
+> An original, highly iconic loading animation designed specifically for **GenLayer**, telling the story of **Web Evidence**, **LLM Prompt Execution**, and **Equivalence Finality** through conceptual motion art.
 
 ---
 
-## 🎨 Minimalist Aesthetic Principles
+## 🌟 3 Iconic Narrative Motion Concepts
 
-1. **Zero Cheesy Gradients**
-   - High-contrast pure Matte Black (`#09090B`), Stark White (`#FFFFFF`), Platinum Silver (`#E4E4E7`), and Zinc (`#27272A`).
-2. **WebGL Extruded Matte Titanium 3D Mesh**
-   - Real 3D Extruded Geometry with metallic titanium shading, specular studio lighting, and smooth Y-axis rotation.
-3. **Pure CSS 3D Layer Matrix**
-   - 6 stacked Z-layers spaced along `translateZ(-6px)` to `translateZ(4px)` creating physical volumetric thickness with zero external dependencies.
+1. **The Consensus Weaver (Flagship Recommendation)**
+   - 3 dynamic light ribbons (Web Evidence, LLM Prompt, Validator Consensus) weave together in a 3D Möbius orbit to continuously crystallize the GenLayer emblem with finality flash ripples.
+2. **The Semantic Prism**
+   - Unstructured Web light rays enter the top of the GenLayer emblem prism, refract through validator nodes, and converge into pure on-chain truth.
+3. **The Intelligent Eclipse**
+   - Interlocking 3D geometric crescents orbit across planes, aligning into a total GenLayer emblem eclipse at equivalence agreement.
 
 ---
 
@@ -25,7 +25,8 @@
 ```tsx
 import { GenLayerSpinner } from './GenLayerSpinner';
 
-<GenLayerSpinner size={36} color="white" />
+// Flagship Consensus Weaver
+<GenLayerSpinner size={40} variant="weaver" />
 ```
 
 ---

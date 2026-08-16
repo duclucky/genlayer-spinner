@@ -1,54 +1,50 @@
 /* ==========================================================================
-   GenLayer Minimalist Matte Titanium & Monochrome CSS Suite
-   Clean Geometry, High-Contrast Black/White/Silver, Zero Gradient
+   GenLayer Iconic Narrative Motion Suite
+   The Consensus Weaver, The Semantic Prism & The Intelligent Eclipse
    ========================================================================== */
 
-/* 1. Continuous 360 Degree Rotation */
-@keyframes spinClockwise {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+/* 1. Consensus Weaver: 3 Ribbon Strands Weaving */
+@keyframes weaveOrbit1 {
+  0% { transform: rotate(0deg) scale(1); stroke-dashoffset: 0; }
+  50% { transform: rotate(180deg) scale(1.08); stroke-dashoffset: -120; }
+  100% { transform: rotate(360deg) scale(1); stroke-dashoffset: -240; }
 }
 
-/* 2. Minimalist Rhythmic Pulse */
-@keyframes pulseMono {
-  0%, 100% { transform: scale(0.94); opacity: 0.9; }
-  50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4)); }
+@keyframes weaveOrbit2 {
+  0% { transform: rotate(120deg) scale(1.05); }
+  50% { transform: rotate(300deg) scale(0.95); }
+  100% { transform: rotate(480deg) scale(1.05); }
 }
 
-/* 3. CSS 3D Layer Matrix Rotation */
-@keyframes rotate3DMatrix {
-  0% { transform: rotateX(20deg) rotateY(0deg); }
-  50% { transform: rotateX(-15deg) rotateY(180deg); }
-  100% { transform: rotateX(20deg) rotateY(360deg); }
+/* 2. Emblem Finality Flash Ripple */
+@keyframes finalityFlash {
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.95)); }
+}
+
+/* 3. Eclipse Overlap Alignment */
+@keyframes eclipseAlign {
+  0%, 100% { transform: rotate(-25deg) scale(0.9); opacity: 0.5; }
+  50% { transform: rotate(0deg) scale(1.05); opacity: 1; filter: drop-shadow(0 0 12px #FFFFFF); }
 }
 
 /* --- Animation Classes --- */
-.anim-orbit-mono {
+.anim-weave-1 {
   transform-origin: 50px 50px !important;
-  animation: spinClockwise 1.3s linear infinite !important;
-  stroke-dasharray: 190 70;
+  animation: weaveOrbit1 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
 
-.anim-pulse-mono {
+.anim-weave-2 {
   transform-origin: 50px 50px !important;
-  animation: pulseMono 1.6s ease-in-out infinite !important;
+  animation: weaveOrbit2 2.8s ease-in-out infinite !important;
 }
 
-/* --- Pure CSS 3D Volumetric Extrusion Matrix --- */
-.css-3d-viewport {
-  perspective: 800px;
-  transform-style: preserve-3d;
+.anim-emblem-flash {
+  transform-origin: 50px 50px !important;
+  animation: finalityFlash 1.8s ease-in-out infinite !important;
 }
 
-.css-3d-object {
-  transform-style: preserve-3d;
-  animation: rotate3DMatrix 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
-  will-change: transform;
+.anim-eclipse {
+  transform-origin: 50px 50px !important;
+  animation: eclipseAlign 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
-
-.layer-m-1 { transform: translateZ(-6px) scale(0.97); fill: #18181B; }
-.layer-m-2 { transform: translateZ(-4px) scale(0.98); fill: #27272A; }
-.layer-m-3 { transform: translateZ(-2px) scale(0.99); fill: #52525B; }
-.layer-m-4 { transform: translateZ(0px) scale(1); fill: #A1A1AA; }
-.layer-m-5 { transform: translateZ(2px) scale(1.01); fill: #E4E4E7; }
-.layer-m-6 { transform: translateZ(4px) scale(1.02); fill: #FFFFFF; }
