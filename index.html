@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official GenLayer Logo Animated Spinner (3D Vertical Y-Spin Core)</title>
+  <title>Official GenLayer Logo Spinner (White & Black Modes)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,7 +28,8 @@
       0% { stroke-dashoffset: 400; }
       100% { stroke-dashoffset: 0; }
     }
-    @keyframes centerDiamondYSpin {
+    /* Black Mode (Nền Đen - Logo Trắng Glow) */
+    @keyframes centerDiamondYSpinDark {
       0%, 35% {
         transform: perspective(600px) rotateY(0deg) scale(0.96);
         opacity: 0.85;
@@ -47,9 +48,29 @@
         opacity: 0.85;
       }
     }
+    /* White Mode (Nền Trắng - Logo Đen Shadow) */
+    @keyframes centerDiamondYSpinLight {
+      0%, 35% {
+        transform: perspective(600px) rotateY(0deg) scale(0.96);
+        opacity: 0.85;
+      }
+      55% {
+        transform: perspective(600px) rotateY(180deg) scale(1.2);
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
+      }
+      70% {
+        transform: perspective(600px) rotateY(360deg) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: perspective(600px) rotateY(360deg) scale(0.96);
+        opacity: 0.85;
+      }
+    }
     @keyframes wingsPulse {
       0%, 100% { opacity: 0.85; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.01); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
+      50% { opacity: 1; transform: scale(1.01); }
     }
 
     .official-laser {
@@ -61,42 +82,62 @@
       transform-origin: 48.88px 45.96px;
       animation: wingsPulse 2s ease-in-out infinite !important;
     }
-    .official-center-diamond {
+    .official-center-diamond-dark {
       transform-origin: 48.64px 55.7px !important;
       transform-style: preserve-3d !important;
-      animation: centerDiamondYSpin 1.6s ease-in-out infinite !important;
+      animation: centerDiamondYSpinDark 1.6s ease-in-out infinite !important;
+    }
+    .official-center-diamond-light {
+      transform-origin: 48.64px 55.7px !important;
+      transform-style: preserve-3d !important;
+      animation: centerDiamondYSpinLight 1.6s ease-in-out infinite !important;
     }
   </style>
 </head>
-<body class="bg-brand-black text-gray-100 min-h-screen font-sans selection:bg-white selection:text-black">
+<body class="bg-gray-100 dark:bg-brand-black text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen font-sans selection:bg-black dark:selection:bg-white selection:text-white dark:selection:text-black">
 
   <!-- Header -->
-  <header class="border-b border-brand-border bg-brand-black/90 backdrop-blur sticky top-0 z-50">
+  <header class="border-b border-gray-200 dark:border-brand-border bg-white/90 dark:bg-brand-black/90 backdrop-blur sticky top-0 z-50 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
         <!-- Logo Spinner in Header -->
         <div class="w-8 h-8">
           <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-            <g class="official-wings" fill="#FFFFFF">
+            <g class="official-wings dark:inline hidden" fill="#FFFFFF">
               <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
               <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
             </g>
-            <g class="official-center-diamond" fill="#FFFFFF">
+            <g class="official-center-diamond-dark dark:inline hidden" fill="#FFFFFF">
+              <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+            </g>
+            <g class="official-wings dark:hidden inline" fill="#09090B">
+              <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+              <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+            </g>
+            <g class="official-center-diamond-light dark:hidden inline" fill="#09090B">
               <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
             </g>
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-semibold tracking-tight text-white">
+          <h1 class="text-lg font-semibold tracking-tight">
             Official GenLayer Spinner
           </h1>
-          <p class="text-xs text-brand-muted">Vertical Y-Axis 360° Diamond Spin Trigger</p>
+          <p class="text-xs text-gray-500 dark:text-brand-muted">Black Mode & White Mode Edition</p>
         </div>
       </div>
 
-      <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-black bg-white rounded-lg hover:bg-zinc-200 transition">
-        Get Code Assets
-      </a>
+      <div class="flex items-center space-x-4">
+        <!-- Live Light / Dark Mode Toggle Button -->
+        <button id="themeToggleBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-zinc-700 transition flex items-center gap-2 border border-gray-300 dark:border-zinc-700">
+          <span class="dark:hidden">🌙 Chế độ Nền Đen</span>
+          <span class="hidden dark:inline">☀️ Chế độ Nền Trắng</span>
+        </button>
+
+        <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-white dark:text-black bg-black dark:bg-white rounded-lg hover:opacity-90 transition">
+          Get Code Assets
+        </a>
+      </div>
     </div>
   </header>
 
@@ -104,30 +145,30 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Synchronized Y-Axis 360° Spin Trigger
+      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/30 rounded-full">
+        Dual Black & White Modes
       </span>
-      <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Center Core Vertical 3D Spin
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight">
+        Chế độ Nền Đen & Nền Trắng
       </h2>
-      <p class="mt-3 text-sm text-brand-muted">
-        When the laser path trace reaches the center diamond, it triggers a smooth 360° 3D spin along its vertical Y-axis.
+      <p class="mt-3 text-sm text-gray-600 dark:text-brand-muted">
+        Nền Đen với Logo Trắng Tuyết bùng sáng & Nền Trắng với Logo Đen Jet-Black sắc nét.
       </p>
     </div>
 
-    <!-- Main Showcase Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+    <!-- Side-by-Side: Black Mode vs White Mode -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
 
-      <!-- Style 1: Laser Vector Trace + Y-Axis Center Spin (Flagship) -->
-      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
-        <div class="absolute top-3 right-3 bg-zinc-800 text-zinc-300 text-[11px] font-mono px-2.5 py-1 rounded-md border border-zinc-700">
-          Flagship Style 1
+      <!-- 1. CHẾ ĐỘ NỀN ĐEN (Black Mode - Logo Trắng) -->
+      <div class="bg-black rounded-3xl p-8 border border-zinc-800 shadow-2xl flex flex-col items-center relative overflow-hidden text-white">
+        <div class="absolute top-4 right-4 bg-zinc-900 text-zinc-300 text-[11px] font-mono px-3 py-1 rounded-full border border-zinc-800">
+          Chế độ Nền Đen
         </div>
-        <h3 class="text-base font-semibold mb-1 text-white">1. Laser Trace + 3D Y-Spin</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Center diamond spins 360° on Y-axis as laser light hits it.</p>
+        <h3 class="text-lg font-bold mb-1 text-white">1. Black Mode (Logo Trắng)</h3>
+        <p class="text-xs text-zinc-400 mb-8 text-center">Nền Đen Obsidian với Logo Trắng bùng sáng lật xoay 360° theo trục Y.</p>
 
-        <!-- Preview Box -->
-        <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
+        <!-- Preview Box Black Mode -->
+        <div class="w-full h-60 rounded-2xl bg-zinc-950 flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900">
           <div class="w-28 h-28">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
               <!-- Wings Base -->
@@ -136,8 +177,8 @@
                 <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
               </g>
 
-              <!-- 360 Degree Y-Spin Center Core -->
-              <g class="official-center-diamond" fill="#FFFFFF">
+              <!-- 3D Y-Axis Spin Center Diamond Core -->
+              <g class="official-center-diamond-dark" fill="#FFFFFF">
                 <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
               </g>
 
@@ -151,95 +192,58 @@
           </div>
         </div>
 
-        <!-- Scale Preview -->
-        <div class="flex items-center space-x-6 text-xs text-zinc-400">
-          <div class="flex flex-col items-center gap-1">
-            <div class="w-4 h-4">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </svg>
-            </div>
-            <span>16px</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <div class="w-6 h-6">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </svg>
-            </div>
-            <span>24px</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <div class="w-8 h-8">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </svg>
-            </div>
-            <span>32px</span>
-          </div>
+        <div class="text-xs text-zinc-400 font-mono">
+          Nền: #000000 • Logo: #FFFFFF
         </div>
       </div>
 
-      <!-- Style 2: Y-Axis Core Spin Standalone -->
-      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
-        <h3 class="text-base font-semibold mb-1 text-white">2. Standalone 3D Y-Axis Core Spin</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Center core continuously performing 3D vertical Y-spins.</p>
+      <!-- 2. CHẾ ĐỘ NỀN TRẮNG (White Mode - Logo Đen) -->
+      <div class="bg-white rounded-3xl p-8 border border-gray-300 shadow-xl flex flex-col items-center relative overflow-hidden text-gray-900">
+        <div class="absolute top-4 right-4 bg-gray-100 text-gray-700 text-[11px] font-mono px-3 py-1 rounded-full border border-gray-300">
+          Chế độ Nền Trắng
+        </div>
+        <h3 class="text-lg font-bold mb-1 text-black">2. White Mode (Logo Đen)</h3>
+        <p class="text-xs text-gray-500 mb-8 text-center">Nền Trắng với Logo Đen Jet-Black lật xoay 360° theo trục Y sắc nét.</p>
 
-        <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
+        <!-- Preview Box White Mode -->
+        <div class="w-full h-60 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-6 overflow-hidden border border-gray-200">
           <div class="w-28 h-28">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-              <g class="official-wings" fill="#FFFFFF">
+              <!-- Wings Base -->
+              <g class="official-wings" fill="#09090B">
                 <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
               </g>
-              <g class="official-center-diamond" fill="#FFFFFF">
+
+              <!-- 3D Y-Axis Spin Center Diamond Core -->
+              <g class="official-center-diamond-light" fill="#09090B">
                 <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              </g>
+
+              <!-- Laser Trace Path -->
+              <g fill="none" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
               </g>
             </svg>
           </div>
         </div>
 
-        <div class="text-xs text-zinc-400 font-mono">
-          3D Vertical Y-Spin Focus
-        </div>
-      </div>
-
-      <!-- Style 3: Minimalist Solid Pulse -->
-      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
-        <h3 class="text-base font-semibold mb-1 text-white">3. Minimalist Solid Pulse</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Unified solid symbol with subtle breathing pulse.</p>
-
-        <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
-          <div class="w-28 h-28">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-              <g class="official-wings" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div class="text-xs text-zinc-400 font-mono">
-          Pure Monochromatic Glow
+        <div class="text-xs text-gray-600 font-mono">
+          Nền: #FFFFFF • Logo: #09090B
         </div>
       </div>
 
     </div>
 
-    <!-- UI Component Demo -->
-    <section class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-base font-semibold mb-2 text-white">Portal Button & Card Loading States</h3>
-      <p class="text-xs text-brand-muted mb-6">Demonstrating the Y-spin core GenLayer symbol spinner in real Portal UI elements.</p>
+    <!-- UI Button Demo -->
+    <section class="bg-white dark:bg-brand-card rounded-2xl p-8 border border-gray-200 dark:border-brand-border transition-colors mb-16">
+      <h3 class="text-base font-semibold mb-2">Portal UI Buttons & Cards (Nền Đen & Nền Trắng)</h3>
+      <p class="text-xs text-gray-500 dark:text-brand-muted mb-6">Mô phỏng hiển thị trên các nút bấm giao diện Nền Đen & Nền Trắng.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Button Nền Đen -->
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col gap-3">
           <button class="w-full py-3 px-4 bg-white text-black rounded-lg font-semibold text-xs flex items-center justify-center gap-2.5 hover:bg-zinc-200 transition">
             <div class="w-4 h-4">
@@ -248,7 +252,7 @@
                   <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
                 </g>
-                <g class="official-center-diamond" fill="#000000">
+                <g class="official-center-diamond-dark" fill="#000000">
                   <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
                 </g>
               </svg>
@@ -257,64 +261,97 @@
           </button>
         </div>
 
-        <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
-          <div class="w-7 h-7 mb-2">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-              <g class="official-wings" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-              </g>
-              <g class="official-center-diamond" fill="#FFFFFF">
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </g>
-            </svg>
-          </div>
-          <p class="text-xs text-zinc-300 font-medium">Validating Equivalence...</p>
+        <!-- Button Nền Trắng -->
+        <div class="p-5 rounded-xl border border-gray-300 bg-gray-50 flex flex-col gap-3">
+          <button class="w-full py-3 px-4 bg-black text-white rounded-lg font-semibold text-xs flex items-center justify-center gap-2.5 hover:bg-zinc-800 transition">
+            <div class="w-4 h-4">
+              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+                <g fill="#FFFFFF">
+                  <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                  <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                </g>
+                <g class="official-center-diamond-light" fill="#FFFFFF">
+                  <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+                </g>
+              </svg>
+            </div>
+            <span>Validating Equivalence...</span>
+          </button>
         </div>
 
-        <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
-          <p class="text-xs font-bold tracking-wider text-white">GENLAYER PORTAL</p>
-          <span class="text-[10px] text-zinc-500 mt-1">Finalizing Block</span>
+        <!-- Card Mock -->
+        <div class="p-5 rounded-xl border border-gray-300 dark:border-zinc-800 bg-gray-50 dark:bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
+          <p class="text-xs font-bold tracking-wider">GENLAYER PORTAL</p>
+          <span class="text-[10px] text-gray-500 dark:text-zinc-500 mt-1">Finalizing Block</span>
         </div>
       </div>
     </section>
 
     <!-- Code Snippet -->
-    <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-base font-semibold mb-4 text-white">3D Y-Axis Spin Core React Code</h3>
+    <section id="code-section" class="bg-white dark:bg-brand-card rounded-2xl p-8 border border-gray-200 dark:border-brand-border mb-16 transition-colors">
+      <h3 class="text-base font-semibold mb-4">React Component Code (Support `theme="black"` & `theme="white"`)</h3>
       <div>
         <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerCenterYSpinSpinner.tsx (React Component)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeYSpin').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
+          <span>GenLayerSpinner.tsx (Black & White Theme Support)</span>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('codeTheme').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
         </div>
-        <pre id="codeYSpin" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre id="codeTheme" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export const GenLayerCenterYSpinSpinner = ({ size = 32, className = '', color = '#FFFFFF' }) => (
-  &lt;svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={`inline-block ${className}`} role="status"&gt;
-    &lt;!-- Left & Right Wings --&gt;
-    &lt;g className="official-wings" fill={color}&gt;
-      &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-      &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-    &lt;/g&gt;
-    &lt;!-- 360 Degree Y-Axis Vertical Spin Center Core --&gt;
-    &lt;g className="official-center-diamond" fill={color}&gt;
-      &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
-    &lt;/g&gt;
-    &lt;!-- Laser Trace Path --&gt;
-    &lt;g fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
-      &lt;polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-      &lt;polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-      &lt;polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
-    &lt;/g&gt;
-  &lt;/svg&gt;
-);
+export interface GenLayerSpinnerProps {
+  size?: number;
+  theme?: 'black' | 'white' | 'auto'; // 'black' = Nền Đen (Logo Trắng), 'white' = Nền Trắng (Logo Đen)
+  className?: string;
+}
+
+export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
+  size = 32,
+  theme = 'black',
+  className = '',
+}) =&gt; {
+  const isWhiteBg = theme === 'white';
+  const color = isWhiteBg ? '#09090B' : '#FFFFFF';
+  const diamondClass = isWhiteBg ? 'official-center-diamond-light' : 'official-center-diamond-dark';
+
+  return (
+    &lt;svg
+      width={size}
+      height={size}
+      viewBox="-20 -20 137.76 131.93"
+      style={{ overflow: 'visible' }}
+      className={`inline-block ${className}`}
+      role="status"
+    &gt;
+      &lt;!-- Wings Base --&gt;
+      &lt;g className="official-wings" fill={color}&gt;
+        &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+        &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+      &lt;/g&gt;
+      &lt;!-- 3D Y-Axis Spin Center Diamond Core --&gt;
+      &lt;g className={diamondClass} fill={color}&gt;
+        &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
+      &lt;/g&gt;
+      &lt;!-- Laser Beam Path Trace --&gt;
+      &lt;g fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
+        &lt;polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+        &lt;polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+        &lt;polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+  );
+};
         </pre>
       </div>
     </section>
 
   </main>
 
+  <script>
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
 </body>
 </html>
