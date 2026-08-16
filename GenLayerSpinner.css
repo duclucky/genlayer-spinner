@@ -1,6 +1,6 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
-   360° Y-Axis Center Diamond Spin & 35° Dramatic Wing Swing Rotation
+   Synchronized 3D 360° Diagonal Axis Flips for Left/Right Wings & Center Core
    ========================================================================== */
 
 /* 1. Official Polygon Laser Vector Path Tracing */
@@ -65,31 +65,45 @@
   }
 }
 
-/* 5. Left Wing Swing Rotate Outward (-35deg) & Return */
-@keyframes leftWingRotateOutward {
+/* 5. Left Wing 360 Degree 3D Diagonal Axis Flip (-0.43, 0.90, 0.2) */
+@keyframes leftWingDiagonalFlip {
   0%, 30% {
-    transform: rotate(0deg) translateX(0px);
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg) scale(0.97);
+    opacity: 0.85;
   }
   52% {
-    transform: rotate(-35deg) translateX(-8px);
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg) scale(1.15);
+    opacity: 1;
     filter: drop-shadow(-6px 6px 14px rgba(255, 255, 255, 0.95));
   }
-  78%, 100% {
-    transform: rotate(0deg) translateX(0px);
+  70% {
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) scale(0.97);
+    opacity: 0.85;
   }
 }
 
-/* 6. Right Wing Swing Rotate Outward (+35deg) & Return */
-@keyframes rightWingRotateOutward {
+/* 6. Right Wing 360 Degree 3D Diagonal Axis Flip (0.43, 0.90, 0.2) */
+@keyframes rightWingDiagonalFlip {
   0%, 30% {
-    transform: rotate(0deg) translateX(0px);
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg) scale(0.97);
+    opacity: 0.85;
   }
   52% {
-    transform: rotate(35deg) translateX(8px);
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg) scale(1.15);
+    opacity: 1;
     filter: drop-shadow(6px 6px 14px rgba(255, 255, 255, 0.95));
   }
-  78%, 100% {
-    transform: rotate(0deg) translateX(0px);
+  70% {
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) scale(0.97);
+    opacity: 0.85;
   }
 }
 
@@ -107,13 +121,15 @@
 }
 
 .official-left-wing {
-  transform-origin: 44.26px 0px !important;
-  animation: leftWingRotateOutward 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  transform-origin: 22.13px 45.96px !important;
+  transform-style: preserve-3d !important;
+  animation: leftWingDiagonalFlip 1.6s ease-in-out infinite !important;
 }
 
 .official-right-wing {
-  transform-origin: 53.5px 0px !important;
-  animation: rightWingRotateOutward 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  transform-origin: 75.63px 45.96px !important;
+  transform-style: preserve-3d !important;
+  animation: rightWingDiagonalFlip 1.6s ease-in-out infinite !important;
 }
 
 .official-center-diamond-dark {
