@@ -1,0 +1,126 @@
+/* ==========================================================================
+   GenLayer Official Spinner - CSS Keyframes & Component Styling
+   Designed for GenLayer Community Portal Loading States
+   Author: Community Contributor
+   ========================================================================== */
+
+/* Outer Ring Rotation (Clockwise) */
+@keyframes genlayerRotateOuter {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Inner Ring Counter-Rotation (Counter-Clockwise) */
+@keyframes genlayerRotateInner {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Pulse Core Animation (Leader & Consensus Nucleus) */
+@keyframes genlayerPulseCore {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.8));
+  }
+}
+
+/* Equivalence Wave Dash Shift */
+@keyframes genlayerDashShift {
+  0% {
+    stroke-dashoffset: 0;
+    transform: rotate(0deg);
+  }
+  100% {
+    stroke-dashoffset: 100;
+    transform: rotate(360deg);
+  }
+}
+
+/* Monogram G Arc Sweep */
+@keyframes genlayerGArcSweep {
+  0% {
+    stroke-dasharray: 40 180;
+    stroke-dashoffset: 0;
+    transform: rotate(0deg);
+  }
+  50% {
+    stroke-dasharray: 180 40;
+    stroke-dashoffset: -40;
+  }
+  100% {
+    stroke-dasharray: 40 180;
+    stroke-dashoffset: -220;
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Variant 1: Orbital Consensus (Flagship) --- */
+.genlayer-spinner-orbital {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.genlayer-spinner-orbital .spinner-outer-ring {
+  transform-origin: 50px 50px;
+  animation: genlayerRotateOuter 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  stroke-dasharray: 195 70;
+}
+
+.genlayer-spinner-orbital .spinner-inner-ring {
+  transform-origin: 50px 50px;
+  animation: genlayerRotateInner 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  stroke-dasharray: 110 50;
+}
+
+.genlayer-spinner-orbital .spinner-core {
+  transform-origin: 50px 50px;
+  animation: genlayerPulseCore 1.35s ease-in-out infinite;
+}
+
+/* --- Variant 2: Equivalence Wave --- */
+.genlayer-spinner-wave {
+  transform-origin: center;
+}
+
+.genlayer-spinner-wave .spinner-outer-dashed {
+  transform-origin: 50px 50px;
+  animation: genlayerDashShift 2s linear infinite;
+}
+
+.genlayer-spinner-wave .spinner-triangle {
+  transform-origin: 50px 50px;
+  animation: genlayerRotateInner 3s linear infinite;
+}
+
+.genlayer-spinner-wave .spinner-core-pulse {
+  transform-origin: 50px 50px;
+  animation: genlayerPulseCore 1s ease-in-out infinite;
+}
+
+/* --- Variant 3: Minimalist G Loop --- */
+.genlayer-spinner-g {
+  transform-origin: center;
+}
+
+.genlayer-spinner-g .spinner-arc-g {
+  transform-origin: 50px 50px;
+  animation: genlayerGArcSweep 1.6s ease-in-out infinite;
+}
+
+.genlayer-spinner-g .spinner-bar-g {
+  transform-origin: 50px 50px;
+  animation: genlayerPulseCore 0.8s ease-in-out infinite;
+}
