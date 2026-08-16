@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Iconic Motion Suite: The Consensus Weaver</title>
+  <title>GenLayer Precision Vector Laser Trace Spinner</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -13,12 +12,10 @@
         extend: {
           colors: {
             brand: {
-              bg: '#050608',
-              card: '#0D0F14',
-              border: '#1E222D',
-              accent: '#FFFFFF',
-              cyan: '#06B6D4',
-              emerald: '#10B981',
+              black: '#09090B',
+              card: '#121215',
+              border: '#27272A',
+              muted: '#71717A',
             }
           }
         }
@@ -28,126 +25,160 @@
   <link rel="stylesheet" href="GenLayerSpinner.css">
 
   <style>
-    /* Iconic Motion Keyframe Animations */
-
-    /* 1. Consensus Weaver: 3 Ribbon Strands Weaving */
-    @keyframes weaveOrbit1 {
-      0% { transform: rotate(0deg) scale(1); stroke-dashoffset: 0; }
-      50% { transform: rotate(180deg) scale(1.08); stroke-dashoffset: -120; }
-      100% { transform: rotate(360deg) scale(1); stroke-dashoffset: -240; }
-    }
-    @keyframes weaveOrbit2 {
-      0% { transform: rotate(120deg) scale(1.05); }
-      50% { transform: rotate(300deg) scale(0.95); }
-      100% { transform: rotate(480deg) scale(1.05); }
+    /* Ultra-Clean Path Tracing Keyframes */
+    @keyframes laserTrace {
+      0% {
+        stroke-dashoffset: 320;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
     }
 
-    /* 2. Emblem Finality Flash Ripple */
-    @keyframes finalityFlash {
-      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)); }
-      50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.95)); }
+    @keyframes subtleGlowPulse {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8)); }
     }
 
-    /* 3. Laser Prism Beam Refraction */
-    @keyframes laserBeamPulse {
-      0% { stroke-dashoffset: 200; }
-      100% { stroke-dashoffset: 0; }
+    .anim-laser-path {
+      stroke-dasharray: 90 230;
+      animation: laserTrace 1.6s linear infinite !important;
     }
 
-    /* 4. Eclipse Overlap Alignment */
-    @keyframes eclipseAlign {
-      0%, 100% { transform: rotate(-25deg) scale(0.9); opacity: 0.5; }
-      50% { transform: rotate(0deg) scale(1.05); opacity: 1; filter: drop-shadow(0 0 12px #FFFFFF); }
-    }
-
-    .anim-weave-1 { transform-origin: 50px 50px; animation: weaveOrbit1 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-    .anim-weave-2 { transform-origin: 50px 50px; animation: weaveOrbit2 2.8s ease-in-out infinite; }
-    .anim-emblem-flash { transform-origin: 50px 50px; animation: finalityFlash 1.8s ease-in-out infinite; }
-    .anim-eclipse { transform-origin: 50px 50px; animation: eclipseAlign 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-
-    .bg-grid-mesh {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-      background-size: 24px 24px;
+    .anim-subtle-pulse {
+      animation: subtleGlowPulse 2s ease-in-out infinite !important;
     }
   </style>
 </head>
-<body class="bg-brand-bg text-gray-100 min-h-screen font-sans selection:bg-white selection:text-black">
+<body class="bg-brand-black text-gray-100 min-h-screen font-sans selection:bg-white selection:text-black">
 
   <!-- Header -->
-  <header class="border-b border-brand-border bg-brand-bg/90 backdrop-blur sticky top-0 z-50">
+  <header class="border-b border-brand-border bg-brand-black/90 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-1.5">
-          <svg viewBox="0 0 100 100" class="w-full h-full" fill="#FFFFFF">
-            <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-            <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
+        <!-- Live Precision Vector Spinner in Header -->
+        <div class="w-8 h-8">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" stroke-width="4" />
+            <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight text-white">
-            GenLayer Iconic Motion Suite
+          <h1 class="text-lg font-semibold tracking-tight text-white">
+            GenLayer Precision Spinner
           </h1>
-          <p class="text-xs text-gray-400">High-Concept Narrative Animation Candidates</p>
+          <p class="text-xs text-brand-muted">Laser Vector Path Tracing Suite</p>
         </div>
       </div>
 
-      <a href="#code-section" class="px-4 py-2 text-xs font-bold text-black bg-white rounded-lg hover:bg-zinc-200 transition shadow-lg">
-        Get Iconic Code
+      <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-black bg-white rounded-lg hover:bg-zinc-200 transition">
+        Get Precision Code
       </a>
     </div>
   </header>
 
-  <!-- Main Hero -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <!-- Hero Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-    <div class="text-center max-w-3xl mx-auto mb-14">
-      <span class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Iconic Narrative Motion • Unmistakably GenLayer
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-zinc-400 bg-zinc-900 border border-zinc-800 rounded-full">
+        Ultra-Clean • High-Precision Vector Tracing
       </span>
-      <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-        Storytelling Through Motion
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        Razor-Sharp GenLayer Motion
       </h2>
-      <p class="mt-3 text-sm text-gray-400">
-        Replacing standard generic spinner rings with iconic conceptual animations expressing <strong>Web Data Weaving</strong>, <strong>Prism Refraction</strong>, and <strong>Equivalence Eclipse</strong>.
+      <p class="mt-3 text-sm text-brand-muted">
+        Zero clutter. Zero tacky gradients. An electric laser beam seamlessly traces the authentic geometry of the GenLayer emblem.
       </p>
     </div>
 
-    <!-- 3 Iconic Motion Cards -->
+    <!-- Main Showcase Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 
-      <!-- Flagship 1: The Consensus Weaver -->
-      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden group shadow-2xl">
-        <div class="absolute top-4 right-4 bg-emerald-950 text-emerald-400 text-[11px] font-mono font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
-          Flagship 1
+      <!-- Style 1: Laser Vector Trace (Flagship) -->
+      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
+        <div class="absolute top-3 right-3 bg-zinc-800 text-zinc-300 text-[11px] font-mono px-2.5 py-1 rounded-md border border-zinc-700">
+          Flagship Style 1
         </div>
-        <h3 class="text-lg font-bold mb-1 text-white">1. The Consensus Weaver</h3>
-        <p class="text-xs text-gray-400 mb-8 text-center">3 data strands (Web, AI Prompt, Validators) weave together to crystallize the GenLayer emblem.</p>
+        <h3 class="text-base font-semibold mb-1 text-white">1. Laser Vector Path Trace</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Laser light pulse traveling continuously along the GenLayer logo outline.</p>
 
-        <!-- Preview Area -->
-        <div class="w-full h-60 rounded-2xl bg-black flex items-center justify-center relative bg-grid-mesh transition mb-6 border border-zinc-800 overflow-hidden">
-          <div class="w-32 h-32 relative">
+        <!-- Preview Box -->
+        <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
+          <div class="w-28 h-28">
             <svg viewBox="0 0 100 100" class="w-full h-full">
-              <defs>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-              </defs>
+              <!-- Base Dark Path -->
+              <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" stroke-width="4" />
+              <!-- Animated Laser Path -->
+              <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
 
-              <!-- Strand 1: Web Evidence Orbit -->
-              <ellipse class="anim-weave-1" cx="50" cy="50" rx="44" ry="18" stroke="#06B6D4" stroke-width="3" stroke-dasharray="140 80" stroke-linecap="round" fill="none" transform="rotate(-30 50 50)"/>
+        <!-- Scale Preview -->
+        <div class="flex items-center space-x-6 text-xs text-zinc-400">
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-4 h-4">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span>16px</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-6 h-6">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" stroke-width="6" />
+                <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span>24px</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-8 h-8">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" stroke-width="5" />
+                <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span>32px</span>
+          </div>
+        </div>
+      </div>
 
-              <!-- Strand 2: LLM Prompt Orbit -->
-              <ellipse class="anim-weave-2" cx="50" cy="50" rx="44" ry="18" stroke="#A855F7" stroke-width="3" stroke-dasharray="140 80" stroke-linecap="round" fill="none" transform="rotate(30 50 50)"/>
+      <!-- Style 2: Solid Fill Laser Pulse -->
+      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
+        <h3 class="text-base font-semibold mb-1 text-white">2. Solid Fill Precision Pulse</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Solid matte GenLayer emblem with crisp white outline laser pulse.</p>
 
-              <!-- Strand 3: Validator Ring -->
-              <circle class="anim-weave-1" cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="160 100" stroke-linecap="round" fill="none" style="animation-duration: 3s;"/>
+        <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
+          <div class="w-28 h-28">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <!-- Solid Inner Emblem -->
+              <g fill="#18181B">
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
+              </g>
+              <!-- Outer Laser Outline -->
+              <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
 
-              <!-- Crystallized Central GenLayer Emblem Core -->
-              <g class="anim-emblem-flash" fill="#FFFFFF" filter="url(#glow)">
+        <div class="text-xs text-zinc-400 font-mono">
+          Solid Core + Outline Laser
+        </div>
+      </div>
+
+      <!-- Style 3: Minimalist Breathing Line Trace -->
+      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
+        <h3 class="text-base font-semibold mb-1 text-white">3. Minimalist Line Breathing</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Subtle glowing pulse for micro-interactions & button spinners.</p>
+
+        <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
+          <div class="w-28 h-28">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <g class="anim-subtle-pulse" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                 <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
               </g>
@@ -155,90 +186,25 @@
           </div>
         </div>
 
-        <div class="text-xs text-emerald-400 font-mono bg-emerald-950/80 px-3 py-1.5 rounded-lg border border-emerald-800/40">
-          State: Weaving Web + AI Consensus
-        </div>
-      </div>
-
-      <!-- Flagship 2: The Semantic Prism -->
-      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden group shadow-2xl">
-        <div class="absolute top-4 right-4 bg-cyan-950 text-cyan-400 text-[11px] font-mono font-semibold px-3 py-1 rounded-full border border-cyan-500/30">
-          Flagship 2
-        </div>
-        <h3 class="text-lg font-bold mb-1 text-white">2. The Semantic Prism</h3>
-        <p class="text-xs text-gray-400 mb-8 text-center">Unstructured Web light refracts through the GenLayer emblem prism into on-chain truth.</p>
-
-        <!-- Preview Area -->
-        <div class="w-full h-60 rounded-2xl bg-black flex items-center justify-center relative bg-grid-mesh transition mb-6 border border-zinc-800 overflow-hidden">
-          <div class="w-32 h-32 relative">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <!-- Incoming Unstructured Light Beam -->
-              <line x1="50" y1="0" x2="50" y2="24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
-
-              <!-- Prism Refracted Rays -->
-              <line x1="50" y1="24" x2="18" y2="78" stroke="#06B6D4" stroke-width="2" stroke-dasharray="10 6" opacity="0.6"/>
-              <line x1="50" y1="24" x2="82" y2="78" stroke="#A855F7" stroke-width="2" stroke-dasharray="10 6" opacity="0.6"/>
-
-              <!-- Converged On-Chain Output Ray -->
-              <line x1="50" y1="74" x2="50" y2="100" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
-
-              <!-- GenLayer Prism Emblem -->
-              <g class="anim-emblem-flash" fill="#FFFFFF">
-                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div class="text-xs text-cyan-400 font-mono bg-cyan-950/80 px-3 py-1.5 rounded-lg border border-cyan-800/40">
-          Refracting Unstructured Internet Data
-        </div>
-      </div>
-
-      <!-- Flagship 3: The Intelligent Eclipse -->
-      <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden group shadow-2xl">
-        <div class="absolute top-4 right-4 bg-purple-950 text-purple-400 text-[11px] font-mono font-semibold px-3 py-1 rounded-full border border-purple-500/30">
-          Flagship 3
-        </div>
-        <h3 class="text-lg font-bold mb-1 text-white">3. The Intelligent Eclipse</h3>
-        <p class="text-xs text-gray-400 mb-8 text-center">2 3D crescents (Human NL & Machine Smart Contract) align into total GenLayer eclipse.</p>
-
-        <!-- Preview Area -->
-        <div class="w-full h-60 rounded-2xl bg-black flex items-center justify-center relative bg-grid-mesh transition mb-6 border border-zinc-800 overflow-hidden">
-          <div class="w-32 h-32 relative">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <!-- Orbiting Crescents Aligning -->
-              <g class="anim-eclipse">
-                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" fill="#FFFFFF" />
-                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="#FFFFFF" />
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div class="text-xs text-purple-400 font-mono bg-purple-950/80 px-3 py-1.5 rounded-lg border border-purple-800/40">
-          Equivalence Alignment Corona
+        <div class="text-xs text-zinc-400 font-mono">
+          Micro-Breathing Trace
         </div>
       </div>
 
     </div>
 
-    <!-- UI Button Live Demo -->
+    <!-- UI Button Integration -->
     <section class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-lg font-bold mb-2 text-white">Portal Action Button Demonstration</h3>
-      <p class="text-xs text-gray-400 mb-6">Testing the Consensus Weaver spinner in Portal loading states.</p>
+      <h3 class="text-base font-semibold mb-2 text-white">Portal Button & Card Loading States</h3>
+      <p class="text-xs text-brand-muted mb-6">Testing the Laser Vector Trace spinner in realistic Portal UI elements.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col gap-3">
-          <button class="w-full py-3.5 px-4 bg-white text-black rounded-xl font-bold text-xs flex items-center justify-center gap-3 shadow-xl hover:bg-zinc-200 transition">
-            <div class="w-5 h-5">
+          <button class="w-full py-3 px-4 bg-white text-black rounded-lg font-semibold text-xs flex items-center justify-center gap-2.5 hover:bg-zinc-200 transition">
+            <div class="w-4 h-4">
               <svg viewBox="0 0 100 100" class="w-full h-full">
-                <circle class="anim-weave-1" cx="50" cy="50" r="44" stroke="#000000" stroke-width="6" stroke-dasharray="140 80" stroke-linecap="round" fill="none"/>
-                <g fill="#000000">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#E4E4E7" stroke-width="8" />
+                <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" />
               </svg>
             </div>
             <span>Executing Intelligent Contract...</span>
@@ -246,53 +212,40 @@
         </div>
 
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
-          <div class="w-10 h-10 mb-2">
+          <div class="w-7 h-7 mb-2">
             <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle class="anim-weave-1" cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="140 80" stroke-linecap="round" fill="none"/>
-              <g fill="#FFFFFF">
-                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-              </g>
+              <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" stroke-width="6" />
+              <path class="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
             </svg>
           </div>
-          <p class="text-xs font-semibold text-emerald-400">Equivalence Finalized</p>
+          <p class="text-xs text-zinc-300 font-medium">Validating Equivalence...</p>
         </div>
 
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
-          <p class="text-xs font-extrabold tracking-widest text-white">GENLAYER PORTAL</p>
-          <span class="text-[10px] text-gray-500 mt-1">Optimistic Democracy</span>
+          <p class="text-xs font-bold tracking-wider text-white">GENLAYER PORTAL</p>
+          <span class="text-[10px] text-zinc-500 mt-1">Finalizing Block</span>
         </div>
       </div>
     </section>
 
     <!-- Code Section -->
     <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-lg font-bold mb-4 text-white">Consensus Weaver React Code</h3>
+      <h3 class="text-base font-semibold mb-4 text-white">Precision Laser Vector Trace Snippet</h3>
       <div>
-        <div class="flex items-center justify-between bg-black text-gray-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerConsensusWeaverSpinner.tsx (React Component)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeWeaver').innerText)" class="text-white hover:text-gray-300 font-bold">Copy Code</button>
+        <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
+          <span>GenLayerLaserSpinner.tsx (React Component)</span>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('codeLaser').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
         </div>
-        <pre id="codeWeaver" class="bg-black text-emerald-400 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre id="codeLaser" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export const GenLayerConsensusWeaverSpinner = ({ size = 40, className = '' }) => (
+export const GenLayerLaserSpinner = ({ size = 32, className = '' }) => (
   &lt;svg width={size} height={size} viewBox="0 0 100 100" className={`inline-block ${className}`} role="status"&gt;
-    &lt;!-- Strand 1: Web Evidence Orbit --&gt;
-    &lt;ellipse className="anim-weave-1" cx="50" cy="50" rx="44" ry="18" stroke="#06B6D4" strokeWidth="3" strokeDasharray="140 80" strokeLinecap="round" fill="none" transform="rotate(-30 50 50)" /&gt;
-
-    &lt;!-- Strand 2: LLM Prompt Orbit --&gt;
-    &lt;ellipse className="anim-weave-2" cx="50" cy="50" rx="44" ry="18" stroke="#A855F7" strokeWidth="3" strokeDasharray="140 80" strokeLinecap="round" fill="none" transform="rotate(30 50 50)" /&gt;
-
-    &lt;!-- Strand 3: Validator Ring --&gt;
-    &lt;circle className="anim-weave-1" cx="50" cy="50" r="44" stroke="#FFFFFF" strokeWidth="2.5" strokeDasharray="160 100" strokeLinecap="round" fill="none" style={{ animationDuration: '3s' }} /&gt;
-
-    &lt;!-- Crystallized Central GenLayer Emblem Core --&gt;
-    &lt;g className="anim-emblem-flash" fill="#FFFFFF"&gt;
-      &lt;path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" /&gt;
-      &lt;path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" /&gt;
-    &lt;/g&gt;
+    &lt;!-- Base Dark Outline --&gt;
+    &lt;path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" strokeWidth="4" /&gt;
+    &lt;!-- Animated Laser Trace --&gt;
+    &lt;path className="anim-laser-path" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /&gt;
   &lt;/svg&gt;
 );
         </pre>

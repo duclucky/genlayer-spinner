@@ -1,50 +1,36 @@
 /* ==========================================================================
-   GenLayer Iconic Narrative Motion Suite
-   The Consensus Weaver, The Semantic Prism & The Intelligent Eclipse
+   GenLayer Precision Laser Vector Trace Spinner
+   High-Precision Path Tracing & Zero Clutter Motion (60FPS)
    ========================================================================== */
 
-/* 1. Consensus Weaver: 3 Ribbon Strands Weaving */
-@keyframes weaveOrbit1 {
-  0% { transform: rotate(0deg) scale(1); stroke-dashoffset: 0; }
-  50% { transform: rotate(180deg) scale(1.08); stroke-dashoffset: -120; }
-  100% { transform: rotate(360deg) scale(1); stroke-dashoffset: -240; }
+/* 1. Laser Light Pulse Path Tracing */
+@keyframes laserTrace {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
 
-@keyframes weaveOrbit2 {
-  0% { transform: rotate(120deg) scale(1.05); }
-  50% { transform: rotate(300deg) scale(0.95); }
-  100% { transform: rotate(480deg) scale(1.05); }
+/* 2. Micro Breathing Glow Pulse */
+@keyframes subtleGlowPulse {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  }
 }
 
-/* 2. Emblem Finality Flash Ripple */
-@keyframes finalityFlash {
-  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)); }
-  50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.95)); }
+/* --- Precision Animation Classes --- */
+.anim-laser-path {
+  stroke-dasharray: 90 230;
+  animation: laserTrace 1.6s linear infinite !important;
+  will-change: stroke-dashoffset;
 }
 
-/* 3. Eclipse Overlap Alignment */
-@keyframes eclipseAlign {
-  0%, 100% { transform: rotate(-25deg) scale(0.9); opacity: 0.5; }
-  50% { transform: rotate(0deg) scale(1.05); opacity: 1; filter: drop-shadow(0 0 12px #FFFFFF); }
-}
-
-/* --- Animation Classes --- */
-.anim-weave-1 {
-  transform-origin: 50px 50px !important;
-  animation: weaveOrbit1 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
-}
-
-.anim-weave-2 {
-  transform-origin: 50px 50px !important;
-  animation: weaveOrbit2 2.8s ease-in-out infinite !important;
-}
-
-.anim-emblem-flash {
-  transform-origin: 50px 50px !important;
-  animation: finalityFlash 1.8s ease-in-out infinite !important;
-}
-
-.anim-eclipse {
-  transform-origin: 50px 50px !important;
-  animation: eclipseAlign 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+.anim-subtle-pulse {
+  animation: subtleGlowPulse 2s ease-in-out infinite !important;
 }

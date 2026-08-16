@@ -1,43 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" role="status" aria-label="Loading GenLayer...">
   <defs>
     <style>
-      @keyframes weave1 {
-        0% { transform: rotate(0deg) scale(1); stroke-dashoffset: 0; }
-        50% { transform: rotate(180deg) scale(1.08); stroke-dashoffset: -120; }
-        100% { transform: rotate(360deg) scale(1); stroke-dashoffset: -240; }
+      @keyframes laserPathSvg {
+        0% { stroke-dashoffset: 320; }
+        100% { stroke-dashoffset: 0; }
       }
-      @keyframes weave2 {
-        0% { transform: rotate(120deg) scale(1.05); }
-        50% { transform: rotate(300deg) scale(0.95); }
-        100% { transform: rotate(480deg) scale(1.05); }
+      .svg-laser-trace {
+        stroke-dasharray: 90 230;
+        animation: laserPathSvg 1.6s linear infinite;
       }
-      @keyframes emblemGlow {
-        0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)); }
-        50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.95)); }
-      }
-      .svg-weave-1 { transform-origin: 50px 50px; animation: weave1 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-      .svg-weave-2 { transform-origin: 50px 50px; animation: weave2 2.8s ease-in-out infinite; }
-      .svg-emblem-core { transform-origin: 50px 50px; animation: emblemGlow 1.8s ease-in-out infinite; }
     </style>
   </defs>
 
-  <!-- Background Orbit Track -->
-  <circle cx="50" cy="50" r="44" stroke="#1E222D" stroke-width="2" fill="none" />
+  <!-- Base Dark Contour Outline -->
+  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#27272A" stroke-width="4" />
 
-  <!-- Strand 1: Web Evidence Ribbon (Cyan) -->
-  <ellipse class="svg-weave-1" cx="50" cy="50" rx="44" ry="18" stroke="#06B6D4" stroke-width="3" stroke-dasharray="140 80" stroke-linecap="round" fill="none" transform="rotate(-30 50 50)" />
-
-  <!-- Strand 2: LLM Prompt Ribbon (Purple) -->
-  <ellipse class="svg-weave-2" cx="50" cy="50" rx="44" ry="18" stroke="#A855F7" stroke-width="3" stroke-dasharray="140 80" stroke-linecap="round" fill="none" transform="rotate(30 50 50)" />
-
-  <!-- Strand 3: Validator Consensus Outer Ring (White) -->
-  <circle class="svg-weave-1" cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="160 100" stroke-linecap="round" fill="none" style="animation-duration: 3s;" />
-
-  <!-- Crystallized Central GenLayer Emblem Core -->
-  <g class="svg-emblem-core" fill="#FFFFFF">
-    <!-- Left Wing -->
-    <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-    <!-- Right Wing -->
-    <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-  </g>
+  <!-- Animated Laser Pulse Beam (Pure White Monochrome) -->
+  <path class="svg-laser-trace" d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
