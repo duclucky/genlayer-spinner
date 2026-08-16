@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Animated Spinner Showcase & Documentation</title>
+  <title>GenLayer Logo Animated Spinner Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -27,7 +27,6 @@
   </script>
   <link rel="stylesheet" href="GenLayerSpinner.css">
   <style>
-    /* Custom styles for interactive controls */
     .bg-grid-pattern {
       background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
       background-size: 24px 24px;
@@ -44,25 +43,27 @@
   <header class="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-genlayer-dark/80 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <!-- Minimal GenLayer Spinner Icon in Header -->
-        <div class="w-8 h-8">
-          <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
+        <!-- GenLayer Logo Spinner in Header -->
+        <div class="w-9 h-9">
+          <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
             <defs>
-              <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="headerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#6366F1" />
                 <stop offset="50%" stop-color="#A855F7" />
                 <stop offset="100%" stop-color="#EC4899" />
               </linearGradient>
             </defs>
-            <circle class="spinner-track" cx="50" cy="50" r="40" stroke="currentColor" opacity="0.15" fill="none" stroke-width="8"/>
-            <circle class="spinner-outer-ring" cx="50" cy="50" r="40" stroke="url(#headerGrad)" fill="none" stroke-width="8" stroke-linecap="round"/>
+            <!-- GenLayer G Ring -->
+            <circle class="logo-spinner-track" cx="50" cy="50" r="40" stroke="currentColor" opacity="0.12" fill="none" stroke-width="8"/>
+            <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 20 30" stroke="url(#headerLogoGrad)" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <line class="logo-spinner-g-bar" x1="45" y1="50" x2="72" y2="50" stroke="url(#headerLogoGrad)" stroke-width="8" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
           <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            GenLayer Spinner
+            GenLayer Logo Spinner
           </h1>
-          <p class="text-xs text-gray-500 dark:text-gray-400">Official Portal Loading Motion Candidate</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Official Brand Identity Spinner Candidate for Portal</p>
         </div>
       </div>
 
@@ -72,7 +73,7 @@
           <span class="hidden dark:inline">☀️ Light Mode</span>
         </button>
         <a href="#code-section" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition">
-          Get Code Assets
+          Get Assets
         </a>
       </div>
     </div>
@@ -82,84 +83,88 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="text-center max-w-3xl mx-auto mb-12">
       <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-400 rounded-full">
-        Community Contribution
+        Community Contribution • Brand Centric
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight">
-        Intelligent Motion for the Intelligent Blockchain
+        Powered by the GenLayer Emblem Identity
       </h2>
       <p class="mt-3 text-lg text-gray-600 dark:text-gray-300">
-        Designed for extreme legibility, silky 60fps infinite rotation, and instant GenLayer visual identity across light & dark themes.
+        Integrates the official <strong>GenLayer "G" Emblem</strong> and <strong>Stacked Intelligence Layers</strong> into a high-performance 60fps loading spinner for the Portal.
       </p>
     </div>
 
-    <!-- Spinner Showcase Cards -->
+    <!-- Showcase Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 
-      <!-- Variant 1: Orbital Consensus (Flagship) -->
+      <!-- Variant 1: GenLayer Emblem Orbit (Flagship) -->
       <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden group">
         <div class="absolute top-3 right-3 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold px-2.5 py-1 rounded-full border border-indigo-500/20">
-          Primary Flagship
+          Recommended Flagship
         </div>
-        <h3 class="text-lg font-bold mb-1">1. Orbital Consensus</h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">Dual counter-rotating rings symbolizing Leader proposing & Validator consensus.</p>
+        <h3 class="text-lg font-bold mb-1">1. GenLayer Logo Orbit</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">GenLayer stylized "G" logo spinning with pulsing 3-layer consensus core.</p>
 
         <!-- Preview Area -->
         <div class="w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6">
-          <div class="w-20 h-20">
-            <!-- SVG Spinner 1 -->
-            <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
+          <div class="w-24 h-24">
+            <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
               <defs>
-                <linearGradient id="spinnerGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="spinnerLogoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#6366F1" />
                   <stop offset="50%" stop-color="#A855F7" />
                   <stop offset="100%" stop-color="#EC4899" />
                 </linearGradient>
               </defs>
-              <!-- Outer Track -->
-              <circle class="opacity-15 stroke-gray-400 dark:stroke-gray-600" cx="50" cy="50" r="42" stroke-width="6" fill="none"/>
-              <!-- Inner Track -->
-              <circle class="opacity-15 stroke-gray-400 dark:stroke-gray-600" cx="50" cy="50" r="28" stroke-width="5" fill="none"/>
-
-              <!-- Outer Ring (Validators) -->
-              <circle class="spinner-outer-ring" cx="50" cy="50" r="42" stroke="url(#spinnerGrad1)" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <!-- Inner Ring (Leader) -->
-              <circle class="spinner-inner-ring" cx="50" cy="50" r="28" stroke="url(#spinnerGrad1)" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <!-- Center Pulse Core -->
-              <circle class="spinner-core" cx="50" cy="50" r="8" fill="#8B5CF6"/>
+              <!-- Track -->
+              <circle cx="50" cy="50" r="40" stroke="currentColor" opacity="0.1" stroke-width="8" fill="none"/>
+              <!-- GenLayer Outer G Arc Sweep -->
+              <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#spinnerLogoGrad1)" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <!-- GenLayer Horizontal Bar -->
+              <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="url(#spinnerLogoGrad1)" stroke-width="8" stroke-linecap="round"/>
+              <!-- Inner 3 Stacked Intelligence Layers -->
+              <g class="logo-spinner-stacked-layers">
+                <line x1="36" y1="36" x2="64" y2="36" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" class="layer-top"/>
+                <line x1="32" y1="50" x2="40" y2="50" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" class="layer-mid"/>
+                <line x1="36" y1="64" x2="64" y2="64" stroke="#EC4899" stroke-width="4" stroke-linecap="round" class="layer-bot"/>
+              </g>
             </svg>
           </div>
         </div>
 
-        <!-- Scale test -->
+        <!-- Size Legibility Matrix -->
         <div class="flex items-center space-x-6 text-xs text-gray-500 dark:text-gray-400">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
-                <circle cx="50" cy="50" r="42" stroke="url(#spinnerGrad1)" stroke-width="12" fill="none"/>
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
+                <path d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#spinnerLogoGrad1)" stroke-width="12" stroke-linecap="round" fill="none"/>
+                <line x1="44" y1="50" x2="74" y2="50" stroke="url(#spinnerLogoGrad1)" stroke-width="12" stroke-linecap="round"/>
               </svg>
             </div>
             <span>16px</span>
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-6 h-6">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
-                <circle class="spinner-outer-ring" cx="50" cy="50" r="42" stroke="url(#spinnerGrad1)" stroke-width="10" fill="none"/>
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
+                <path d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#spinnerLogoGrad1)" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <line x1="44" y1="50" x2="74" y2="50" stroke="url(#spinnerLogoGrad1)" stroke-width="10" stroke-linecap="round"/>
               </svg>
             </div>
             <span>24px</span>
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-8 h-8">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
-                <circle class="spinner-outer-ring" cx="50" cy="50" r="42" stroke="url(#spinnerGrad1)" stroke-width="8" fill="none"/>
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
+                <path d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#spinnerLogoGrad1)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <line x1="44" y1="50" x2="74" y2="50" stroke="url(#spinnerLogoGrad1)" stroke-width="8" stroke-linecap="round"/>
               </svg>
             </div>
             <span>32px</span>
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-12 h-12">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
-                <circle class="spinner-outer-ring" cx="50" cy="50" r="42" stroke="url(#spinnerGrad1)" stroke-width="7" fill="none"/>
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
+                <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#spinnerLogoGrad1)" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="url(#spinnerLogoGrad1)" stroke-width="8" stroke-linecap="round"/>
               </svg>
             </div>
             <span>48px</span>
@@ -167,240 +172,172 @@
         </div>
       </div>
 
-      <!-- Variant 2: Equivalence Wave -->
+      <!-- Variant 2: Stacked Layers Wave -->
       <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden group">
-        <h3 class="text-lg font-bold mb-1">2. Equivalence Wave</h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">3 orbiting node particles converging onto central AI consensus core.</p>
+        <h3 class="text-lg font-bold mb-1">2. GenLayer Stacked Wave</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">3 horizontal GenLayer contract layers undulating around central logo axis.</p>
 
         <!-- Preview Area -->
         <div class="w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6">
-          <div class="w-20 h-20">
-            <svg viewBox="0 0 100 100" class="genlayer-spinner-wave w-full h-full">
+          <div class="w-24 h-24">
+            <svg viewBox="0 0 100 100" class="genlayer-logo-wave w-full h-full">
               <defs>
-                <linearGradient id="spinnerGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="spinnerLogoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#06B6D4" />
                   <stop offset="100%" stop-color="#6366F1" />
                 </linearGradient>
               </defs>
-              <circle cx="50" cy="50" r="38" stroke="url(#spinnerGrad2)" stroke-width="4" stroke-dasharray="15 10" fill="none" class="spinner-outer-dashed"/>
-              <polygon points="50,22 74,64 26,64" fill="none" stroke="url(#spinnerGrad2)" stroke-width="3" opacity="0.6" class="spinner-triangle"/>
-              <circle cx="50" cy="50" r="6" fill="#06B6D4" class="spinner-core-pulse"/>
+              <circle cx="50" cy="50" r="40" stroke="url(#spinnerLogoGrad2)" stroke-width="6" stroke-dasharray="140 110" stroke-linecap="round" fill="none" class="spinner-wave-ring"/>
+              <!-- Stacked Layer Bars -->
+              <rect x="26" y="30" width="48" height="8" rx="4" fill="#06B6D4" class="bar-1"/>
+              <rect x="20" y="46" width="60" height="8" rx="4" fill="#6366F1" class="bar-2"/>
+              <rect x="26" y="62" width="48" height="8" rx="4" fill="#EC4899" class="bar-3"/>
             </svg>
           </div>
         </div>
 
         <div class="text-xs text-gray-500 dark:text-gray-400 text-center">
-          Best for: Data fetching & AI prompt resolution progress
+          Best for: Multitask & parallel execution state
         </div>
       </div>
 
-      <!-- Variant 3: Minimalist Monogram G -->
+      <!-- Variant 3: Hexagonal Logo Core -->
       <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden group">
-        <h3 class="text-lg font-bold mb-1">3. Minimalist "G" Loop</h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">Stylized brand monogram with high-contrast arc sweep.</p>
+        <h3 class="text-lg font-bold mb-1">3. Hexagonal Logo Core</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">Isometric 3D layer hexagon morphing into GenLayer brand mark.</p>
 
         <!-- Preview Area -->
         <div class="w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6">
-          <div class="w-20 h-20">
-            <svg viewBox="0 0 100 100" class="genlayer-spinner-g w-full h-full">
+          <div class="w-24 h-24">
+            <svg viewBox="0 0 100 100" class="genlayer-logo-hex w-full h-full">
               <defs>
-                <linearGradient id="spinnerGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="spinnerLogoGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#A855F7" />
                   <stop offset="100%" stop-color="#EC4899" />
                 </linearGradient>
               </defs>
-              <!-- Outer Track -->
-              <circle cx="50" cy="50" r="36" stroke="currentColor" opacity="0.1" stroke-width="10" fill="none"/>
-              <!-- G Arc Sweep -->
-              <path d="M 50 14 A 36 36 0 1 1 20 32" stroke="url(#spinnerGrad3)" stroke-width="10" stroke-linecap="round" fill="none" class="spinner-arc-g"/>
-              <!-- Inner G Bar -->
-              <line x1="50" y1="50" x2="70" y2="50" stroke="url(#spinnerGrad3)" stroke-width="8" stroke-linecap="round" class="spinner-bar-g"/>
+              <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="url(#spinnerLogoGrad3)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="hex-path"/>
+              <!-- G Inner Stroke -->
+              <path d="M 50 26 A 24 24 0 1 1 28 40" stroke="url(#spinnerLogoGrad3)" stroke-width="6" stroke-linecap="round" fill="none" class="hex-g-inner"/>
+              <line x1="45" y1="50" x2="68" y2="50" stroke="url(#spinnerLogoGrad3)" stroke-width="6" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
 
         <div class="text-xs text-gray-500 dark:text-gray-400 text-center">
-          Best for: Compact button loading state & micro-interactions
+          Best for: Smart Contract verification & Consensus finalizing
         </div>
       </div>
 
     </div>
 
-    <!-- Live Interactive Portal Simulation -->
+    <!-- Portal UI Live Component Simulation -->
     <section class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-800 mb-16">
-      <h3 class="text-2xl font-bold mb-2">Portal UI Interactive Preview</h3>
-      <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Test how the spinner looks inside standard GenLayer Portal components (Buttons, Cards, and Full Page Loading Overlay).</p>
+      <h3 class="text-2xl font-bold mb-2">Portal UI Real Component Simulation</h3>
+      <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Visualizing how the GenLayer Emblem Spinner renders in real Portal contexts.</p>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Button Loaders -->
+        <!-- Button -->
         <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex flex-col gap-4">
-          <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Action Button States</h4>
+          <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Action Button Loaders</h4>
 
           <button class="w-full py-2.5 px-4 bg-indigo-600 text-white rounded-lg font-medium text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
-            <div class="w-4 h-4">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
-                <circle cx="50" cy="50" r="40" stroke="white" stroke-width="10" stroke-dasharray="180 80" stroke-linecap="round" fill="none" class="spinner-outer-ring"/>
+            <div class="w-5 h-5">
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
+                <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="white" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="white" stroke-width="10" stroke-linecap="round"/>
               </svg>
             </div>
-            <span>Executing Intelligent Contract...</span>
+            <span>Deploying Intelligent Contract...</span>
           </button>
 
           <button class="w-full py-2.5 px-4 bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-lg font-medium text-sm flex items-center justify-center gap-2">
-            <div class="w-4 h-4">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
-                <circle cx="50" cy="50" r="40" stroke="#8B5CF6" stroke-width="10" stroke-dasharray="180 80" stroke-linecap="round" fill="none" class="spinner-outer-ring"/>
+            <div class="w-5 h-5">
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
+                <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="#8B5CF6" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="#8B5CF6" stroke-width="10" stroke-linecap="round"/>
               </svg>
             </div>
-            <span>Reaching Consensus...</span>
+            <span>Validating Equivalence...</span>
           </button>
         </div>
 
-        <!-- Card Data Skeleton -->
+        <!-- Card Skeleton -->
         <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex flex-col items-center justify-center min-h-[160px] text-center">
-          <div class="w-10 h-10 mb-3">
-            <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
+          <div class="w-12 h-12 mb-3">
+            <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
               <defs>
-                <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="cardLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#6366F1" />
                   <stop offset="100%" stop-color="#EC4899" />
                 </linearGradient>
               </defs>
-              <circle cx="50" cy="50" r="40" stroke="url(#cardGrad)" stroke-width="8" stroke-dasharray="160 90" stroke-linecap="round" fill="none" class="spinner-outer-ring"/>
-              <circle cx="50" cy="50" r="24" stroke="url(#cardGrad)" stroke-width="6" stroke-dasharray="90 60" stroke-linecap="round" fill="none" class="spinner-inner-ring"/>
+              <circle cx="50" cy="50" r="40" stroke="currentColor" opacity="0.1" stroke-width="8" fill="none"/>
+              <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#cardLogoGrad)" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="url(#cardLogoGrad)" stroke-width="8" stroke-linecap="round"/>
             </svg>
           </div>
-          <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">Evaluating Validator Equivalence...</p>
-          <span class="text-[11px] text-gray-400 mt-1">Studionet • Tx 0x7a8...e94</span>
+          <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">Fetching Web Evidence via Leader Node...</p>
+          <span class="text-[11px] text-gray-400 mt-1">Studionet • Contract 0x3f...9b1</span>
         </div>
 
-        <!-- Full Page Overlay Simulation -->
+        <!-- Full Overlay -->
         <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-950 text-white flex flex-col items-center justify-center min-h-[160px] text-center relative overflow-hidden">
           <div class="absolute inset-0 bg-gradient-to-tr from-indigo-900/20 via-purple-900/20 to-pink-900/20"></div>
           <div class="relative z-10 flex flex-col items-center">
-            <div class="w-12 h-12 mb-3">
-              <svg viewBox="0 0 100 100" class="genlayer-spinner-orbital w-full h-full">
+            <div class="w-14 h-14 mb-3">
+              <svg viewBox="0 0 100 100" class="genlayer-logo-spinner w-full h-full">
                 <defs>
-                  <linearGradient id="overlayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient id="overlayLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#6366F1" />
                     <stop offset="50%" stop-color="#A855F7" />
                     <stop offset="100%" stop-color="#EC4899" />
                   </linearGradient>
                 </defs>
-                <circle cx="50" cy="50" r="42" stroke="url(#overlayGrad)" stroke-width="7" stroke-dasharray="200 60" stroke-linecap="round" fill="none" class="spinner-outer-ring"/>
-                <circle cx="50" cy="50" r="28" stroke="url(#overlayGrad)" stroke-width="6" stroke-dasharray="110 50" stroke-linecap="round" fill="none" class="spinner-inner-ring"/>
-                <circle cx="50" cy="50" r="7" fill="#EC4899" class="spinner-core"/>
+                <circle cx="50" cy="50" r="40" stroke="currentColor" opacity="0.1" stroke-width="7" fill="none"/>
+                <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#overlayLogoGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="url(#overlayLogoGrad)" stroke-width="7" stroke-linecap="round"/>
+                <g class="logo-spinner-stacked-layers">
+                  <line x1="36" y1="36" x2="64" y2="36" stroke="#06B6D4" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="32" y1="50" x2="40" y2="50" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="36" y1="64" x2="64" y2="64" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+                </g>
               </svg>
             </div>
-            <p class="text-sm font-bold tracking-wide">GENLAYER PORTAL</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Finalizing Optimistic Democracy Block</p>
+            <p class="text-sm font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">GENLAYER PORTAL</p>
+            <p class="text-[11px] text-gray-400 mt-0.5">Optimistic Democracy Finality</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Code Assets & Deliverables Section -->
+    <!-- Code Section -->
     <section id="code-section" class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-800 mb-16">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h3 class="text-2xl font-bold">Production Code Assets</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Ready-to-use snippets for SVG, CSS Animation & React (TSX).</p>
-        </div>
-      </div>
-
-      <!-- Tabs -->
+      <h3 class="text-2xl font-bold mb-4">Production Code Snippets</h3>
       <div class="space-y-6">
-        <!-- CSS Animation Code -->
         <div>
           <div class="flex items-center justify-between bg-gray-900 text-gray-300 px-4 py-2 rounded-t-lg text-xs font-mono">
-            <span>GenLayerSpinner.css</span>
-            <button onclick="navigator.clipboard.writeText(document.getElementById('cssSnippet').innerText)" class="text-indigo-400 hover:text-indigo-300">Copy CSS</button>
-          </div>
-          <pre id="cssSnippet" class="bg-gray-950 text-indigo-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto">
-/* GenLayer Spinner Keyframe Animations (60fps GPU Accelerated) */
-@keyframes genlayerRotateOuter {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes genlayerRotateInner {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes genlayerPulseCore {
-  0%, 100% { transform: scale(0.85); opacity: 0.7; }
-  50% { transform: scale(1.15); opacity: 1; }
-}
-
-.genlayer-spinner-orbital {
-  transform-origin: center;
-}
-
-.genlayer-spinner-orbital .spinner-outer-ring {
-  transform-origin: 50px 50px;
-  animation: genlayerRotateOuter 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  stroke-dasharray: 190 70;
-}
-
-.genlayer-spinner-orbital .spinner-inner-ring {
-  transform-origin: 50px 50px;
-  animation: genlayerRotateInner 0.95s linear infinite;
-  stroke-dasharray: 110 50;
-}
-
-.genlayer-spinner-orbital .spinner-core {
-  transform-origin: 50px 50px;
-  animation: genlayerPulseCore 1.4s ease-in-out infinite;
-}
-          </pre>
-        </div>
-
-        <!-- React Component -->
-        <div>
-          <div class="flex items-center justify-between bg-gray-900 text-gray-300 px-4 py-2 rounded-t-lg text-xs font-mono">
-            <span>GenLayerSpinner.tsx (React Component)</span>
-            <button onclick="navigator.clipboard.writeText(document.getElementById('tsxSnippet').innerText)" class="text-indigo-400 hover:text-indigo-300">Copy React TSX</button>
+            <span>GenLayerLogoSpinner.tsx (React Component)</span>
+            <button onclick="navigator.clipboard.writeText(document.getElementById('tsxSnippet').innerText)" class="text-indigo-400 hover:text-indigo-300">Copy React Code</button>
           </div>
           <pre id="tsxSnippet" class="bg-gray-950 text-indigo-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto">
 import React from 'react';
 import './GenLayerSpinner.css';
 
-interface GenLayerSpinnerProps {
-  size?: number; // Size in pixels
-  className?: string;
-  colorScheme?: 'gradient' | 'monochrome' | 'teal';
-}
-
-export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
-  size = 32,
-  className = '',
-  colorScheme = 'gradient'
-}) =&gt; {
-  const gradientId = React.useId();
-
-  return (
-    &lt;svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      className={`genlayer-spinner-orbital ${className}`}
-      role="status"
-      aria-label="Loading GenLayer Portal state..."
-    &gt;
-      &lt;defs&gt;
-        &lt;linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%"&gt;
-          &lt;stop offset="0%" stopColor="#6366F1" /&gt;
-          &lt;stop offset="50%" stopColor="#A855F7" /&gt;
-          &lt;stop offset="100%" stopColor="#EC4899" /&gt;
-        &lt;/linearGradient&gt;
-      &lt;/defs&gt;
-      &lt;circle class="opacity-15" cx="50" cy="50" r="42" stroke="currentColor" strokeWidth="6" fill="none" /&gt;
-      &lt;circle class="spinner-outer-ring" cx="50" cy="50" r="42" stroke={`url(#${gradientId})`} strokeWidth="6" fill="none" strokeLinecap="round" /&gt;
-      &lt;circle class="spinner-inner-ring" cx="50" cy="50" r="28" stroke={`url(#${gradientId})`} strokeWidth="5" fill="none" strokeLinecap="round" /&gt;
-      &lt;circle class="spinner-core" cx="50" cy="50" r="8" fill="#8B5CF6" /&gt;
-    &lt;/svg&gt;
-  );
-};
+export const GenLayerLogoSpinner = ({ size = 36, className = '' }) => (
+  &lt;svg width={size} height={size} viewBox="0 0 100 100" className={`genlayer-logo-spinner ${className}`} role="status"&gt;
+    &lt;defs&gt;
+      &lt;linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
+        &lt;stop offset="0%" stopColor="#6366F1" /&gt;
+        &lt;stop offset="50%" stopColor="#A855F7" /&gt;
+        &lt;stop offset="100%" stopColor="#EC4899" /&gt;
+      &lt;/linearGradient&gt;
+    &lt;/defs&gt;
+    &lt;circle cx="50" cy="50" r="40" stroke="currentColor" opacity="0.1" strokeWidth="8" fill="none" /&gt;
+    &lt;path className="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#logoGrad)" strokeWidth="8" strokeLinecap="round" fill="none" /&gt;
+    &lt;line className="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="url(#logoGrad)" strokeWidth="8" strokeLinecap="round" /&gt;
+  &lt;/svg&gt;
+);
           </pre>
         </div>
       </div>
@@ -408,7 +345,6 @@ export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
   </main>
 
   <script>
-    // Theme toggle logic
     const themeToggleBtn = document.getElementById('themeToggle');
     themeToggleBtn.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');

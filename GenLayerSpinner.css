@@ -1,126 +1,114 @@
 /* ==========================================================================
-   GenLayer Official Spinner - CSS Keyframes & Component Styling
-   Designed for GenLayer Community Portal Loading States
-   Author: Community Contributor
+   GenLayer Logo Spinner - Keyframe Animations & Stylesheet
+   Directly incorporates the official GenLayer Brand Emblem & Stacked Layers
    ========================================================================== */
 
-/* Outer Ring Rotation (Clockwise) */
-@keyframes genlayerRotateOuter {
+/* 1. GenLayer "G" Outer Arc Continuous Rotation */
+@keyframes genlayerGArcRotate {
   0% {
     transform: rotate(0deg);
+    stroke-dasharray: 180 70;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 210 40;
+    stroke-dashoffset: -30;
   }
   100% {
     transform: rotate(360deg);
+    stroke-dasharray: 180 70;
+    stroke-dashoffset: -250;
   }
 }
 
-/* Inner Ring Counter-Rotation (Counter-Clockwise) */
-@keyframes genlayerRotateInner {
-  0% {
-    transform: rotate(360deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-/* Pulse Core Animation (Leader & Consensus Nucleus) */
-@keyframes genlayerPulseCore {
+/* 2. GenLayer "G" Inner Bar Rhythmic Pulse */
+@keyframes genlayerGBarPulse {
   0%, 100% {
-    transform: scale(0.8);
-    opacity: 0.65;
+    opacity: 0.85;
+    transform: scaleX(1);
   }
   50% {
-    transform: scale(1.2);
     opacity: 1;
-    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.8));
+    transform: scaleX(1.18);
+    filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8));
   }
 }
 
-/* Equivalence Wave Dash Shift */
-@keyframes genlayerDashShift {
-  0% {
-    stroke-dashoffset: 0;
-    transform: rotate(0deg);
-  }
-  100% {
-    stroke-dashoffset: 100;
-    transform: rotate(360deg);
-  }
-}
-
-/* Monogram G Arc Sweep */
-@keyframes genlayerGArcSweep {
-  0% {
-    stroke-dasharray: 40 180;
-    stroke-dashoffset: 0;
-    transform: rotate(0deg);
+/* 3. Stacked Intelligence Layers Wave Animation */
+@keyframes genlayerLayerWave {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateY(0);
   }
   50% {
-    stroke-dasharray: 180 40;
-    stroke-dashoffset: -40;
-  }
-  100% {
-    stroke-dasharray: 40 180;
-    stroke-dashoffset: -220;
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(-2px);
   }
 }
 
-/* --- Variant 1: Orbital Consensus (Flagship) --- */
-.genlayer-spinner-orbital {
+/* --- Logo Spinner Components --- */
+.genlayer-logo-spinner {
   transform-origin: center;
   will-change: transform;
 }
 
-.genlayer-spinner-orbital .spinner-outer-ring {
+.genlayer-logo-spinner .logo-spinner-g-arc {
   transform-origin: 50px 50px;
-  animation: genlayerRotateOuter 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  stroke-dasharray: 195 70;
+  animation: genlayerGArcRotate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.genlayer-spinner-orbital .spinner-inner-ring {
+.genlayer-logo-spinner .logo-spinner-g-bar {
   transform-origin: 50px 50px;
-  animation: genlayerRotateInner 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  stroke-dasharray: 110 50;
+  animation: genlayerGBarPulse 1.4s ease-in-out infinite;
 }
 
-.genlayer-spinner-orbital .spinner-core {
+.genlayer-logo-spinner .logo-spinner-stacked-layers .layer-top {
+  transform-origin: 50px 36px;
+  animation: genlayerLayerWave 1.2s ease-in-out infinite;
+}
+
+.genlayer-logo-spinner .logo-spinner-stacked-layers .layer-mid {
+  transform-origin: 36px 50px;
+  animation: genlayerLayerWave 1.2s ease-in-out 0.2s infinite;
+}
+
+.genlayer-logo-spinner .logo-spinner-stacked-layers .layer-bot {
+  transform-origin: 50px 64px;
+  animation: genlayerLayerWave 1.2s ease-in-out 0.4s infinite;
+}
+
+/* --- Variant 2: Stacked Wave Ring --- */
+@keyframes genlayerWaveRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes genlayerBarUndulate {
+  0%, 100% { transform: scaleX(0.85); opacity: 0.6; }
+  50% { transform: scaleX(1.1); opacity: 1; }
+}
+
+.genlayer-logo-wave .spinner-wave-ring {
   transform-origin: 50px 50px;
-  animation: genlayerPulseCore 1.35s ease-in-out infinite;
+  animation: genlayerWaveRotate 1.5s linear infinite;
 }
 
-/* --- Variant 2: Equivalence Wave --- */
-.genlayer-spinner-wave {
-  transform-origin: center;
+.genlayer-logo-wave .bar-1 { animation: genlayerBarUndulate 1s ease-in-out infinite; transform-origin: center; }
+.genlayer-logo-wave .bar-2 { animation: genlayerBarUndulate 1s ease-in-out 0.2s infinite; transform-origin: center; }
+.genlayer-logo-wave .bar-3 { animation: genlayerBarUndulate 1s ease-in-out 0.4s infinite; transform-origin: center; }
+
+/* --- Variant 3: Hexagonal Logo Core --- */
+@keyframes genlayerHexRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.genlayer-spinner-wave .spinner-outer-dashed {
+.genlayer-logo-hex .hex-path {
   transform-origin: 50px 50px;
-  animation: genlayerDashShift 2s linear infinite;
+  animation: genlayerHexRotate 3s linear infinite;
 }
 
-.genlayer-spinner-wave .spinner-triangle {
+.genlayer-logo-hex .hex-g-inner {
   transform-origin: 50px 50px;
-  animation: genlayerRotateInner 3s linear infinite;
-}
-
-.genlayer-spinner-wave .spinner-core-pulse {
-  transform-origin: 50px 50px;
-  animation: genlayerPulseCore 1s ease-in-out infinite;
-}
-
-/* --- Variant 3: Minimalist G Loop --- */
-.genlayer-spinner-g {
-  transform-origin: center;
-}
-
-.genlayer-spinner-g .spinner-arc-g {
-  transform-origin: 50px 50px;
-  animation: genlayerGArcSweep 1.6s ease-in-out infinite;
-}
-
-.genlayer-spinner-g .spinner-bar-g {
-  transform-origin: 50px 50px;
-  animation: genlayerPulseCore 0.8s ease-in-out infinite;
+  animation: genlayerGArcRotate 1.5s ease-in-out infinite;
 }

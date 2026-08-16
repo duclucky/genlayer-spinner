@@ -1,46 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" class="genlayer-spinner-orbital" role="status" aria-label="Loading GenLayer...">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" class="genlayer-logo-spinner" role="status" aria-label="Loading GenLayer...">
   <defs>
-    <linearGradient id="genlayerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="genlayerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#6366F1" />
       <stop offset="50%" stop-color="#A855F7" />
       <stop offset="100%" stop-color="#EC4899" />
     </linearGradient>
     <style>
-      @keyframes genlayerRotateOuter {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+      @keyframes genlayerGArcRotate {
+        0% { transform: rotate(0deg); stroke-dasharray: 180 70; stroke-dashoffset: 0; }
+        50% { stroke-dasharray: 210 40; stroke-dashoffset: -30; }
+        100% { transform: rotate(360deg); stroke-dasharray: 180 70; stroke-dashoffset: -250; }
       }
-      @keyframes genlayerRotateInner {
-        0% { transform: rotate(360deg); }
-        100% { transform: rotate(0deg); }
+      @keyframes genlayerGBarPulse {
+        0%, 100% { opacity: 0.85; transform: scaleX(1); }
+        50% { opacity: 1; transform: scaleX(1.18); }
       }
-      @keyframes genlayerPulseCore {
-        0%, 100% { transform: scale(0.85); opacity: 0.7; }
-        50% { transform: scale(1.15); opacity: 1; }
-      }
-      .genlayer-track { opacity: 0.15; }
-      .spinner-outer-ring {
+      .logo-spinner-track { opacity: 0.12; }
+      .logo-spinner-g-arc {
         transform-origin: 50px 50px;
-        animation: genlayerRotateOuter 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        stroke-dasharray: 190 70;
+        animation: genlayerGArcRotate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       }
-      .spinner-inner-ring {
+      .logo-spinner-g-bar {
         transform-origin: 50px 50px;
-        animation: genlayerRotateInner 0.95s linear infinite;
-        stroke-dasharray: 110 50;
-      }
-      .spinner-core {
-        transform-origin: 50px 50px;
-        animation: genlayerPulseCore 1.4s ease-in-out infinite;
+        animation: genlayerGBarPulse 1.4s ease-in-out infinite;
       }
     </style>
   </defs>
-  <!-- Background Static Tracks -->
-  <circle class="genlayer-track" cx="50" cy="50" r="42" stroke="#6366F1" stroke-width="6" fill="none" />
-  <circle class="genlayer-track" cx="50" cy="50" r="28" stroke="#A855F7" stroke-width="5" fill="none" />
 
-  <!-- Animated Rings & Core -->
-  <circle class="spinner-outer-ring" cx="50" cy="50" r="42" stroke="url(#genlayerGrad)" stroke-width="6" fill="none" stroke-linecap="round" />
-  <circle class="spinner-inner-ring" cx="50" cy="50" r="28" stroke="url(#genlayerGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
-  <circle class="spinner-core" cx="50" cy="50" r="8" fill="#8B5CF6" />
+  <!-- Background Track -->
+  <circle class="logo-spinner-track" cx="50" cy="50" r="40" stroke="#6366F1" stroke-width="8" fill="none" />
+
+  <!-- Animated GenLayer Emblem "G" Mark -->
+  <path class="logo-spinner-g-arc" d="M 50 10 A 40 40 0 1 1 18 34" stroke="url(#genlayerLogoGrad)" stroke-width="8" stroke-linecap="round" fill="none" />
+  <line class="logo-spinner-g-bar" x1="44" y1="50" x2="74" y2="50" stroke="url(#genlayerLogoGrad)" stroke-width="8" stroke-linecap="round" />
+
+  <!-- Inner Stacked Intelligence Layers -->
+  <g class="logo-spinner-stacked-layers">
+    <line x1="36" y1="36" x2="64" y2="36" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" />
+    <line x1="32" y1="50" x2="40" y2="50" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" />
+    <line x1="36" y1="64" x2="64" y2="64" stroke="#EC4899" stroke-width="4" stroke-linecap="round" />
+  </g>
 </svg>
