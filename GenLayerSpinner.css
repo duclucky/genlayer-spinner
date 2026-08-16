@@ -1,12 +1,15 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
-   Pure Unbroken Continuous 360° 3D Spins (Linear 2.2s, Zero Pause)
+   Sequential Timeline: Laser Trace (0-40%) -> Fixed-Axis 3D Spin (45-80%) -> Settle (80-100%)
    ========================================================================== */
 
-/* 1. Official Polygon Laser Vector Path Tracing */
-@keyframes officialLaserTrace {
+/* 1. Laser Light Runs ALL THE WAY First (0% - 40%), then pauses (40% - 100%) */
+@keyframes sequentialLaserTrace {
   0% {
     stroke-dashoffset: 400;
+  }
+  40% {
+    stroke-dashoffset: 0;
   }
   100% {
     stroke-dashoffset: 0;
@@ -23,96 +26,123 @@
   }
 }
 
-/* 3. Dark Mode Center Diamond 360 Degree Vertical Y-Axis Spin (Linear Unbroken) */
-@keyframes centerDiamondYSpinDark {
-  0% {
-    transform: perspective(600px) rotateY(0deg);
+/* 3. Left Wing Stays Still (0-45%), THEN Fixed-Axis 360° 3D Spins (45-80%), THEN Settles (80-100%) */
+@keyframes leftWingSequentialSpin {
+  0%, 45% {
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg);
+    opacity: 0.85;
   }
-  50% {
-    transform: perspective(600px) rotateY(180deg);
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+  62.5% {
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
   }
-  100% {
-    transform: perspective(600px) rotateY(360deg);
+  80% {
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
+    opacity: 0.9;
+  }
+  88%, 100% {
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
+    opacity: 0.85;
   }
 }
 
-/* 4. White Mode Center Diamond 360 Degree Vertical Y-Axis Spin (Linear Unbroken) */
-@keyframes centerDiamondYSpinLight {
-  0% {
-    transform: perspective(600px) rotateY(0deg);
+/* 4. Right Wing Stays Still (0-45%), THEN Fixed-Axis 360° 3D Spins (45-80%), THEN Settles (80-100%) */
+@keyframes rightWingSequentialSpin {
+  0%, 45% {
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg);
+    opacity: 0.85;
   }
-  50% {
+  62.5% {
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
+  }
+  80% {
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
+    opacity: 0.9;
+  }
+  88%, 100% {
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
+    opacity: 0.85;
+  }
+}
+
+/* 5. Center Diamond Stays Still (0-45%), THEN Fixed-Axis 360° Y-Spins (45-80%), THEN Settles (80-100%) */
+@keyframes centerDiamondSequentialSpinDark {
+  0%, 45% {
+    transform: perspective(600px) rotateY(0deg);
+    opacity: 0.85;
+  }
+  62.5% {
     transform: perspective(600px) rotateY(180deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
+  }
+  80% {
+    transform: perspective(600px) rotateY(360deg);
+    opacity: 0.9;
+  }
+  88%, 100% {
+    transform: perspective(600px) rotateY(360deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes centerDiamondSequentialSpinLight {
+  0%, 45% {
+    transform: perspective(600px) rotateY(0deg);
+    opacity: 0.85;
+  }
+  62.5% {
+    transform: perspective(600px) rotateY(180deg);
+    opacity: 1;
     filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
   }
-  100% {
+  80% {
     transform: perspective(600px) rotateY(360deg);
+    opacity: 0.9;
   }
-}
-
-/* 5. Left Wing 360 Degree 3D Diagonal Axis Spin (-0.43, 0.90, 0.2, Linear Unbroken) */
-@keyframes leftWingDiagonalSpinPure {
-  0% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg);
-  }
-  50% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg);
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
-  }
-  100% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
-  }
-}
-
-/* 6. Right Wing 360 Degree 3D Diagonal Axis Spin (0.43, 0.90, 0.2, Linear Unbroken) */
-@keyframes rightWingDiagonalSpinPure {
-  0% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg);
-  }
-  50% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg);
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
-  }
-  100% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
+  88%, 100% {
+    transform: perspective(600px) rotateY(360deg);
+    opacity: 0.85;
   }
 }
 
 /* --- Animation Classes --- */
 .official-laser {
   stroke-dasharray: 120 280;
-  animation: officialLaserTrace 2.2s linear infinite !important;
+  animation: sequentialLaserTrace 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
   transform-origin: 48.88px 45.96px;
 }
 
 .official-laser-rainbow {
   stroke-dasharray: 120 280;
-  animation: officialLaserTrace 2.2s linear infinite, rainbowHueShift 3.3s linear infinite !important;
+  animation: sequentialLaserTrace 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite, rainbowHueShift 3.6s linear infinite !important;
   transform-origin: 48.88px 45.96px;
 }
 
 .official-left-wing {
   transform-origin: 22.13px 45.96px !important;
   transform-style: preserve-3d !important;
-  animation: leftWingDiagonalSpinPure 2.2s linear infinite !important;
+  animation: leftWingSequentialSpin 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
 }
 
 .official-right-wing {
   transform-origin: 75.63px 45.96px !important;
   transform-style: preserve-3d !important;
-  animation: rightWingDiagonalSpinPure 2.2s linear infinite !important;
+  animation: rightWingSequentialSpin 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
 }
 
 .official-center-diamond-dark,
 .official-center-diamond {
   transform-origin: 48.64px 55.7px !important;
   transform-style: preserve-3d !important;
-  animation: centerDiamondYSpinDark 2.2s linear infinite !important;
+  animation: centerDiamondSequentialSpinDark 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
 }
 
 .official-center-diamond-light {
   transform-origin: 48.64px 55.7px !important;
   transform-style: preserve-3d !important;
-  animation: centerDiamondYSpinLight 2.2s linear infinite !important;
+  animation: centerDiamondSequentialSpinLight 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
 }
