@@ -46,26 +46,26 @@ export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
         </linearGradient>
       </defs>
 
-      <!-- Left Wing (Splits Outward -10px & Returns) -->
+      {/* Left Wing (Splits Outward -10px & Returns) */}
       <g className="official-left-wing" fill={fillColor}>
         <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
       </g>
 
-      <!-- Right Wing (Splits Outward +10px & Returns) -->
+      {/* Right Wing (Splits Outward +10px & Returns) */}
       <g className="official-right-wing" fill={fillColor}>
         <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
       </g>
 
-      <!-- 360 Degree Y-Axis Vertical Spin Center Diamond Core -->
+      {/* 360 Degree Y-Axis Vertical Spin Center Diamond Core */}
       <g className={isLight ? "official-center-diamond-light" : "official-center-diamond-dark"} fill={fillColor}>
         <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
       </g>
 
-      <!-- Synchronized Laser Beam Path Trace (Monochrome or 7-Color Rainbow RGB Spectrum) -->
+      {/* Synchronized Laser Beam Path Trace (Monochrome or 7-Color Rainbow RGB Spectrum) */}
       <g fill="none" stroke={rainbow ? `url(#${gradientId})` : fillColor} strokeWidth={rainbow ? 3 : 2.5} strokeLinecap="round" strokeLinejoin="round">
-        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} pathLength={400} points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} pathLength={400} points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} pathLength={400} points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
       </g>
     </svg>
   );

@@ -1,118 +1,90 @@
 /* ==========================================================================
-   Official GenLayer Symbol Animated Spinner Stylesheet
-   Pure Linear Unbroken Continuous 360° 3D Spins (ZERO PAUSE, 60FPS)
+   GenLayer Spinner
+   Smooth two-phase choreography:
+   1) logo stays still while a light beam traces the outline
+   2) beam fades out, then the logo performs one smooth 360deg 3D rotation
    ========================================================================== */
 
-/* 1. Official Polygon Laser Vector Path Tracing */
-@keyframes officialLaserTrace {
+
+/* Phase 1 (0-38%): a short beam travels one full normalized perimeter. */
+@keyframes genlayerLaserTrace {
   0% {
     stroke-dashoffset: 400;
+    opacity: 0;
   }
-  100% {
+  2% {
+    opacity: 1;
+  }
+  34% {
     stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  38%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
 
-/* 2. 7-Color Rainbow RGB Spectrum Hue Shift */
-@keyframes rainbowHueShift {
-  0% {
-    filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(255, 0, 85, 0.9));
-  }
-  100% {
-    filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9));
-  }
-}
-
-/* 3. Dark Mode Center Diamond 360 Degree Vertical Y-Axis Spin (Pure Linear Unbroken) */
-@keyframes centerDiamondYSpinDark {
-  0% {
-    transform: perspective(600px) rotateY(0deg);
-  }
-  50% {
-    transform: perspective(600px) rotateY(180deg);
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
-  }
-  100% {
-    transform: perspective(600px) rotateY(360deg);
-  }
-}
-
-/* 4. White Mode Center Diamond 360 Degree Vertical Y-Axis Spin (Pure Linear Unbroken) */
-@keyframes centerDiamondYSpinLight {
-  0% {
-    transform: perspective(600px) rotateY(0deg);
-  }
-  50% {
-    transform: perspective(600px) rotateY(180deg);
-    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
-  }
-  100% {
-    transform: perspective(600px) rotateY(360deg);
-  }
-}
-
-/* 5. Left Wing Pure Linear Unbroken 360° 3D Diagonal Axis Spin (-0.43, 0.90, 0.2) */
-@keyframes leftWingDiagonalSpinPure {
-  0% {
+/* Phase 2 (40-100%): stay perfectly still first, then rotate at constant speed. */
+@keyframes genlayerLeftWingSpin {
+  0%, 40% {
     transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg);
-  }
-  50% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg);
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
   }
   100% {
     transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
   }
 }
 
-/* 6. Right Wing Pure Linear Unbroken 360° 3D Diagonal Axis Spin (0.43, 0.90, 0.2) */
-@keyframes rightWingDiagonalSpinPure {
-  0% {
+@keyframes genlayerRightWingSpin {
+  0%, 40% {
     transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg);
-  }
-  50% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg);
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
   }
   100% {
     transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
   }
 }
 
-/* --- Animation Classes --- */
-.official-laser {
-  stroke-dasharray: 120 280;
-  animation: officialLaserTrace 2.4s linear infinite !important;
-  transform-origin: 48.88px 45.96px;
+@keyframes genlayerCenterSpin {
+  0%, 40% {
+    transform: perspective(600px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(600px) rotateY(360deg);
+  }
 }
 
+.official-laser,
 .official-laser-rainbow {
-  stroke-dasharray: 120 280;
-  animation: officialLaserTrace 2.4s linear infinite, rainbowHueShift 3.6s linear infinite !important;
-  transform-origin: 48.88px 45.96px;
+  stroke-dasharray: 92 308;
+  stroke-dashoffset: 400;
+  opacity: 0;
+  animation: genlayerLaserTrace 4.8s linear infinite !important;
+  pointer-events: none;
+  will-change: stroke-dashoffset, opacity;
 }
 
 .official-left-wing {
   transform-origin: 22.13px 45.96px !important;
   transform-style: preserve-3d !important;
-  animation: leftWingDiagonalSpinPure 2.4s linear infinite !important;
+  backface-visibility: visible;
+  animation: genlayerLeftWingSpin 4.8s linear infinite !important;
+  will-change: transform;
 }
 
 .official-right-wing {
   transform-origin: 75.63px 45.96px !important;
   transform-style: preserve-3d !important;
-  animation: rightWingDiagonalSpinPure 2.4s linear infinite !important;
+  backface-visibility: visible;
+  animation: genlayerRightWingSpin 4.8s linear infinite !important;
+  will-change: transform;
 }
 
 .official-center-diamond-dark,
+.official-center-diamond-light,
 .official-center-diamond {
   transform-origin: 48.64px 55.7px !important;
   transform-style: preserve-3d !important;
-  animation: centerDiamondYSpinDark 2.4s linear infinite !important;
-}
-
-.official-center-diamond-light {
-  transform-origin: 48.64px 55.7px !important;
-  transform-style: preserve-3d !important;
-  animation: centerDiamondYSpinLight 2.4s linear infinite !important;
+  backface-visibility: visible;
+  animation: genlayerCenterSpin 4.8s linear infinite !important;
+  will-change: transform;
 }
