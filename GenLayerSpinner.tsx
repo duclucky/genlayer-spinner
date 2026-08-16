@@ -4,8 +4,8 @@ import './GenLayerSpinner.css';
 export interface GenLayerSpinnerProps {
   /** Size in pixels (default: 32) */
   size?: number;
-  /** Theme variant: 'dark' (White Logo) | 'light' (Black Logo) | 'auto' */
-  theme?: 'dark' | 'light' | 'auto';
+  /** Component Color Mode: 'on-dark' (White) | 'on-light' (Black) | 'adaptive' (currentColor) */
+  mode?: 'on-dark' | 'on-light' | 'adaptive';
   /** Custom CSS class names */
   className?: string;
   /** Accessibility label */
@@ -14,12 +14,12 @@ export interface GenLayerSpinnerProps {
 
 export const GenLayerSpinner: React.FC<GenLayerSpinnerProps> = ({
   size = 32,
-  theme = 'auto',
+  mode = 'adaptive',
   className = '',
   label = 'Loading GenLayer Portal state...',
 }) => {
-  const isLight = theme === 'light';
-  const color = isLight ? '#09090B' : '#FFFFFF';
+  const fillColor = mode === 'on-light' ? '#09090B' : mode === 'on-dark' ? '#FFFFFF' : 'currentColor';
+  const pulseClass = mode === 'on-light' ? 'official-core-light' : 'official-core-dark';
 
   return (
     <svg
@@ -31,15 +31,15 @@ export const GenLayerSpinner: React.FC<GenLayerSpinnerProps> = ({
       role="status"
       aria-label={label}
     >
-      <!-- All 3 Official Polygons -->
-      <g className={isLight ? "official-core-light" : "official-core-dark"} fill={color}>
+      <!-- Official GenLayer Symbol Polygons -->
+      <g className={pulseClass} fill={fillColor}>
         <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
         <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
         <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
       </g>
 
       <!-- Laser Beam Path Trace -->
-      <g fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke={fillColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
         <polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
         <polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />

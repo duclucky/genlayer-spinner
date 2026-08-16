@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official GenLayer Logo Animated Spinner (Light & Dark Mode)</title>
+  <title>Official GenLayer Logo Animated Spinner (Standalone Modes)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,8 +15,6 @@
               black: '#09090B',
               cardDark: '#121215',
               borderDark: '#27272A',
-              cardLight: '#FFFFFF',
-              borderLight: '#E4E4E7',
             }
           }
         }
@@ -38,10 +36,6 @@
       0%, 100% { opacity: 0.85; transform: scale(0.96); filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.15)); }
       50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3)); }
     }
-    @keyframes officialOrbit {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
 
     .official-laser {
       stroke-dasharray: 120 280;
@@ -56,28 +50,18 @@
       transform-origin: 48.88px 45.96px;
       animation: officialPulseLight 2s ease-in-out infinite !important;
     }
-    .official-orbit-ring {
-      transform-origin: 48.88px 45.96px;
-      animation: officialOrbit 1.4s linear infinite !important;
-      stroke-dasharray: 230 110;
-    }
   </style>
 </head>
-<body class="bg-gray-100 dark:bg-brand-black text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen font-sans selection:bg-black dark:selection:bg-white selection:text-white dark:selection:text-black">
+<body class="bg-brand-black text-gray-100 min-h-screen font-sans selection:bg-white selection:text-black">
 
   <!-- Header -->
-  <header class="border-b border-gray-200 dark:border-brand-border bg-white/90 dark:bg-brand-black/90 backdrop-blur sticky top-0 z-50 transition-colors">
+  <header class="border-b border-brand-border bg-brand-black/90 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
         <!-- Logo Spinner in Header -->
         <div class="w-8 h-8">
           <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-            <g class="official-core-dark dark:inline hidden" fill="#FFFFFF">
-              <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-              <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-              <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-            </g>
-            <g class="official-core-light dark:hidden inline" fill="#09090B">
+            <g class="official-core-dark" fill="#FFFFFF">
               <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
               <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
               <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
@@ -85,24 +69,16 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-semibold tracking-tight">
-            Official GenLayer Spinner
+          <h1 class="text-lg font-semibold tracking-tight text-white">
+            GenLayer Spinner Component
           </h1>
-          <p class="text-xs text-gray-500 dark:text-brand-muted">Dual Light & Dark Background Compatibility</p>
+          <p class="text-xs text-brand-muted">Standalone Component Modes (on-dark, on-light, adaptive)</p>
         </div>
       </div>
 
-      <div class="flex items-center space-x-4">
-        <!-- Live Light / Dark Mode Toggle Button -->
-        <button id="themeToggleBtn" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-zinc-700 transition flex items-center gap-2 border border-gray-300 dark:border-zinc-700">
-          <span class="dark:hidden">🌙 Switch to Dark Mode</span>
-          <span class="hidden dark:inline">☀️ Switch to Light Mode</span>
-        </button>
-
-        <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-white dark:text-black bg-black dark:bg-white rounded-lg hover:opacity-90 transition">
-          Get Code
-        </a>
-      </div>
+      <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-black bg-white rounded-lg hover:bg-zinc-200 transition">
+        Get Component Code
+      </a>
     </div>
   </header>
 
@@ -110,30 +86,30 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/30 rounded-full">
-        Light & Dark Theme Ready
+      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
+        Standalone Component Modes
       </span>
-      <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight">
-        Seamless Dual Background Support
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        GenLayer Spinner Component Modes
       </h2>
-      <p class="mt-3 text-sm text-gray-600 dark:text-brand-muted">
-        High-contrast stark white on dark backgrounds, and jet-black titanium on light backgrounds.
+      <p class="mt-3 text-sm text-brand-muted">
+        The Spinner component features built-in discrete modes (`mode="on-dark"`, `mode="on-light"`, and `mode="adaptive"`) with CSS `currentColor` support.
       </p>
     </div>
 
-    <!-- Side-by-Side Comparison: Light Background vs Dark Background -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+    <!-- 3 Discrete Component Modes Showcase -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 
-      <!-- DARK BACKGROUND CONTAINER (Nền Đen - Logo Trắng) -->
+      <!-- MODE 1: mode="on-dark" -->
       <div class="bg-black rounded-3xl p-8 border border-zinc-800 shadow-2xl flex flex-col items-center relative overflow-hidden">
         <div class="absolute top-4 right-4 bg-zinc-900 text-zinc-300 text-[11px] font-mono px-3 py-1 rounded-full border border-zinc-800">
-          Dark Mode (Nền Đen)
+          mode="on-dark"
         </div>
-        <h3 class="text-lg font-bold mb-1 text-white">Dark Theme Spinner</h3>
-        <p class="text-xs text-zinc-400 mb-8 text-center">Stark White symbol & soft white glow over pure black background.</p>
+        <h3 class="text-base font-bold mb-1 text-white">1. On-Dark Mode</h3>
+        <p class="text-xs text-zinc-400 mb-8 text-center">Stark White logo tuned for dark backgrounds & cards.</p>
 
-        <!-- Preview Box Dark -->
-        <div class="w-full h-60 rounded-2xl bg-zinc-950 flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900">
+        <!-- Preview Box -->
+        <div class="w-full h-56 rounded-2xl bg-zinc-950 flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900">
           <div class="w-28 h-28">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
               <g class="official-core-dark" fill="#FFFFFF">
@@ -151,20 +127,20 @@
         </div>
 
         <div class="text-xs text-zinc-400 font-mono">
-          Background: #000000 • Logo: #FFFFFF
+          &lt;GenLayerSpinner mode="on-dark" /&gt;
         </div>
       </div>
 
-      <!-- LIGHT BACKGROUND CONTAINER (Nền Trắng - Logo Đen) -->
+      <!-- MODE 2: mode="on-light" -->
       <div class="bg-white rounded-3xl p-8 border border-gray-300 shadow-xl flex flex-col items-center relative overflow-hidden text-gray-900">
         <div class="absolute top-4 right-4 bg-gray-100 text-gray-700 text-[11px] font-mono px-3 py-1 rounded-full border border-gray-300">
-          Light Mode (Nền Trắng)
+          mode="on-light"
         </div>
-        <h3 class="text-lg font-bold mb-1 text-black">Light Theme Spinner</h3>
-        <p class="text-xs text-gray-500 mb-8 text-center">Jet-Black symbol & crisp contrast over pure white background.</p>
+        <h3 class="text-base font-bold mb-1 text-black">2. On-Light Mode</h3>
+        <p class="text-xs text-gray-500 mb-8 text-center">Jet-Black logo tuned for white/light backgrounds.</p>
 
         <!-- Preview Box Light -->
-        <div class="w-full h-60 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-6 overflow-hidden border border-gray-200">
+        <div class="w-full h-56 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-6 overflow-hidden border border-gray-200">
           <div class="w-28 h-28">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
               <g class="official-core-light" fill="#09090B">
@@ -182,79 +158,68 @@
         </div>
 
         <div class="text-xs text-gray-600 font-mono">
-          Background: #FFFFFF • Logo: #09090B
+          &lt;GenLayerSpinner mode="on-light" /&gt;
+        </div>
+      </div>
+
+      <!-- MODE 3: mode="adaptive" (currentColor) -->
+      <div class="bg-brand-card rounded-3xl p-8 border border-zinc-800 shadow-2xl flex flex-col items-center relative overflow-hidden text-cyan-400">
+        <div class="absolute top-4 right-4 bg-cyan-950 text-cyan-400 text-[11px] font-mono px-3 py-1 rounded-full border border-cyan-800">
+          mode="adaptive"
+        </div>
+        <h3 class="text-base font-bold mb-1 text-white">3. Adaptive (currentColor)</h3>
+        <p class="text-xs text-zinc-400 mb-8 text-center">Inherits text color automatically from any parent wrapper.</p>
+
+        <!-- Preview Box Adaptive -->
+        <div class="w-full h-56 rounded-2xl bg-zinc-950 flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900 text-cyan-400">
+          <div class="w-28 h-28">
+            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+              <g class="official-core-dark" fill="currentColor">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="text-xs text-cyan-300 font-mono">
+          &lt;GenLayerSpinner mode="adaptive" /&gt;
         </div>
       </div>
 
     </div>
 
-    <!-- UI Button & Card Loading States (Adaptive Theme) -->
-    <section class="bg-white dark:bg-brand-card rounded-2xl p-8 border border-gray-200 dark:border-brand-border transition-colors mb-16">
-      <h3 class="text-base font-semibold mb-2">Portal UI Adaptive Buttons & Cards</h3>
-      <p class="text-xs text-gray-500 dark:text-brand-muted mb-6">Demonstrating spinner adaptation across dark and light UI components.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Dark Button -->
-        <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col gap-3">
-          <button class="w-full py-3 px-4 bg-white text-black rounded-lg font-semibold text-xs flex items-center justify-center gap-2.5 hover:bg-zinc-200 transition">
-            <div class="w-4 h-4">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#000000">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </svg>
-            </div>
-            <span>Executing Intelligent Contract...</span>
-          </button>
-        </div>
-
-        <!-- Light Button -->
-        <div class="p-5 rounded-xl border border-gray-300 bg-gray-50 flex flex-col gap-3">
-          <button class="w-full py-3 px-4 bg-black text-white rounded-lg font-semibold text-xs flex items-center justify-center gap-2.5 hover:bg-zinc-800 transition">
-            <div class="w-4 h-4">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </svg>
-            </div>
-            <span>Validating Equivalence...</span>
-          </button>
-        </div>
-
-        <!-- Card Mock -->
-        <div class="p-5 rounded-xl border border-gray-300 dark:border-zinc-800 bg-gray-50 dark:bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
-          <p class="text-xs font-bold tracking-wider">GENLAYER PORTAL</p>
-          <span class="text-[10px] text-gray-500 dark:text-zinc-500 mt-1">Finalizing Block</span>
-        </div>
-      </div>
-    </section>
-
     <!-- Code Snippet -->
-    <section id="code-section" class="bg-white dark:bg-brand-card rounded-2xl p-8 border border-gray-200 dark:border-brand-border mb-16 transition-colors">
-      <h3 class="text-base font-semibold mb-4">Adaptive Light & Dark React Code</h3>
+    <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
+      <h3 class="text-base font-semibold mb-4 text-white">GenLayer Spinner Component Code (Mode Prop)</h3>
       <div>
         <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerSpinner.tsx (Auto Theme Component)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeTheme').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
+          <span>GenLayerSpinner.tsx (Component Modes)</span>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('codeMode').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
         </div>
-        <pre id="codeTheme" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre id="codeMode" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
 import React from 'react';
 import './GenLayerSpinner.css';
 
 export interface GenLayerSpinnerProps {
   size?: number;
-  theme?: 'dark' | 'light' | 'auto'; // 'dark' = white logo, 'light' = black logo
+  mode?: 'on-dark' | 'on-light' | 'adaptive';
   className?: string;
 }
 
 export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
   size = 32,
-  theme = 'auto',
+  mode = 'adaptive',
   className = '',
 }) =&gt; {
-  const isLight = theme === 'light';
-  const color = isLight ? '#09090B' : '#FFFFFF';
+  const fillColor = mode === 'on-light' ? '#09090B' : mode === 'on-dark' ? '#FFFFFF' : 'currentColor';
+  const pulseClass = mode === 'on-light' ? 'official-core-light' : 'official-core-dark';
 
   return (
     &lt;svg
@@ -265,12 +230,12 @@ export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
       className={`inline-block ${className}`}
       role="status"
     &gt;
-      &lt;g className={isLight ? "official-core-light" : "official-core-dark"} fill={color}&gt;
+      &lt;g className={pulseClass} fill={fillColor}&gt;
         &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
         &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
         &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
       &lt;/g&gt;
-      &lt;g fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
+      &lt;g fill="none" stroke={fillColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
         &lt;polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
         &lt;polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
         &lt;polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
@@ -284,12 +249,5 @@ export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
 
   </main>
 
-  <!-- Interactive Light/Dark Theme Switcher Script -->
-  <script>
-    const themeBtn = document.getElementById('themeToggleBtn');
-    themeBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-    });
-  </script>
 </body>
 </html>
