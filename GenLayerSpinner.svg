@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -22 161.76 135.93" width="128" height="128" style="overflow: visible; perspective: 800px;" role="status" aria-label="Loading GenLayer...">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 137.76 131.93" width="128" height="128" style="overflow: visible; perspective: 800px;" role="status" aria-label="Loading GenLayer...">
   <defs>
     <!-- 7-Color Rainbow RGB Linear Gradient -->
     <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -29,43 +29,23 @@
         0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(255, 0, 85, 0.9)); }
         100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9)); }
       }
-      /* Center Diamond Full 360 Y-Axis Flip */
-      @keyframes centerDiamondYSpin {
-        0% { transform: perspective(600px) rotateY(0deg) scale(0.96); opacity: 0.85; }
-        50% { transform: perspective(600px) rotateY(180deg) scale(1.22); opacity: 1; filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95)); }
-        100% { transform: perspective(600px) rotateY(360deg) scale(0.96); opacity: 0.85; }
+      /* Center Diamond Fixed Y-Axis 360 Spin */
+      @keyframes centerDiamondYSpinFixed {
+        0% { transform: perspective(600px) rotateY(0deg); }
+        50% { transform: perspective(600px) rotateY(180deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        100% { transform: perspective(600px) rotateY(360deg); }
       }
-      /* Left Wing Full Smooth 360 Degree 3D Diagonal Axis Flip */
-      @keyframes leftWingFull360Flip {
-        0% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg) translateX(0px);
-          opacity: 0.85;
-        }
-        50% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg) translateX(-12px);
-          opacity: 1;
-          filter: drop-shadow(-6px 6px 14px rgba(255, 255, 255, 0.95));
-        }
-        100% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) translateX(0px);
-          opacity: 0.85;
-        }
+      /* Left Wing Fixed 3D Diagonal Axis 360 Spin */
+      @keyframes leftWingDiagonalSpinFixed {
+        0% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg); }
+        50% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        100% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg); }
       }
-      /* Right Wing Full Smooth 360 Degree 3D Diagonal Axis Flip */
-      @keyframes rightWingFull360Flip {
-        0% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg) translateX(0px);
-          opacity: 0.85;
-        }
-        50% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg) translateX(12px);
-          opacity: 1;
-          filter: drop-shadow(6px 6px 14px rgba(255, 255, 255, 0.95));
-        }
-        100% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) translateX(0px);
-          opacity: 0.85;
-        }
+      /* Right Wing Fixed 3D Diagonal Axis 360 Spin */
+      @keyframes rightWingDiagonalSpinFixed {
+        0% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg); }
+        50% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        100% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg); }
       }
 
       .official-laser-rainbow {
@@ -76,34 +56,34 @@
       .official-left-wing {
         transform-origin: 22.13px 45.96px;
         transform-style: preserve-3d;
-        animation: leftWingFull360Flip 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        animation: leftWingDiagonalSpinFixed 2s linear infinite;
       }
       .official-right-wing {
         transform-origin: 75.63px 45.96px;
         transform-style: preserve-3d;
-        animation: rightWingFull360Flip 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        animation: rightWingDiagonalSpinFixed 2s linear infinite;
       }
       .official-center-diamond {
         transform-origin: 48.64px 55.7px;
         transform-style: preserve-3d;
-        animation: centerDiamondYSpin 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        animation: centerDiamondYSpinFixed 2s linear infinite;
       }
     </style>
   </defs>
 
-  <!-- Left Wing (Full 360° Smooth 3D Diagonal Flip) -->
+  <!-- Left Wing (Fixed 3D Diagonal Axis 360 Spin) -->
   <g class="official-left-wing">
     <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
   </g>
 
-  <!-- Right Wing (Full 360° Smooth 3D Diagonal Flip) -->
+  <!-- Right Wing (Fixed 3D Diagonal Axis 360 Spin) -->
   <g class="official-right-wing">
     <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
   </g>
 
-  <!-- 360 Degree Y-Spin Center Diamond Core -->
+  <!-- Center Diamond (Fixed Y-Axis 360 Spin) -->
   <g class="official-center-diamond">
     <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />

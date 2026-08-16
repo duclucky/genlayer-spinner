@@ -1,6 +1,6 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
-   Full 360° Smooth 3D Diagonal Axis Flips (Left Wing, Right Wing & Core)
+   Pure Fixed-Axis 360° 3D Spins (No Wobble, No Drift, Silky 60FPS)
    ========================================================================== */
 
 /* 1. Official Polygon Laser Vector Path Tracing */
@@ -23,71 +23,45 @@
   }
 }
 
-/* 3. Dark Mode Center Diamond 360 Degree Vertical Y-Axis Spin */
-@keyframes centerDiamondYSpinDark {
+/* 3. Fixed Center Diamond 360 Degree Y-Axis Spin (No Wobble) */
+@keyframes centerDiamondYSpinFixed {
   0% {
-    transform: perspective(600px) rotateY(0deg) scale(0.96);
-    opacity: 0.85;
+    transform: perspective(600px) rotateY(0deg);
   }
   50% {
-    transform: perspective(600px) rotateY(180deg) scale(1.22);
-    opacity: 1;
-    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
+    transform: perspective(600px) rotateY(180deg);
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
   }
   100% {
-    transform: perspective(600px) rotateY(360deg) scale(0.96);
-    opacity: 0.85;
+    transform: perspective(600px) rotateY(360deg);
   }
 }
 
-/* 4. White Mode Center Diamond 360 Degree Vertical Y-Axis Spin */
-@keyframes centerDiamondYSpinLight {
+/* 4. Left Wing Fixed 3D Diagonal Axis 360 Spin (No Wobble) */
+@keyframes leftWingDiagonalSpinFixed {
   0% {
-    transform: perspective(600px) rotateY(0deg) scale(0.96);
-    opacity: 0.85;
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg);
   }
   50% {
-    transform: perspective(600px) rotateY(180deg) scale(1.22);
-    opacity: 1;
-    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg);
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
   }
   100% {
-    transform: perspective(600px) rotateY(360deg) scale(0.96);
-    opacity: 0.85;
+    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
   }
 }
 
-/* 5. Left Wing Full Smooth 360 Degree 3D Diagonal Axis Flip (-0.43, 0.90, 0.2) */
-@keyframes leftWingFull360Flip {
+/* 5. Right Wing Fixed 3D Diagonal Axis 360 Spin (No Wobble) */
+@keyframes rightWingDiagonalSpinFixed {
   0% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg) translateX(0px);
-    opacity: 0.85;
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg);
   }
   50% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg) translateX(-12px);
-    opacity: 1;
-    filter: drop-shadow(-6px 6px 14px rgba(255, 255, 255, 0.95));
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg);
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
   }
   100% {
-    transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) translateX(0px);
-    opacity: 0.85;
-  }
-}
-
-/* 6. Right Wing Full Smooth 360 Degree 3D Diagonal Axis Flip (0.43, 0.90, 0.2) */
-@keyframes rightWingFull360Flip {
-  0% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg) translateX(0px);
-    opacity: 0.85;
-  }
-  50% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg) translateX(12px);
-    opacity: 1;
-    filter: drop-shadow(6px 6px 14px rgba(255, 255, 255, 0.95));
-  }
-  100% {
-    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) translateX(0px);
-    opacity: 0.85;
+    transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
   }
 }
 
@@ -107,23 +81,19 @@
 .official-left-wing {
   transform-origin: 22.13px 45.96px !important;
   transform-style: preserve-3d !important;
-  animation: leftWingFull360Flip 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+  animation: leftWingDiagonalSpinFixed 2s linear infinite !important;
 }
 
 .official-right-wing {
   transform-origin: 75.63px 45.96px !important;
   transform-style: preserve-3d !important;
-  animation: rightWingFull360Flip 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+  animation: rightWingDiagonalSpinFixed 2s linear infinite !important;
 }
 
-.official-center-diamond-dark {
+.official-center-diamond-dark,
+.official-center-diamond-light,
+.official-center-diamond {
   transform-origin: 48.64px 55.7px !important;
   transform-style: preserve-3d !important;
-  animation: centerDiamondYSpinDark 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
-}
-
-.official-center-diamond-light {
-  transform-origin: 48.64px 55.7px !important;
-  transform-style: preserve-3d !important;
-  animation: centerDiamondYSpinLight 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+  animation: centerDiamondYSpinFixed 2s linear infinite !important;
 }
