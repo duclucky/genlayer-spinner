@@ -1,18 +1,18 @@
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export interface GenLayerLaserSpinnerProps {
+export interface GenLayerExactSpinnerProps {
   /** Size in pixels (default: 32) */
   size?: number;
   /** Custom CSS class names */
   className?: string;
-  /** Laser color (default: white) */
+  /** Stroke color (default: #FFFFFF) */
   strokeColor?: string;
   /** Accessibility label */
   label?: string;
 }
 
-export const GenLayerSpinner: React.FC<GenLayerLaserSpinnerProps> = ({
+export const GenLayerSpinner: React.FC<GenLayerExactSpinnerProps> = ({
   size = 32,
   className = '',
   strokeColor = '#FFFFFF',
@@ -27,15 +27,35 @@ export const GenLayerSpinner: React.FC<GenLayerLaserSpinnerProps> = ({
       role="status"
       aria-label={label}
     >
+      <!-- Base Contour -->
       <path
-        d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z"
+        d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z"
         fill="none"
         stroke="#27272A"
         strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z"
+        fill="none"
+        stroke="#27272A"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+
+      <!-- Animated Laser Path -->
+      <path
+        className="anim-laser-path"
+        d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z"
+        fill="none"
+        stroke={strokeColor}
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
         className="anim-laser-path"
-        d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z"
+        d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z"
         fill="none"
         stroke={strokeColor}
         strokeWidth="4"
