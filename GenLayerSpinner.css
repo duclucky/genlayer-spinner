@@ -1,6 +1,6 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
-   7-Color Rainbow RGB Spectrum Laser & Synchronized Y-Axis Spin
+   Synchronized 360 Degree Y-Axis Vertical Center Diamond Spin & Wing Split
    ========================================================================== */
 
 /* 1. Official Polygon Laser Vector Path Tracing */
@@ -23,16 +23,16 @@
   }
 }
 
-/* 3. Center Diamond 360 Degree Vertical Y-Axis Spin */
-@keyframes centerDiamondYSpin {
+/* 3. Dark Mode Center Diamond 360 Degree Vertical Y-Axis Spin */
+@keyframes centerDiamondYSpinDark {
   0%, 35% {
     transform: perspective(600px) rotateY(0deg) scale(0.96);
     opacity: 0.85;
   }
-  55% {
-    transform: perspective(600px) rotateY(180deg) scale(1.2);
+  52% {
+    transform: perspective(600px) rotateY(180deg) scale(1.22);
     opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
   }
   70% {
     transform: perspective(600px) rotateY(360deg) scale(1);
@@ -44,15 +44,52 @@
   }
 }
 
-/* 4. Outer Wings Micro Breathing Pulse */
-@keyframes wingsPulse {
-  0%, 100% {
+/* 4. White Mode Center Diamond 360 Degree Vertical Y-Axis Spin */
+@keyframes centerDiamondYSpinLight {
+  0%, 35% {
+    transform: perspective(600px) rotateY(0deg) scale(0.96);
     opacity: 0.85;
-    transform: scale(0.97);
   }
-  50% {
+  52% {
+    transform: perspective(600px) rotateY(180deg) scale(1.22);
     opacity: 1;
-    transform: scale(1.01);
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
+  }
+  70% {
+    transform: perspective(600px) rotateY(360deg) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: perspective(600px) rotateY(360deg) scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+/* 5. Left Wing Split Outward & Return (-10px) */
+@keyframes leftWingSplit {
+  0%, 35% {
+    transform: perspective(600px) translateX(0px) scale(0.97);
+  }
+  52% {
+    transform: perspective(600px) translateX(-10px) scale(0.99);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  }
+  75%, 100% {
+    transform: perspective(600px) translateX(0px) scale(0.97);
+  }
+}
+
+/* 6. Right Wing Split Outward & Return (+10px) */
+@keyframes rightWingSplit {
+  0%, 35% {
+    transform: perspective(600px) translateX(0px) scale(0.97);
+  }
+  52% {
+    transform: perspective(600px) translateX(10px) scale(0.99);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  }
+  75%, 100% {
+    transform: perspective(600px) translateX(0px) scale(0.97);
   }
 }
 
@@ -69,13 +106,26 @@
   transform-origin: 48.88px 45.96px;
 }
 
-.official-wings {
-  transform-origin: 48.88px 45.96px;
-  animation: wingsPulse 2s ease-in-out infinite !important;
+.official-left-wing {
+  transform-origin: 22px 45.96px !important;
+  transform-style: preserve-3d !important;
+  animation: leftWingSplit 1.6s ease-in-out infinite !important;
 }
 
-.official-center-diamond {
+.official-right-wing {
+  transform-origin: 75px 45.96px !important;
+  transform-style: preserve-3d !important;
+  animation: rightWingSplit 1.6s ease-in-out infinite !important;
+}
+
+.official-center-diamond-dark {
   transform-origin: 48.64px 55.7px !important;
   transform-style: preserve-3d !important;
-  animation: centerDiamondYSpin 1.6s ease-in-out infinite !important;
+  animation: centerDiamondYSpinDark 1.6s ease-in-out infinite !important;
+}
+
+.official-center-diamond-light {
+  transform-origin: 48.64px 55.7px !important;
+  transform-style: preserve-3d !important;
+  animation: centerDiamondYSpinLight 1.6s ease-in-out infinite !important;
 }

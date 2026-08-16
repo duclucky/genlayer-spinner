@@ -46,9 +46,13 @@ export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
         </linearGradient>
       </defs>
 
-      <!-- Outer Left & Right Wings Base -->
-      <g className="official-wings" fill={fillColor}>
+      <!-- Left Wing (Splits Outward -10px & Returns) -->
+      <g className="official-left-wing" fill={fillColor}>
         <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+      </g>
+
+      <!-- Right Wing (Splits Outward +10px & Returns) -->
+      <g className="official-right-wing" fill={fillColor}>
         <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
       </g>
 
