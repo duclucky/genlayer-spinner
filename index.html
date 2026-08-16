@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Exact Logo Laser Path Trace Spinner</title>
+  <title>Official GenLayer Logo Animated Spinner Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -25,27 +25,32 @@
   <link rel="stylesheet" href="GenLayerSpinner.css">
 
   <style>
-    @keyframes laserTrace {
-      0% {
-        stroke-dashoffset: 360;
-      }
-      100% {
-        stroke-dashoffset: 0;
-      }
+    @keyframes officialLaserTrace {
+      0% { stroke-dashoffset: 400; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes officialPulse {
+      0%, 100% { opacity: 0.85; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); }
+    }
+    @keyframes officialOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
-    @keyframes subtlePulse {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); }
+    .official-laser {
+      stroke-dasharray: 120 280;
+      animation: officialLaserTrace 1.6s linear infinite !important;
+      transform-origin: 48.88px 45.96px;
     }
-
-    .anim-laser-path {
-      stroke-dasharray: 100 260;
-      animation: laserTrace 1.6s linear infinite !important;
+    .official-core {
+      transform-origin: 48.88px 45.96px;
+      animation: officialPulse 2s ease-in-out infinite !important;
     }
-
-    .anim-subtle-pulse {
-      animation: subtlePulse 2s ease-in-out infinite !important;
+    .official-orbit-ring {
+      transform-origin: 48.88px 45.96px;
+      animation: officialOrbit 1.4s linear infinite !important;
+      stroke-dasharray: 180 80;
     }
   </style>
 </head>
@@ -55,25 +60,26 @@
   <header class="border-b border-brand-border bg-brand-black/90 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <!-- Live Precision Vector Spinner in Header -->
+        <!-- Official Logo Spinner in Header -->
         <div class="w-8 h-8">
-          <svg viewBox="0 0 100 100" class="w-full h-full">
-            <path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#27272A" stroke-width="4" />
-            <path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#27272A" stroke-width="4" />
-            <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-            <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <svg viewBox="0 0 97.76 91.93" class="w-full h-full">
+            <g class="official-core" fill="#FFFFFF">
+              <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+              <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+              <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
+            </g>
           </svg>
         </div>
         <div>
           <h1 class="text-lg font-semibold tracking-tight text-white">
-            GenLayer Exact Logo Spinner
+            Official GenLayer Spinner
           </h1>
-          <p class="text-xs text-brand-muted">Authentic Geometry Laser Path Trace</p>
+          <p class="text-xs text-brand-muted">Verified GenLayer Vector Geometry</p>
         </div>
       </div>
 
       <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-black bg-white rounded-lg hover:bg-zinc-200 transition">
-        Get Code Assets
+        Get Official Code
       </a>
     </div>
   </header>
@@ -82,39 +88,41 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-zinc-400 bg-zinc-900 border border-zinc-800 rounded-full">
-        100% Exact Logo Geometry
+      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
+        100% Official SVG Geometry Match
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Authentic GenLayer Emblem Laser Motion
+        Official GenLayer Symbol Motion
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        Precision vector tracing along the exact contours of the official GenLayer delta emblem.
+        Built using the exact official SVG polygon coordinates from GenLayer's brand guidelines.
       </p>
     </div>
 
     <!-- Main Showcase Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 
-      <!-- Style 1: Laser Vector Trace (Flagship) -->
+      <!-- Style 1: Official Laser Path Trace (Flagship) -->
       <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
         <div class="absolute top-3 right-3 bg-zinc-800 text-zinc-300 text-[11px] font-mono px-2.5 py-1 rounded-md border border-zinc-700">
           Flagship Style 1
         </div>
-        <h3 class="text-base font-semibold mb-1 text-white">1. Laser Vector Path Trace</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Laser light beam traveling along the exact GenLayer logo outline.</p>
+        <h3 class="text-base font-semibold mb-1 text-white">1. Official Laser Vector Trace</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Laser light beam traveling along the exact official polygon paths.</p>
 
         <!-- Preview Box -->
         <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
           <div class="w-28 h-28">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <!-- Dark Base Contour -->
-              <path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#27272A" stroke-width="4" stroke-linejoin="round" />
-              <path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#27272A" stroke-width="4" stroke-linejoin="round" />
-
-              <!-- Animated Laser Path -->
-              <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <svg viewBox="0 0 97.76 91.93" class="w-full h-full">
+              <g class="official-core" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
+              </g>
+              <g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+              </g>
             </svg>
           </div>
         </div>
@@ -123,27 +131,29 @@
         <div class="flex items-center space-x-6 text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
-              <svg viewBox="0 0 100 100" class="w-full h-full">
-                <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
-                <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+              <svg viewBox="0 0 97.76 91.93" class="w-full h-full" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
               </svg>
             </div>
             <span>16px</span>
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-6 h-6">
-              <svg viewBox="0 0 100 100" class="w-full h-full">
-                <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-                <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+              <svg viewBox="0 0 97.76 91.93" class="w-full h-full" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
               </svg>
             </div>
             <span>24px</span>
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-8 h-8">
-              <svg viewBox="0 0 100 100" class="w-full h-full">
-                <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
-                <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+              <svg viewBox="0 0 97.76 91.93" class="w-full h-full" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
               </svg>
             </div>
             <span>32px</span>
@@ -151,49 +161,49 @@
         </div>
       </div>
 
-      <!-- Style 2: Solid Fill Emblem Pulse -->
+      <!-- Style 2: Official Precision Orbit -->
       <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
-        <h3 class="text-base font-semibold mb-1 text-white">2. Solid Fill Emblem Pulse</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Solid matte GenLayer emblem with subtle laser outline.</p>
+        <h3 class="text-base font-semibold mb-1 text-white">2. Official Symbol + Precision Orbit</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Official symbol centered inside rotating orbital ring.</p>
 
         <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
           <div class="w-28 h-28">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <!-- Solid Emblem -->
-              <g fill="#18181B">
-                <path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" />
-                <path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" />
+            <svg viewBox="-20 -20 137.76 131.93" class="w-full h-full">
+              <circle cx="48.88" cy="45.96" r="58" stroke="#27272A" stroke-width="4" fill="none"/>
+              <circle class="official-orbit-ring" cx="48.88" cy="45.96" r="58" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <g class="official-core" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
               </g>
-              <!-- Outer Laser Trace -->
-              <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
-              <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
 
         <div class="text-xs text-zinc-400 font-mono">
-          Solid Core + Outline Laser
+          Official Geometry + Orbit Ring
         </div>
       </div>
 
-      <!-- Style 3: Minimalist Solid Glow -->
+      <!-- Style 3: Minimalist Solid Pulse -->
       <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
-        <h3 class="text-base font-semibold mb-1 text-white">3. Minimalist Solid Glow</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Pure solid white emblem with subtle breathing glow.</p>
+        <h3 class="text-base font-semibold mb-1 text-white">3. Minimalist Solid Pulse</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Official GenLayer symbol with subtle breathing pulse.</p>
 
         <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
           <div class="w-28 h-28">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <g class="anim-subtle-pulse" fill="#FFFFFF">
-                <path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" />
-                <path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" />
+            <svg viewBox="0 0 97.76 91.93" class="w-full h-full">
+              <g class="official-core" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
               </g>
             </svg>
           </div>
         </div>
 
         <div class="text-xs text-zinc-400 font-mono">
-          Pure Solid White Glow
+          Pure Monochromatic Glow
         </div>
       </div>
 
@@ -202,17 +212,16 @@
     <!-- UI Component Demo -->
     <section class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
       <h3 class="text-base font-semibold mb-2 text-white">Portal Button & Card Loading States</h3>
-      <p class="text-xs text-brand-muted mb-6">Demonstrating the exact GenLayer logo spinner in real Portal UI elements.</p>
+      <p class="text-xs text-brand-muted mb-6">Demonstrating the official GenLayer symbol spinner in real Portal UI elements.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col gap-3">
           <button class="w-full py-3 px-4 bg-white text-black rounded-lg font-semibold text-xs flex items-center justify-center gap-2.5 hover:bg-zinc-200 transition">
             <div class="w-4 h-4">
-              <svg viewBox="0 0 100 100" class="w-full h-full">
-                <path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#E4E4E7" stroke-width="8" />
-                <path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#E4E4E7" stroke-width="8" />
-                <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" />
-                <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" />
+              <svg viewBox="0 0 97.76 91.93" class="w-full h-full" fill="#000000">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#FFFFFF" />
               </svg>
             </div>
             <span>Executing Intelligent Contract...</span>
@@ -221,9 +230,12 @@
 
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col items-center justify-center min-h-[100px] text-center">
           <div class="w-7 h-7 mb-2">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <path class="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-              <path class="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+            <svg viewBox="0 0 97.76 91.93" class="w-full h-full">
+              <g class="official-core" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
+              </g>
             </svg>
           </div>
           <p class="text-xs text-zinc-300 font-medium">Validating Equivalence...</p>
@@ -238,25 +250,27 @@
 
     <!-- Code Snippet -->
     <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-base font-semibold mb-4 text-white">Exact Logo Laser Path Trace Code</h3>
+      <h3 class="text-base font-semibold mb-4 text-white">Official GenLayer Symbol React Code</h3>
       <div>
         <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerExactLogoSpinner.tsx (React Component)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeExact').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
+          <span>GenLayerOfficialSymbolSpinner.tsx (React Component)</span>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('codeOfficial').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
         </div>
-        <pre id="codeExact" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre id="codeOfficial" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export const GenLayerExactLogoSpinner = ({ size = 32, className = '' }) => (
-  &lt;svg width={size} height={size} viewBox="0 0 100 100" className={`inline-block ${className}`} role="status"&gt;
-    &lt;!-- Dark Base Contour --&gt;
-    &lt;path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#27272A" strokeWidth="4" strokeLinejoin="round" /&gt;
-    &lt;path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#27272A" strokeWidth="4" strokeLinejoin="round" /&gt;
-
-    &lt;!-- Animated Laser Trace --&gt;
-    &lt;path className="anim-laser-path" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /&gt;
-    &lt;path className="anim-laser-path" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /&gt;
+export const GenLayerOfficialSymbolSpinner = ({ size = 32, className = '' }) => (
+  &lt;svg width={size} height={size} viewBox="0 0 97.76 91.93" className={`inline-block ${className}`} role="status"&gt;
+    &lt;g className="official-core" fill="#FFFFFF"&gt;
+      &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+      &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+      &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" /&gt;
+    &lt;/g&gt;
+    &lt;g fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
+      &lt;polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+      &lt;polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+    &lt;/g&gt;
   &lt;/svg&gt;
 );
         </pre>

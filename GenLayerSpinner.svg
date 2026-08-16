@@ -1,24 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" role="status" aria-label="Loading GenLayer...">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97.76 91.93" width="128" height="128" role="status" aria-label="Loading GenLayer...">
   <defs>
     <style>
-      @keyframes laserPathSvg {
-        0% { stroke-dashoffset: 360; }
+      @keyframes officialLaserTrace {
+        0% { stroke-dashoffset: 400; }
         100% { stroke-dashoffset: 0; }
       }
-      .svg-laser-trace {
-        stroke-dasharray: 100 260;
-        animation: laserPathSvg 1.6s linear infinite;
+      @keyframes officialPulse {
+        0%, 100% { opacity: 0.85; transform: scale(0.96); }
+        50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
+      }
+      .official-laser {
+        stroke-dasharray: 120 280;
+        animation: officialLaserTrace 1.6s linear infinite;
+        transform-origin: 48.88px 45.96px;
+      }
+      .official-core {
+        transform-origin: 48.88px 45.96px;
+        animation: officialPulse 2s ease-in-out infinite;
       }
     </style>
   </defs>
 
-  <!-- Base Dark Contour Outline -->
-  <!-- Left Wing -->
-  <path d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#27272A" stroke-width="4" stroke-linejoin="round" />
-  <!-- Right Wing -->
-  <path d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#27272A" stroke-width="4" stroke-linejoin="round" />
+  <!-- Official GenLayer Symbol Solid Base -->
+  <g class="official-core" fill="#FFFFFF">
+    <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+    <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+    <!-- Negative Space Center Diamond (Dark Fill for Cutout) -->
+    <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
+  </g>
 
-  <!-- Animated Laser Pulse Beam (Pure White Monochrome) -->
-  <path class="svg-laser-trace" d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="svg-laser-trace" d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Laser Beam Path Trace over Official Coordinates -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+    <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+  </g>
 </svg>

@@ -1,22 +1,26 @@
-# GenLayer Precision Laser Vector Trace Spinner
+# Official GenLayer Symbol Animated Spinner Candidate
 
-[![Precision Design](https://img.shields.io/badge/Design-Razor--Sharp%20Laser%20Path%20Trace-white)](#design)
-[![Zero Clutter](https://img.shields.io/badge/Style-Zero%20Clutter%20%7C%20100%25%20Logo%20Geometry-black)](#style)
+[![100% Official SVG](https://img.shields.io/badge/Geometry-100%25%20Official%20GenLayer%20SVG-emerald)](#geometry)
+[![Minimalist Design](https://img.shields.io/badge/Design-Minimalist%20Monochrome-white)](#design)
 [![Format](https://img.shields.io/badge/Format-SVG%20%7C%20CSS%20%7C%20React%20%7C%20Lottie-blueviolet)](#format)
 [![60FPS](https://img.shields.io/badge/Performance-60FPS%20GPU--Accelerated-brightgreen)](#performance)
 
-> An ultra-clean, razor-sharp animated loading spinner built directly on the **Authentic GenLayer Emblem Logo Vector Path**, tracing laser light continuously through its geometric outline for modern dark-mode interfaces.
+> An authentic, sleek, minimalist animated loading spinner built directly on the **Official GenLayer Symbol SVG Polygon Coordinates** (`viewBox="0 0 97.76 91.93"`), tracing laser light continuously through its exact geometric polygon boundaries.
 
 ---
 
-## 🎨 Precision Design & Engineering
+## 🎨 100% Official Symbol Geometry
 
-1. **100% Logo Geometry Preservation**
-   - No outer rings, no 3D distortion, no cheesy rainbow gradients. Keeps the exact silhouette of GenLayer sharp and recognizable.
-2. **Laser Vector Path Tracing (`stroke-dasharray`)**
-   - An electric laser pulse beam travels seamlessly along the contour of the GenLayer emblem path.
-3. **High-Contrast Dark Mode Aesthetic**
-   - Pure Monochrome White (`#FFFFFF`) laser trailing over Dark Zinc (`#27272A`) vector outlines.
+```xml
+<svg viewBox="0 0 97.76 91.93">
+  <!-- Polygon 1: Left Wing -->
+  <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+  <!-- Polygon 2: Right Wing -->
+  <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+  <!-- Center Diamond Negative Cutout -->
+  <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+</svg>
+```
 
 ---
 
@@ -25,7 +29,6 @@
 ```tsx
 import { GenLayerSpinner } from './GenLayerSpinner';
 
-// Precision Button Loader
 <GenLayerSpinner size={32} />
 ```
 

@@ -1,36 +1,50 @@
 /* ==========================================================================
-   GenLayer Precision Laser Vector Trace Spinner
-   High-Precision Path Tracing & Zero Clutter Motion (60FPS)
+   Official GenLayer Symbol Animated Spinner Stylesheet
    ========================================================================== */
 
-/* 1. Laser Light Pulse Path Tracing */
-@keyframes laserTrace {
+/* 1. Official Polygon Laser Vector Path Tracing */
+@keyframes officialLaserTrace {
   0% {
-    stroke-dashoffset: 320;
+    stroke-dashoffset: 400;
   }
   100% {
     stroke-dashoffset: 0;
   }
 }
 
-/* 2. Micro Breathing Glow Pulse */
-@keyframes subtleGlowPulse {
+/* 2. Official Symbol Micro Breathing Pulse */
+@keyframes officialPulse {
   0%, 100% {
     opacity: 0.85;
+    transform: scale(0.96);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
   }
 }
 
-/* --- Precision Animation Classes --- */
-.anim-laser-path {
-  stroke-dasharray: 90 230;
-  animation: laserTrace 1.6s linear infinite !important;
-  will-change: stroke-dashoffset;
+/* 3. Orbit Rotation */
+@keyframes officialOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.anim-subtle-pulse {
-  animation: subtleGlowPulse 2s ease-in-out infinite !important;
+/* --- Official Classes --- */
+.official-laser {
+  stroke-dasharray: 120 280;
+  animation: officialLaserTrace 1.6s linear infinite !important;
+  transform-origin: 48.88px 45.96px;
+}
+
+.official-core {
+  transform-origin: 48.88px 45.96px;
+  animation: officialPulse 2s ease-in-out infinite !important;
+}
+
+.official-orbit-ring {
+  transform-origin: 48.88px 45.96px;
+  animation: officialOrbit 1.4s linear infinite !important;
+  stroke-dasharray: 180 80;
 }

@@ -1,67 +1,44 @@
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export interface GenLayerExactSpinnerProps {
+export interface GenLayerOfficialSymbolSpinnerProps {
   /** Size in pixels (default: 32) */
   size?: number;
   /** Custom CSS class names */
   className?: string;
-  /** Stroke color (default: #FFFFFF) */
-  strokeColor?: string;
+  /** Primary fill color (default: #FFFFFF) */
+  fillColor?: string;
   /** Accessibility label */
   label?: string;
 }
 
-export const GenLayerSpinner: React.FC<GenLayerExactSpinnerProps> = ({
+export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
   size = 32,
   className = '',
-  strokeColor = '#FFFFFF',
+  fillColor = '#FFFFFF',
   label = 'Loading GenLayer Portal state...',
 }) => {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="0 0 97.76 91.93"
       className={`inline-block shrink-0 ${className}`}
       role="status"
       aria-label={label}
     >
-      <!-- Base Contour -->
-      <path
-        d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z"
-        fill="none"
-        stroke="#27272A"
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z"
-        fill="none"
-        stroke="#27272A"
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
+      <!-- Official GenLayer Symbol Solid Base -->
+      <g className="official-core" fill={fillColor}>
+        <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+        <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+        <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
+      </g>
 
-      <!-- Animated Laser Path -->
-      <path
-        className="anim-laser-path"
-        d="M 46,10 L 16,78 L 36,78 L 45,64 L 37,48 L 46,34 Z"
-        fill="none"
-        stroke={strokeColor}
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        className="anim-laser-path"
-        d="M 54,10 L 84,78 L 64,78 L 55,64 L 63,48 L 54,34 Z"
-        fill="none"
-        stroke={strokeColor}
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <!-- Laser Beam Path Trace over Official Polygon Coordinates -->
+      <g fill="none" stroke={fillColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+        <polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+      </g>
     </svg>
   );
 };
