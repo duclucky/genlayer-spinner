@@ -33,52 +33,42 @@
       100% { filter: hue-rotate(360deg) drop-shadow(0 0 8px rgba(213, 0, 249, 0.9)); }
     }
     @keyframes centerDiamondYSpinDark {
-      0%, 30% { transform: perspective(600px) rotateY(0deg) scale(0.96); opacity: 0.85; }
-      52% { transform: perspective(600px) rotateY(180deg) scale(1.22); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
-      70% { transform: perspective(600px) rotateY(360deg) scale(1); opacity: 0.9; }
+      0% { transform: perspective(600px) rotateY(0deg) scale(0.96); opacity: 0.85; }
+      50% { transform: perspective(600px) rotateY(180deg) scale(1.22); opacity: 1; filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95)); }
       100% { transform: perspective(600px) rotateY(360deg) scale(0.96); opacity: 0.85; }
     }
     @keyframes centerDiamondYSpinLight {
-      0%, 30% { transform: perspective(600px) rotateY(0deg) scale(0.96); opacity: 0.85; }
-      52% { transform: perspective(600px) rotateY(180deg) scale(1.22); opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35)); }
-      70% { transform: perspective(600px) rotateY(360deg) scale(1); opacity: 0.9; }
+      0% { transform: perspective(600px) rotateY(0deg) scale(0.96); opacity: 0.85; }
+      50% { transform: perspective(600px) rotateY(180deg) scale(1.22); opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35)); }
       100% { transform: perspective(600px) rotateY(360deg) scale(0.96); opacity: 0.85; }
     }
-    @keyframes leftWingDiagonalFlip {
-      0%, 30% {
-        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg) scale(0.97);
+    @keyframes leftWingFull360Flip {
+      0% {
+        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg) translateX(0px);
         opacity: 0.85;
       }
-      52% {
-        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg) scale(1.15);
+      50% {
+        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg) translateX(-12px);
         opacity: 1;
         filter: drop-shadow(-6px 6px 14px rgba(255, 255, 255, 0.95));
       }
-      70% {
-        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) scale(1);
-        opacity: 0.9;
-      }
       100% {
-        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) scale(0.97);
+        transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg) translateX(0px);
         opacity: 0.85;
       }
     }
-    @keyframes rightWingDiagonalFlip {
-      0%, 30% {
-        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg) scale(0.97);
+    @keyframes rightWingFull360Flip {
+      0% {
+        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg) translateX(0px);
         opacity: 0.85;
       }
-      52% {
-        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg) scale(1.15);
+      50% {
+        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg) translateX(12px);
         opacity: 1;
         filter: drop-shadow(6px 6px 14px rgba(255, 255, 255, 0.95));
       }
-      70% {
-        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) scale(1);
-        opacity: 0.9;
-      }
       100% {
-        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) scale(0.97);
+        transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg) translateX(0px);
         opacity: 0.85;
       }
     }
@@ -96,22 +86,22 @@
     .official-left-wing {
       transform-origin: 22.13px 45.96px !important;
       transform-style: preserve-3d !important;
-      animation: leftWingDiagonalFlip 1.6s ease-in-out infinite !important;
+      animation: leftWingFull360Flip 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
     }
     .official-right-wing {
       transform-origin: 75.63px 45.96px !important;
       transform-style: preserve-3d !important;
-      animation: rightWingDiagonalFlip 1.6s ease-in-out infinite !important;
+      animation: rightWingFull360Flip 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
     }
     .official-center-diamond-dark {
       transform-origin: 48.64px 55.7px !important;
       transform-style: preserve-3d !important;
-      animation: centerDiamondYSpinDark 1.6s ease-in-out infinite !important;
+      animation: centerDiamondYSpinDark 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
     }
     .official-center-diamond-light {
       transform-origin: 48.64px 55.7px !important;
       transform-style: preserve-3d !important;
-      animation: centerDiamondYSpinLight 1.6s ease-in-out infinite !important;
+      animation: centerDiamondYSpinLight 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
     }
   </style>
 </head>
@@ -142,7 +132,7 @@
           <h1 class="text-lg font-semibold tracking-tight text-white">
             GenLayer Animated Spinner Showcase
           </h1>
-          <p class="text-xs text-brand-muted">Synchronized 3D 360° Diagonal Axis Flips Across All Wings</p>
+          <p class="text-xs text-brand-muted">Full Smooth 360° 3D Diagonal Axis Flips Across All Wings</p>
         </div>
       </div>
     </div>
@@ -153,13 +143,13 @@
 
     <div class="text-center max-w-2xl mx-auto mb-14">
       <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Synchronized 3D 360° Diagonal Axis Flips
+        Full 360° Smooth 3D Diagonal Axis Flips
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        3D Diagonal Axis Wing Flips & Center Y-Spin
+        Full 360° 3D Diagonal Wing Flips & Center Y-Spin
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        Both the left wing and right wing perform a full 3D 360° flip along their diagonal axis (`rotate3d`) in lockstep with the center Y-spin.
+        Both wings perform a full smooth 360° 3D flip along their diagonal axis (`rotate3d`) in 100% lockstep with the center Y-spin.
       </p>
     </div>
 
@@ -580,7 +570,7 @@
       },
       4: {
         file: "GenLayerMonochromeLightSpinner.tsx (3D Diagonal Wing Split + 3D Y-Spin + Black Laser)",
-        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-32 -22 161.76 135.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-32 -22 161.76 135.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" stroke-linejoin="round" class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       }
     };
 
