@@ -1,6 +1,6 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
-   Dual Light Mode & Dark Mode Support
+   Synchronized 360 Degree Y-Axis Vertical Center Diamond Spin
    ========================================================================== */
 
 /* 1. Official Polygon Laser Vector Path Tracing */
@@ -13,47 +13,54 @@
   }
 }
 
-/* 2. Dark Mode Symbol Pulse (White Glow) */
-@keyframes officialPulseDark {
-  0%, 100% {
+/* 2. Center Diamond 360 Degree Vertical Y-Axis Spin (Synchronized with Laser Beam) */
+@keyframes centerDiamondYSpin {
+  0%, 35% {
+    transform: perspective(600px) rotateY(0deg) scale(0.96);
     opacity: 0.85;
-    transform: scale(0.96);
-    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
   }
-  50% {
+  55% {
+    transform: perspective(600px) rotateY(180deg) scale(1.2);
     opacity: 1;
-    transform: scale(1.02);
-    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
+  }
+  70% {
+    transform: perspective(600px) rotateY(360deg) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: perspective(600px) rotateY(360deg) scale(0.96);
+    opacity: 0.85;
   }
 }
 
-/* 3. Light Mode Symbol Pulse (Subtle Dark Shadow) */
-@keyframes officialPulseLight {
+/* 3. Outer Wings Micro Breathing Pulse */
+@keyframes wingsPulse {
   0%, 100% {
     opacity: 0.85;
-    transform: scale(0.96);
-    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.15));
+    transform: scale(0.97);
   }
   50% {
     opacity: 1;
-    transform: scale(1.02);
-    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+    transform: scale(1.01);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
   }
 }
 
-/* --- Classes --- */
+/* --- Animation Classes --- */
 .official-laser {
   stroke-dasharray: 120 280;
   animation: officialLaserTrace 1.6s linear infinite !important;
   transform-origin: 48.88px 45.96px;
 }
 
-.official-core-dark {
+.official-wings {
   transform-origin: 48.88px 45.96px;
-  animation: officialPulseDark 2s ease-in-out infinite !important;
+  animation: wingsPulse 2s ease-in-out infinite !important;
 }
 
-.official-core-light {
-  transform-origin: 48.88px 45.96px;
-  animation: officialPulseLight 2s ease-in-out infinite !important;
+.official-center-diamond {
+  transform-origin: 48.64px 55.7px !important;
+  transform-style: preserve-3d !important;
+  animation: centerDiamondYSpin 1.6s ease-in-out infinite !important;
 }

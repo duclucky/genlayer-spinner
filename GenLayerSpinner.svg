@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 137.76 131.93" width="128" height="128" style="overflow: visible;" role="status" aria-label="Loading GenLayer...">
   <defs>
-    <!-- Adaptive Glow Filter -->
+    <!-- Soft Glow Filter with Extended 200% Bounds -->
     <filter id="softGlowFilterAdaptive" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="3" result="blur" />
       <feMerge>
@@ -14,30 +14,59 @@
         0% { stroke-dashoffset: 400; }
         100% { stroke-dashoffset: 0; }
       }
-      @keyframes officialPulse {
-        0%, 100% { opacity: 0.85; transform: scale(0.96); }
-        50% { opacity: 1; transform: scale(1.02); }
+      /* Sync 360 Degree Y-Axis Vertical Spin when Laser Hits Center Diamond */
+      @keyframes centerDiamondYSpin {
+        0%, 35% {
+          transform: perspective(600px) rotateY(0deg) scale(0.96);
+          opacity: 0.85;
+        }
+        55% {
+          transform: perspective(600px) rotateY(180deg) scale(1.2);
+          opacity: 1;
+          filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
+        }
+        70% {
+          transform: perspective(600px) rotateY(360deg) scale(1);
+          opacity: 0.9;
+        }
+        100% {
+          transform: perspective(600px) rotateY(360deg) scale(0.96);
+          opacity: 0.85;
+        }
+      }
+      @keyframes wingsPulse {
+        0%, 100% { opacity: 0.85; transform: scale(0.97); }
+        50% { opacity: 1; transform: scale(1.01); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
       }
       .official-laser {
         stroke-dasharray: 120 280;
         animation: officialLaserTrace 1.6s linear infinite;
         transform-origin: 48.88px 45.96px;
       }
-      .official-core {
+      .official-wings {
         transform-origin: 48.88px 45.96px;
-        animation: officialPulse 2s ease-in-out infinite;
+        animation: wingsPulse 2s ease-in-out infinite;
+      }
+      .official-center-diamond {
+        transform-origin: 48.64px 55.7px;
+        transform-style: preserve-3d;
+        animation: centerDiamondYSpin 1.6s ease-in-out infinite;
       }
     </style>
   </defs>
 
-  <!-- Official GenLayer Symbol Solid Base (Uses currentColor to inherit parent text color) -->
-  <g class="official-core" fill="currentColor" filter="url(#softGlowFilterAdaptive)">
+  <!-- Official GenLayer Wings Base -->
+  <g class="official-wings" fill="currentColor" filter="url(#softGlowFilterAdaptive)">
     <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+  </g>
+
+  <!-- Animated 360 Degree Y-Axis Vertical Spin Center Diamond Core -->
+  <g class="official-center-diamond" fill="currentColor" filter="url(#softGlowFilterAdaptive)">
     <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
   </g>
 
-  <!-- Laser Beam Path Trace (Uses currentColor) -->
+  <!-- Laser Beam Path Trace over Official Polygon Coordinates -->
   <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
