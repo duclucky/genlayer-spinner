@@ -1,18 +1,27 @@
 /* ==========================================================================
-   GenLayer Exact Logo Spinner - Keyframe Animations & Stylesheet
-   Directly incorporates the authentic GenLayer Delta/Chevron Emblem
+   GenLayer 3D & 2D Animated Spinner - Keyframe Animations & Stylesheet
+   Pure CSS 3D Spatial Transforms & Hardware Acceleration (60FPS)
    ========================================================================== */
 
-/* 1. Outer Orbital Ring Continuous Rotation */
-@keyframes genlayerOrbitRotate {
+/* 1. Pure CSS 3D Spatial Rotation & Tumble */
+@keyframes genlayer3DTumble {
+  0% {
+    transform: perspective(600px) rotateX(20deg) rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: perspective(600px) rotateX(25deg) rotateY(180deg) rotateZ(12deg);
+  }
+  100% {
+    transform: perspective(600px) rotateX(20deg) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+/* 2. 3D Orbital Ring Counter-Rotation */
+@keyframes genlayer3DOrbitRotate {
   0% {
     transform: rotate(0deg);
     stroke-dasharray: 190 70;
     stroke-dashoffset: 0;
-  }
-  50% {
-    stroke-dasharray: 220 40;
-    stroke-dashoffset: -30;
   }
   100% {
     transform: rotate(360deg);
@@ -21,53 +30,37 @@
   }
 }
 
-/* 2. Central GenLayer Emblem Rhythmic Pulse & Glow */
-@keyframes genlayerEmblemPulse {
+/* 3. 3D Crystal Multi-Depth Floating */
+@keyframes genlayerCrystalFloat {
   0%, 100% {
-    transform: scale(0.92);
-    opacity: 0.85;
+    transform: perspective(500px) rotateY(-15deg) translateY(0px);
   }
   50% {
-    transform: scale(1.08);
-    opacity: 1;
-    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.85));
+    transform: perspective(500px) rotateY(20deg) translateY(-4px);
   }
 }
 
-/* 3. Emblem Full Spin Variant */
-@keyframes genlayerEmblemSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes genlayerDashedRotate {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-/* --- Primary Logo Spinner Styles --- */
-.genlayer-logo-spinner {
+/* --- 3D Spinner CSS Classes --- */
+.genlayer-3d-spinner {
   transform-origin: center;
+  perspective: 600px;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
-.genlayer-logo-spinner .genlayer-orbit-ring {
+.genlayer-3d-spinner .genlayer-3d-scene {
   transform-origin: 50px 50px;
-  animation: genlayerOrbitRotate 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-style: preserve-3d;
+  animation: genlayer3DTumble 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.genlayer-logo-spinner .genlayer-emblem-core {
+.genlayer-3d-spinner .genlayer-3d-orbit {
   transform-origin: 50px 50px;
-  animation: genlayerEmblemPulse 1.6s ease-in-out infinite;
+  animation: genlayer3DOrbitRotate 1.4s linear infinite;
 }
 
-/* --- Variant 2 Styles --- */
-.genlayer-emblem-spin-variant .spinning-emblem {
+.genlayer-3d-crystal .crystal-scene {
   transform-origin: 50px 50px;
-  animation: genlayerEmblemSpin 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.genlayer-emblem-spin-variant .spinner-dashed-ring {
-  transform-origin: 50px 50px;
-  animation: genlayerDashedRotate 3s linear infinite;
+  transform-style: preserve-3d;
+  animation: genlayerCrystalFloat 2.8s ease-in-out infinite;
 }
