@@ -1,6 +1,6 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
-   SVG-Compliant 360° Y-Axis Flip & Wing Tilt Rotation (100% Browser Compatible)
+   360° Y-Axis Center Diamond Spin & 35° Dramatic Wing Swing Rotation
    ========================================================================== */
 
 /* 1. Official Polygon Laser Vector Path Tracing */
@@ -23,80 +23,73 @@
   }
 }
 
-/* 3. Center Diamond 360 Degree Y-Axis Vertical Flip Rotation (SVG Compliant Projection) */
-@keyframes centerDiamondYFlipDark {
+/* 3. Dark Mode Center Diamond 360 Degree Vertical Y-Axis Spin */
+@keyframes centerDiamondYSpinDark {
   0%, 30% {
-    transform: scaleX(1) scaleY(1);
+    transform: perspective(600px) rotateY(0deg) scale(0.96);
     opacity: 0.85;
   }
-  45% {
-    transform: scaleX(0) scaleY(1.1);
-    opacity: 0.95;
-  }
-  60% {
-    transform: scaleX(-1) scaleY(1.15);
+  52% {
+    transform: perspective(600px) rotateY(180deg) scale(1.22);
     opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
   }
-  75% {
-    transform: scaleX(0) scaleY(1.1);
-    opacity: 0.95;
+  70% {
+    transform: perspective(600px) rotateY(360deg) scale(1);
+    opacity: 0.9;
   }
-  90%, 100% {
-    transform: scaleX(1) scaleY(1);
+  100% {
+    transform: perspective(600px) rotateY(360deg) scale(0.96);
     opacity: 0.85;
   }
 }
 
-@keyframes centerDiamondYFlipLight {
+/* 4. White Mode Center Diamond 360 Degree Vertical Y-Axis Spin */
+@keyframes centerDiamondYSpinLight {
   0%, 30% {
-    transform: scaleX(1) scaleY(1);
+    transform: perspective(600px) rotateY(0deg) scale(0.96);
     opacity: 0.85;
   }
-  45% {
-    transform: scaleX(0) scaleY(1.1);
-    opacity: 0.95;
-  }
-  60% {
-    transform: scaleX(-1) scaleY(1.15);
+  52% {
+    transform: perspective(600px) rotateY(180deg) scale(1.22);
     opacity: 1;
     filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35));
   }
-  75% {
-    transform: scaleX(0) scaleY(1.1);
-    opacity: 0.95;
+  70% {
+    transform: perspective(600px) rotateY(360deg) scale(1);
+    opacity: 0.9;
   }
-  90%, 100% {
-    transform: scaleX(1) scaleY(1);
+  100% {
+    transform: perspective(600px) rotateY(360deg) scale(0.96);
     opacity: 0.85;
   }
 }
 
-/* 4. Left Wing Split & Tilt Rotate (-12px, -15deg) */
-@keyframes leftWingSplitTilt {
+/* 5. Left Wing Swing Rotate Outward (-35deg) & Return */
+@keyframes leftWingRotateOutward {
   0%, 30% {
-    transform: translateX(0px) rotate(0deg);
+    transform: rotate(0deg) translateX(0px);
   }
-  55% {
-    transform: translateX(-12px) rotate(-15deg);
-    filter: drop-shadow(-4px 4px 10px rgba(255, 255, 255, 0.8));
+  52% {
+    transform: rotate(-35deg) translateX(-8px);
+    filter: drop-shadow(-6px 6px 14px rgba(255, 255, 255, 0.95));
   }
-  80%, 100% {
-    transform: translateX(0px) rotate(0deg);
+  78%, 100% {
+    transform: rotate(0deg) translateX(0px);
   }
 }
 
-/* 5. Right Wing Split & Tilt Rotate (+12px, +15deg) */
-@keyframes rightWingSplitTilt {
+/* 6. Right Wing Swing Rotate Outward (+35deg) & Return */
+@keyframes rightWingRotateOutward {
   0%, 30% {
-    transform: translateX(0px) rotate(0deg);
+    transform: rotate(0deg) translateX(0px);
   }
-  55% {
-    transform: translateX(12px) rotate(15deg);
-    filter: drop-shadow(4px 4px 10px rgba(255, 255, 255, 0.8));
+  52% {
+    transform: rotate(35deg) translateX(8px);
+    filter: drop-shadow(6px 6px 14px rgba(255, 255, 255, 0.95));
   }
-  80%, 100% {
-    transform: translateX(0px) rotate(0deg);
+  78%, 100% {
+    transform: rotate(0deg) translateX(0px);
   }
 }
 
@@ -114,21 +107,23 @@
 }
 
 .official-left-wing {
-  transform-origin: 22px 45.96px !important;
-  animation: leftWingSplitTilt 1.6s ease-in-out infinite !important;
+  transform-origin: 44.26px 0px !important;
+  animation: leftWingRotateOutward 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
 
 .official-right-wing {
-  transform-origin: 75px 45.96px !important;
-  animation: rightWingSplitTilt 1.6s ease-in-out infinite !important;
+  transform-origin: 53.5px 0px !important;
+  animation: rightWingRotateOutward 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
 
 .official-center-diamond-dark {
   transform-origin: 48.64px 55.7px !important;
-  animation: centerDiamondYFlipDark 1.6s ease-in-out infinite !important;
+  transform-style: preserve-3d !important;
+  animation: centerDiamondYSpinDark 1.6s ease-in-out infinite !important;
 }
 
 .official-center-diamond-light {
   transform-origin: 48.64px 55.7px !important;
-  animation: centerDiamondYFlipLight 1.6s ease-in-out infinite !important;
+  transform-style: preserve-3d !important;
+  animation: centerDiamondYSpinLight 1.6s ease-in-out infinite !important;
 }
