@@ -1,24 +1,27 @@
-import React from 'react';
+import React, { useId } from 'react';
 import './GenLayerSpinner.css';
 
-export interface GenLayerSpinnerProps {
+export interface GenLayerOfficialSymbolSpinnerProps {
   /** Size in pixels (default: 32) */
   size?: number;
-  /** Component Color Prop: 'white' | 'black' | 'currentColor' | custom hex */
-  color?: 'white' | 'black' | 'currentColor' | string;
+  /** Enable 7-Color Rainbow RGB Spectrum Laser (default: false) */
+  rainbow?: boolean;
+  /** Primary fill color (default: #FFFFFF) */
+  fillColor?: string;
   /** Custom CSS class names */
   className?: string;
   /** Accessibility label */
   label?: string;
 }
 
-export const GenLayerSpinner: React.FC<GenLayerSpinnerProps> = ({
+export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
   size = 32,
-  color = 'currentColor',
+  rainbow = false,
+  fillColor = '#FFFFFF',
   className = '',
   label = 'Loading GenLayer Portal state...',
 }) => {
-  const fillColor = color === 'white' ? '#FFFFFF' : color === 'black' ? '#09090B' : color;
+  const gradientId = useId();
 
   return (
     <svg
@@ -30,6 +33,18 @@ export const GenLayerSpinner: React.FC<GenLayerSpinnerProps> = ({
       role="status"
       aria-label={label}
     >
+      <defs>
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FF0055" />
+          <stop offset="16%" stopColor="#FF5722" />
+          <stop offset="33%" stopColor="#FFD600" />
+          <stop offset="50%" stopColor="#00E676" />
+          <stop offset="66%" stopColor="#00E5FF" />
+          <stop offset="83%" stopColor="#2979FF" />
+          <stop offset="100%" stopColor="#D500F9" />
+        </linearGradient>
+      </defs>
+
       <!-- Outer Left & Right Wings Base -->
       <g className="official-wings" fill={fillColor}>
         <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -41,11 +56,11 @@ export const GenLayerSpinner: React.FC<GenLayerSpinnerProps> = ({
         <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
       </g>
 
-      <!-- Synchronized Laser Beam Path Trace over Official Polygons -->
-      <g fill="none" stroke={fillColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-        <polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-        <polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+      <!-- Synchronized Laser Beam Path Trace (Monochrome or 7-Color Rainbow RGB Spectrum) -->
+      <g fill="none" stroke={rainbow ? `url(#${gradientId})` : fillColor} strokeWidth={rainbow ? 3 : 2.5} strokeLinecap="round" strokeLinejoin="round">
+        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+        <polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
       </g>
     </svg>
   );

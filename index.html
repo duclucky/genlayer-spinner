@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Logo Spinner Component Color Modes</title>
+  <title>GenLayer Logo Animated Spinner (Rainbow & Monochromatic Modes)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,6 +28,10 @@
       0% { stroke-dashoffset: 400; }
       100% { stroke-dashoffset: 0; }
     }
+    @keyframes rainbowHueShift {
+      0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(255, 0, 85, 0.9)); }
+      100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9)); }
+    }
     @keyframes centerDiamondYSpin {
       0%, 35% {
         transform: perspective(600px) rotateY(0deg) scale(0.96);
@@ -36,7 +40,7 @@
       55% {
         transform: perspective(600px) rotateY(180deg) scale(1.2);
         opacity: 1;
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
       }
       70% {
         transform: perspective(600px) rotateY(360deg) scale(1);
@@ -57,6 +61,11 @@
       animation: officialLaserTrace 1.6s linear infinite !important;
       transform-origin: 48.88px 45.96px;
     }
+    .official-laser-rainbow {
+      stroke-dasharray: 120 280;
+      animation: officialLaserTrace 1.6s linear infinite, rainbowHueShift 3s linear infinite !important;
+      transform-origin: 48.88px 45.96px;
+    }
     .official-wings {
       transform-origin: 48.88px 45.96px;
       animation: wingsPulse 2s ease-in-out infinite !important;
@@ -75,27 +84,27 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
         <!-- Logo Spinner in Header -->
-        <div class="w-8 h-8 text-white">
+        <div class="w-8 h-8">
           <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-            <g class="official-wings" fill="currentColor">
+            <g class="official-wings" fill="#FFFFFF">
               <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
               <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
             </g>
-            <g class="official-center-diamond" fill="currentColor">
+            <g class="official-center-diamond" fill="#FFFFFF">
               <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
             </g>
           </svg>
         </div>
         <div>
           <h1 class="text-lg font-semibold tracking-tight text-white">
-            GenLayer Spinner Component
+            GenLayer Rainbow & Monochrome Spinner
           </h1>
-          <p class="text-xs text-brand-muted">Standalone Logo Component Color Modes</p>
+          <p class="text-xs text-brand-muted">7-Color RGB Spectrum & Minimalist Modes</p>
         </div>
       </div>
 
       <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-black bg-white rounded-lg hover:bg-zinc-200 transition">
-        Get Component Code
+        Get Code Assets
       </a>
     </div>
   </header>
@@ -104,30 +113,78 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Component Color Props
+      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-pink-400 bg-pink-950/60 border border-pink-500/30 rounded-full">
+        7-Color Rainbow RGB Spectrum
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Logo Component Color Variants
+        Tia Sáng Laser 7 Sắc Cầu Vồng
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        The Spinner component features standalone color props: White Logo, Black Logo, and Adaptive (`currentColor`).
+        Vệt laser 7 sắc cầu vồng xoay chuyển màu rực rỡ 360° kết hợp lật xoay 3D khối kim cương ở giữa.
       </p>
     </div>
 
-    <!-- 3 Component Color Modes Showcase -->
+    <!-- 3 Showcase Cards: Rainbow Laser vs Monochrome White vs Monochrome Black -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 
-      <!-- MODE 1: color="white" (Logo Màu Trắng) -->
-      <div class="bg-black rounded-3xl p-8 border border-zinc-800 shadow-2xl flex flex-col items-center relative overflow-hidden text-white">
-        <div class="absolute top-4 right-4 bg-zinc-900 text-zinc-300 text-[11px] font-mono px-3 py-1 rounded-full border border-zinc-800">
-          color="white"
+      <!-- 1. RAINBOW LASER MODE (Flagship 7 Sắc Cầu Vồng) -->
+      <div class="bg-brand-card rounded-3xl p-8 border border-pink-500/30 shadow-2xl flex flex-col items-center relative overflow-hidden text-white">
+        <div class="absolute top-4 right-4 bg-pink-950 text-pink-300 text-[11px] font-mono px-3 py-1 rounded-full border border-pink-800">
+          Rainbow Mode
         </div>
-        <h3 class="text-base font-bold mb-1 text-white">1. Logo Màu Trắng (White)</h3>
-        <p class="text-xs text-zinc-400 mb-8 text-center">Chuyên dùng cho nút bấm đen, thẻ tối màu, footer đen.</p>
+        <h3 class="text-base font-bold mb-1 text-white">1. Laser 7 Sắc Cầu Vồng</h3>
+        <p class="text-xs text-zinc-400 mb-8 text-center">Tia laser 7 màu RGB xoay chuyển 360° dọc theo viền logo GenLayer.</p>
 
-        <!-- Preview Box White Logo -->
-        <div class="w-full h-56 rounded-2xl bg-zinc-950 flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900 text-white">
+        <!-- Preview Box Rainbow -->
+        <div class="w-full h-56 rounded-2xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900">
+          <div class="w-28 h-28">
+            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+              <defs>
+                <linearGradient id="rainbowGradShow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF0055" />
+                  <stop offset="16%" stop-color="#FF5722" />
+                  <stop offset="33%" stop-color="#FFD600" />
+                  <stop offset="50%" stop-color="#00E676" />
+                  <stop offset="66%" stop-color="#00E5FF" />
+                  <stop offset="83%" stop-color="#2979FF" />
+                  <stop offset="100%" stop-color="#D500F9" />
+                </linearGradient>
+              </defs>
+
+              <g class="official-wings" fill="#FFFFFF">
+                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+              </g>
+
+              <g class="official-center-diamond" fill="#FFFFFF">
+                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              </g>
+
+              <!-- 7-Color Rainbow Laser Beam Path Trace -->
+              <g fill="none" stroke="url(#rainbowGradShow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+                <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+                <polygon class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="text-xs text-pink-300 font-mono">
+          &lt;GenLayerSpinner rainbow={true} /&gt;
+        </div>
+      </div>
+
+      <!-- 2. MONOCHROME WHITE MODE -->
+      <div class="bg-brand-card rounded-3xl p-8 border border-zinc-800 shadow-2xl flex flex-col items-center relative overflow-hidden text-white">
+        <div class="absolute top-4 right-4 bg-zinc-900 text-zinc-300 text-[11px] font-mono px-3 py-1 rounded-full border border-zinc-800">
+          White Mode
+        </div>
+        <h3 class="text-base font-bold mb-1 text-white">2. Laser Trắng Đơn Sắc</h3>
+        <p class="text-xs text-zinc-400 mb-8 text-center">Vệt laser màu Trắng Tuyết tối giản trên nền đen.</p>
+
+        <!-- Preview Box White -->
+        <div class="w-full h-56 rounded-2xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900">
           <div class="w-28 h-28">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
               <g class="official-wings" fill="#FFFFFF">
@@ -151,15 +208,15 @@
         </div>
       </div>
 
-      <!-- MODE 2: color="black" (Logo Màu Đen) -->
+      <!-- 3. MONOCHROME BLACK MODE -->
       <div class="bg-white rounded-3xl p-8 border border-gray-300 shadow-xl flex flex-col items-center relative overflow-hidden text-gray-900">
         <div class="absolute top-4 right-4 bg-gray-100 text-gray-700 text-[11px] font-mono px-3 py-1 rounded-full border border-gray-300">
-          color="black"
+          Black Mode
         </div>
-        <h3 class="text-base font-bold mb-1 text-black">2. Logo Màu Đen (Black)</h3>
-        <p class="text-xs text-gray-500 mb-8 text-center">Chuyên dùng cho nút bấm trắng, thẻ sáng màu, header trắng.</p>
+        <h3 class="text-base font-bold mb-1 text-black">3. Laser Đen Đơn Sắc</h3>
+        <p class="text-xs text-gray-500 mb-8 text-center">Vệt laser màu Đen Jet-Black tối giản trên nền trắng.</p>
 
-        <!-- Preview Box Black Logo -->
+        <!-- Preview Box Black -->
         <div class="w-full h-56 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-6 overflow-hidden border border-gray-200 text-black">
           <div class="w-28 h-28">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
@@ -184,90 +241,47 @@
         </div>
       </div>
 
-      <!-- MODE 3: color="currentColor" (Logo Tự Thừa Hưởng Màu) -->
-      <div class="bg-brand-card rounded-3xl p-8 border border-zinc-800 shadow-2xl flex flex-col items-center relative overflow-hidden text-cyan-400">
-        <div class="absolute top-4 right-4 bg-cyan-950 text-cyan-400 text-[11px] font-mono px-3 py-1 rounded-full border border-cyan-800">
-          color="currentColor"
-        </div>
-        <h3 class="text-base font-bold mb-1 text-white">3. Logo Adaptive (currentColor)</h3>
-        <p class="text-xs text-zinc-400 mb-8 text-center">Tự động mang màu sắc từ văn bản/thẻ cha chứa nó.</p>
-
-        <!-- Preview Box Adaptive -->
-        <div class="w-full h-56 rounded-2xl bg-zinc-950 flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-900 text-cyan-400">
-          <div class="w-28 h-28">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-              <g class="official-wings" fill="currentColor">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-              </g>
-              <g class="official-center-diamond" fill="currentColor">
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </g>
-              <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div class="text-xs text-cyan-300 font-mono">
-          &lt;GenLayerSpinner color="currentColor" /&gt;
-        </div>
-      </div>
-
     </div>
 
     <!-- Code Snippet -->
     <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-base font-semibold mb-4 text-white">GenLayer Spinner Component Code (Color Prop)</h3>
+      <h3 class="text-base font-semibold mb-4 text-white">Rainbow Mode React Code Snippet</h3>
       <div>
         <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerSpinner.tsx (Color Props)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeColor').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
+          <span>GenLayerRainbowSpinner.tsx (Rainbow Mode Prop)</span>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('codeRainbow').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
         </div>
-        <pre id="codeColor" class="bg-black text-zinc-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre id="codeRainbow" class="bg-black text-pink-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export interface GenLayerSpinnerProps {
-  size?: number;
-  color?: 'white' | 'black' | 'currentColor' | string;
-  className?: string;
-}
-
-export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
-  size = 32,
-  color = 'currentColor',
-  className = '',
-}) =&gt; {
-  const strokeColor = color === 'white' ? '#FFFFFF' : color === 'black' ? '#09090B' : color;
-
-  return (
-    &lt;svg
-      width={size}
-      height={size}
-      viewBox="-20 -20 137.76 131.93"
-      style={{ overflow: 'visible' }}
-      className={`inline-block ${className}`}
-      role="status"
-    &gt;
-      &lt;g className="official-wings" fill={strokeColor}&gt;
-        &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-        &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-      &lt;/g&gt;
-      &lt;g className="official-center-diamond" fill={strokeColor}&gt;
-        &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
-      &lt;/g&gt;
-      &lt;g fill="none" stroke={strokeColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
-        &lt;polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-        &lt;polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-        &lt;polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
-      &lt;/g&gt;
-    &lt;/svg&gt;
-  );
-};
+export const GenLayerRainbowSpinner = ({ size = 32, rainbow = true, className = '' }) => (
+  &lt;svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={`inline-block ${className}`} role="status"&gt;
+    &lt;defs&gt;
+      &lt;linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
+        &lt;stop offset="0%" stopColor="#FF0055" /&gt;
+        &lt;stop offset="16%" stopColor="#FF5722" /&gt;
+        &lt;stop offset="33%" stopColor="#FFD600" /&gt;
+        &lt;stop offset="50%" stopColor="#00E676" /&gt;
+        &lt;stop offset="66%" stopColor="#00E5FF" /&gt;
+        &lt;stop offset="83%" stopColor="#2979FF" /&gt;
+        &lt;stop offset="100%" stopColor="#D500F9" /&gt;
+      &lt;/linearGradient&gt;
+    &lt;/defs&gt;
+    &lt;g className="official-wings" fill="#FFFFFF"&gt;
+      &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+      &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+    &lt;/g&gt;
+    &lt;g className="official-center-diamond" fill="#FFFFFF"&gt;
+      &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
+    &lt;/g&gt;
+    &lt;g fill="none" stroke={rainbow ? "url(#rainbowLaserGrad)" : "#FFFFFF"} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"&gt;
+      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+);
         </pre>
       </div>
     </section>

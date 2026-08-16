@@ -1,7 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 137.76 131.93" width="128" height="128" style="overflow: visible;" role="status" aria-label="Loading GenLayer...">
   <defs>
-    <!-- Soft Glow Filter with Extended 200% Bounds -->
-    <filter id="softGlowFilterAdaptive" x="-50%" y="-50%" width="200%" height="200%">
+    <!-- 7-Color Rainbow RGB Linear Gradient -->
+    <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF0055" />
+      <stop offset="16%" stop-color="#FF5722" />
+      <stop offset="33%" stop-color="#FFD600" />
+      <stop offset="50%" stop-color="#00E676" />
+      <stop offset="66%" stop-color="#00E5FF" />
+      <stop offset="83%" stop-color="#2979FF" />
+      <stop offset="100%" stop-color="#D500F9" />
+    </linearGradient>
+
+    <!-- Adaptive Glow Filter -->
+    <filter id="rainbowGlowFilter" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="3" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
@@ -14,33 +25,24 @@
         0% { stroke-dashoffset: 400; }
         100% { stroke-dashoffset: 0; }
       }
-      /* Sync 360 Degree Y-Axis Vertical Spin when Laser Hits Center Diamond */
+      @keyframes rainbowHueShift {
+        0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(255, 0, 85, 0.9)); }
+        100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9)); }
+      }
       @keyframes centerDiamondYSpin {
-        0%, 35% {
-          transform: perspective(600px) rotateY(0deg) scale(0.96);
-          opacity: 0.85;
-        }
-        55% {
-          transform: perspective(600px) rotateY(180deg) scale(1.2);
-          opacity: 1;
-          filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
-        }
-        70% {
-          transform: perspective(600px) rotateY(360deg) scale(1);
-          opacity: 0.9;
-        }
-        100% {
-          transform: perspective(600px) rotateY(360deg) scale(0.96);
-          opacity: 0.85;
-        }
+        0%, 35% { transform: perspective(600px) rotateY(0deg) scale(0.96); opacity: 0.85; }
+        55% { transform: perspective(600px) rotateY(180deg) scale(1.2); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        70% { transform: perspective(600px) rotateY(360deg) scale(1); opacity: 0.9; }
+        100% { transform: perspective(600px) rotateY(360deg) scale(0.96); opacity: 0.85; }
       }
       @keyframes wingsPulse {
         0%, 100% { opacity: 0.85; transform: scale(0.97); }
-        50% { opacity: 1; transform: scale(1.01); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
+        50% { opacity: 1; transform: scale(1.01); }
       }
-      .official-laser {
+
+      .official-laser-rainbow {
         stroke-dasharray: 120 280;
-        animation: officialLaserTrace 1.6s linear infinite;
+        animation: officialLaserTrace 1.6s linear infinite, rainbowHueShift 3s linear infinite;
         transform-origin: 48.88px 45.96px;
       }
       .official-wings {
@@ -55,21 +57,21 @@
     </style>
   </defs>
 
-  <!-- Official GenLayer Wings Base -->
-  <g class="official-wings" fill="currentColor" filter="url(#softGlowFilterAdaptive)">
+  <!-- Official Wings Base (White) -->
+  <g class="official-wings" fill="#FFFFFF">
     <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
   </g>
 
-  <!-- Animated 360 Degree Y-Axis Vertical Spin Center Diamond Core -->
-  <g class="official-center-diamond" fill="currentColor" filter="url(#softGlowFilterAdaptive)">
+  <!-- 360 Degree Y-Spin Center Diamond Core -->
+  <g class="official-center-diamond" fill="#FFFFFF">
     <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
   </g>
 
-  <!-- Laser Beam Path Trace over Official Polygon Coordinates -->
-  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-    <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-    <polygon class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+  <!-- 7-Color Rainbow RGB Laser Beam Path Trace -->
+  <g fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+    <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+    <polygon class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
   </g>
 </svg>
