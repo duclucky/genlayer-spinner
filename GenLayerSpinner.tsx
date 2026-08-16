@@ -6,7 +6,7 @@ export interface GenLayerOfficialSymbolSpinnerProps {
   size?: number;
   /** Enable 7-Color Rainbow RGB Spectrum Laser (default: false) */
   rainbow?: boolean;
-  /** Primary fill color (default: #FFFFFF) */
+  /** Primary fill color (default: #FFFFFF for dark BG, #09090B for light BG) */
   fillColor?: string;
   /** Custom CSS class names */
   className?: string;
@@ -22,6 +22,7 @@ export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
   label = 'Loading GenLayer Portal state...',
 }) => {
   const gradientId = useId();
+  const isLight = fillColor === '#09090B' || fillColor === 'black';
 
   return (
     <svg
@@ -52,7 +53,7 @@ export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
       </g>
 
       <!-- 360 Degree Y-Axis Vertical Spin Center Diamond Core -->
-      <g className="official-center-diamond" fill={fillColor}>
+      <g className={isLight ? "official-center-diamond-light" : "official-center-diamond-dark"} fill={fillColor}>
         <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
       </g>
 
