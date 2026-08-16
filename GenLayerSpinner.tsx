@@ -6,8 +6,6 @@ export interface GenLayerLogoSpinnerProps {
   size?: number;
   /** Custom CSS class names */
   className?: string;
-  /** Show central stacked layers */
-  showStackedLayers?: boolean;
   /** Accessibility label */
   label?: string;
 }
@@ -15,7 +13,6 @@ export interface GenLayerLogoSpinnerProps {
 export const GenLayerLogoSpinner: React.FC<GenLayerLogoSpinnerProps> = ({
   size = 36,
   className = '',
-  showStackedLayers = true,
   label = 'Loading GenLayer Portal state...',
 }) => {
   const gradientId = useId();
@@ -37,46 +34,24 @@ export const GenLayerLogoSpinner: React.FC<GenLayerLogoSpinnerProps> = ({
         </linearGradient>
       </defs>
 
-      <!-- Background Circular Track -->
+      <!-- Outer Track & Orbital Ring -->
+      <circle cx="50" cy="50" r="44" stroke="currentColor" opacity="0.12" strokeWidth="5" fill="none" />
       <circle
-        className="logo-spinner-track"
+        className="genlayer-orbit-ring"
         cx="50"
         cy="50"
-        r="40"
-        stroke="currentColor"
-        opacity="0.12"
-        strokeWidth="8"
-        fill="none"
-      />
-
-      <!-- Animated GenLayer Emblem "G" Mark -->
-      <path
-        className="logo-spinner-g-arc"
-        d="M 50 10 A 40 40 0 1 1 18 34"
+        r="44"
         stroke={`url(#${gradientId})`}
-        strokeWidth="8"
-        strokeLinecap="round"
+        strokeWidth="5"
         fill="none"
-      />
-      <line
-        className="logo-spinner-g-bar"
-        x1="44"
-        y1="50"
-        x2="74"
-        y2="50"
-        stroke={`url(#${gradientId})`}
-        strokeWidth="8"
         strokeLinecap="round"
       />
 
-      <!-- Inner Stacked Intelligence Layers -->
-      {showStackedLayers && (
-        <g className="logo-spinner-stacked-layers">
-          <line x1="36" y1="36" x2="64" y2="36" stroke="#06B6D4" strokeWidth="4" strokeLinecap="round" className="layer-top" />
-          <line x1="32" y1="50" x2="40" y2="50" stroke="#8B5CF6" strokeWidth="4" strokeLinecap="round" className="layer-mid" />
-          <line x1="36" y1="64" x2="64" y2="64" stroke="#EC4899" strokeWidth="4" strokeLinecap="round" className="layer-bot" />
-        </g>
-      )}
+      <!-- Authentic GenLayer Emblem Logo (Left & Right Wings with Center Slot) -->
+      <g className="genlayer-emblem-core" fill={`url(#${gradientId})`}>
+        <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+        <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
+      </g>
     </svg>
   );
 };
