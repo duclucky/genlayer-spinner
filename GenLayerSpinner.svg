@@ -99,25 +99,21 @@
     </style>
   </defs>
 
-  <!-- Left Wing (Splits Left -10px & Returns) -->
-  <g class="official-left-wing" fill="#FFFFFF">
-    <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+  <!-- Left Wing (Solid + Laser Beam lockstep together) -->
+  <g class="official-left-wing">
+    <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
+    <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
   </g>
 
-  <!-- Right Wing (Splits Right +10px & Returns) -->
-  <g class="official-right-wing" fill="#FFFFFF">
-    <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+  <!-- Right Wing (Solid + Laser Beam lockstep together) -->
+  <g class="official-right-wing">
+    <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+    <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
   </g>
 
   <!-- 360 Degree Y-Spin Center Diamond Core -->
-  <g class="official-center-diamond" fill="#FFFFFF">
-    <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-  </g>
-
-  <!-- 7-Color Rainbow RGB Laser Beam Path Trace -->
-  <g fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-    <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-    <polygon class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+  <g class="official-center-diamond">
+    <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+    <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
   </g>
 </svg>
