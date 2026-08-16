@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Logo Animated Spinner (Small Size Legibility Showcase)</title>
+  <title>GenLayer Logo Animated Spinner (7-Color Rainbow RGB & Monochrome)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,8 +29,8 @@
       100% { stroke-dashoffset: 0; }
     }
     @keyframes rainbowHueShift {
-      0% { filter: hue-rotate(0deg) drop-shadow(0 0 6px rgba(255, 0, 85, 0.8)); }
-      100% { filter: hue-rotate(360deg) drop-shadow(0 0 6px rgba(213, 0, 249, 0.8)); }
+      0% { filter: hue-rotate(0deg) drop-shadow(0 0 8px rgba(255, 0, 85, 0.9)); }
+      100% { filter: hue-rotate(360deg) drop-shadow(0 0 8px rgba(213, 0, 249, 0.9)); }
     }
     @keyframes centerDiamondYSpinDark {
       0%, 35% {
@@ -103,21 +103,6 @@
 </head>
 <body class="bg-brand-black text-gray-100 min-h-screen font-sans selection:bg-white selection:text-black">
 
-  <!-- Shared Rainbow Gradient Definition -->
-  <svg class="hidden">
-    <defs>
-      <linearGradient id="sharedRainbowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FF0055" />
-        <stop offset="16%" stop-color="#FF5722" />
-        <stop offset="33%" stop-color="#FFD600" />
-        <stop offset="50%" stop-color="#00E676" />
-        <stop offset="66%" stop-color="#00E5FF" />
-        <stop offset="83%" stop-color="#2979FF" />
-        <stop offset="100%" stop-color="#D500F9" />
-      </linearGradient>
-    </defs>
-  </svg>
-
   <!-- Header -->
   <header class="border-b border-brand-border bg-brand-black/90 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
@@ -136,9 +121,9 @@
         </div>
         <div>
           <h1 class="text-lg font-semibold tracking-tight text-white">
-            GenLayer Small Size Legibility Suite
+            GenLayer Rainbow & Monochrome Suite
           </h1>
-          <p class="text-xs text-brand-muted">Readable at Small Sizes (16px, 24px, 32px)</p>
+          <p class="text-xs text-brand-muted">7-Color RGB Spectrum & Micro-Legibility (16px - 32px)</p>
         </div>
       </div>
 
@@ -152,18 +137,18 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Readable at Small Sizes • Competition Criteria
+      <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-pink-400 bg-pink-950/60 border border-pink-500/30 rounded-full">
+        7-Color Rainbow RGB Spectrum
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Micro-Size Legibility Matrix (16px - 32px)
+        Tia Sáng Laser 7 Sắc Cầu Vồng (Rainbow RGB)
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        Every mode is tested & verified for crisp legibility across micro-loading states (16px, 24px, 32px).
+        Vệt laser 7 sắc cầu vồng xoay chuyển màu rực rỡ 360° hiển thị trên cả Logo Trắng (Nền Đen) và Logo Đen (Nền Trắng).
       </p>
     </div>
 
-    <!-- 4 Showcase Cards with Small Size Previews Underneath -->
+    <!-- 4 Showcase Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
 
       <!-- 1. RAINBOW MODE - NỀN ĐEN (Logo Trắng) -->
@@ -178,6 +163,18 @@
         <div class="w-full h-44 rounded-2xl bg-black flex items-center justify-center relative transition mb-4 overflow-hidden border border-zinc-900">
           <div class="w-24 h-24">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+              <defs>
+                <linearGradient id="rainbowGradDarkCard1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF0055" />
+                  <stop offset="16%" stop-color="#FF5722" />
+                  <stop offset="33%" stop-color="#FFD600" />
+                  <stop offset="50%" stop-color="#00E676" />
+                  <stop offset="66%" stop-color="#00E5FF" />
+                  <stop offset="83%" stop-color="#2979FF" />
+                  <stop offset="100%" stop-color="#D500F9" />
+                </linearGradient>
+              </defs>
+
               <g class="official-wings" fill="#FFFFFF">
                 <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
@@ -185,7 +182,9 @@
               <g class="official-center-diamond-dark" fill="#FFFFFF">
                 <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
               </g>
-              <g fill="none" stroke="url(#sharedRainbowGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Laser 7 màu Rainbow -->
+              <g fill="none" stroke="url(#rainbowGradDarkCard1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                 <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
                 <polygon class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
@@ -198,10 +197,12 @@
         <div class="w-full bg-black/60 rounded-xl p-3 border border-zinc-800 flex items-center justify-around text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#FFFFFF">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+                <defs>
+                  <linearGradient id="rb16_1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF0055"/><stop offset="100%" stop-color="#D500F9"/></linearGradient>
+                </defs>
+                <g fill="#FFFFFF"><polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/><polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92"/></g>
+                <g fill="none" stroke="url(#rb16_1)" stroke-width="4"><polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/></g>
               </svg>
             </div>
             <span class="text-[10px] font-mono">16px</span>
@@ -209,15 +210,11 @@
           <div class="flex flex-col items-center gap-1">
             <div class="w-6 h-6">
               <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-                <g fill="#FFFFFF">
-                  <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                  <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-                </g>
-                <g fill="none" stroke="url(#sharedRainbowGrad)" stroke-width="4">
-                  <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                </g>
+                <defs>
+                  <linearGradient id="rb24_1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF0055"/><stop offset="100%" stop-color="#D500F9"/></linearGradient>
+                </defs>
+                <g fill="#FFFFFF"><polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/><polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92"/></g>
+                <g fill="none" stroke="url(#rb24_1)" stroke-width="4"><polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/></g>
               </svg>
             </div>
             <span class="text-[10px] font-mono">24px</span>
@@ -225,15 +222,11 @@
           <div class="flex flex-col items-center gap-1">
             <div class="w-8 h-8">
               <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-                <g fill="#FFFFFF">
-                  <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                  <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-                </g>
-                <g fill="none" stroke="url(#sharedRainbowGrad)" stroke-width="3">
-                  <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                </g>
+                <defs>
+                  <linearGradient id="rb32_1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF0055"/><stop offset="100%" stop-color="#D500F9"/></linearGradient>
+                </defs>
+                <g fill="#FFFFFF"><polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/><polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92"/></g>
+                <g fill="none" stroke="url(#rb32_1)" stroke-width="3"><polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/></g>
               </svg>
             </div>
             <span class="text-[10px] font-mono">32px</span>
@@ -253,6 +246,18 @@
         <div class="w-full h-44 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-4 overflow-hidden border border-gray-200">
           <div class="w-24 h-24">
             <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+              <defs>
+                <linearGradient id="rainbowGradLightCard2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF0055" />
+                  <stop offset="16%" stop-color="#FF5722" />
+                  <stop offset="33%" stop-color="#FFD600" />
+                  <stop offset="50%" stop-color="#00E676" />
+                  <stop offset="66%" stop-color="#00E5FF" />
+                  <stop offset="83%" stop-color="#2979FF" />
+                  <stop offset="100%" stop-color="#D500F9" />
+                </linearGradient>
+              </defs>
+
               <g class="official-wings" fill="#09090B">
                 <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
@@ -260,7 +265,9 @@
               <g class="official-center-diamond-light" fill="#09090B">
                 <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
               </g>
-              <g fill="none" stroke="url(#sharedRainbowGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+
+              <!-- Laser 7 màu Rainbow -->
+              <g fill="none" stroke="url(#rainbowGradLightCard2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                 <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
                 <polygon class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
@@ -273,10 +280,12 @@
         <div class="w-full bg-gray-100 rounded-xl p-3 border border-gray-200 flex items-center justify-around text-xs text-gray-700">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full" fill="#09090B">
-                <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
+              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+                <defs>
+                  <linearGradient id="rb16_2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF0055"/><stop offset="100%" stop-color="#D500F9"/></linearGradient>
+                </defs>
+                <g fill="#09090B"><polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/><polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92"/></g>
+                <g fill="none" stroke="url(#rb16_2)" stroke-width="4"><polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/></g>
               </svg>
             </div>
             <span class="text-[10px] font-mono">16px</span>
@@ -284,15 +293,11 @@
           <div class="flex flex-col items-center gap-1">
             <div class="w-6 h-6">
               <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-                <g fill="#09090B">
-                  <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                  <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-                </g>
-                <g fill="none" stroke="url(#sharedRainbowGrad)" stroke-width="4">
-                  <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                </g>
+                <defs>
+                  <linearGradient id="rb24_2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF0055"/><stop offset="100%" stop-color="#D500F9"/></linearGradient>
+                </defs>
+                <g fill="#09090B"><polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/><polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92"/></g>
+                <g fill="none" stroke="url(#rb24_2)" stroke-width="4"><polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/></g>
               </svg>
             </div>
             <span class="text-[10px] font-mono">24px</span>
@@ -300,15 +305,11 @@
           <div class="flex flex-col items-center gap-1">
             <div class="w-8 h-8">
               <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
-                <g fill="#09090B">
-                  <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                  <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
-                </g>
-                <g fill="none" stroke="url(#sharedRainbowGrad)" stroke-width="3">
-                  <polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
-                  <polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-                </g>
+                <defs>
+                  <linearGradient id="rb32_2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF0055"/><stop offset="100%" stop-color="#D500F9"/></linearGradient>
+                </defs>
+                <g fill="#09090B"><polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/><polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92"/></g>
+                <g fill="none" stroke="url(#rb32_2)" stroke-width="3"><polygon class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35"/><polygon class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35"/></g>
               </svg>
             </div>
             <span class="text-[10px] font-mono">32px</span>
@@ -344,7 +345,7 @@
           </div>
         </div>
 
-        <!-- Small Sizes Matrix (16px, 24px, 32px) -->
+        <!-- Small Sizes Matrix -->
         <div class="w-full bg-black/60 rounded-xl p-3 border border-zinc-800 flex items-center justify-around text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
@@ -419,7 +420,7 @@
           </div>
         </div>
 
-        <!-- Small Sizes Matrix (16px, 24px, 32px) -->
+        <!-- Small Sizes Matrix -->
         <div class="w-full bg-gray-100 rounded-xl p-3 border border-gray-200 flex items-center justify-around text-xs text-gray-700">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
@@ -470,24 +471,40 @@
 
     <!-- Code Snippet -->
     <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-base font-semibold mb-4 text-white">Rainbow & Micro-Size React Code Snippet</h3>
+      <h3 class="text-base font-semibold mb-4 text-white">Rainbow Mode React Code Snippet</h3>
       <div>
         <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerSmallLegibilitySpinner.tsx (React Component)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeSmall').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
+          <span>GenLayerRainbowSpinner.tsx (Rainbow Mode Prop)</span>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('codeRainbow').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
         </div>
-        <pre id="codeSmall" class="bg-black text-emerald-400 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
+        <pre id="codeRainbow" class="bg-black text-pink-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export const GenLayerSmallLegibilitySpinner = ({ size = 16, rainbow = false, fillColor = "#FFFFFF", className = '' }) => (
+export const GenLayerRainbowSpinner = ({ size = 32, rainbow = true, fillColor = "#FFFFFF", className = '' }) => (
   &lt;svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={`inline-block ${className}`} role="status"&gt;
+    &lt;defs&gt;
+      &lt;linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
+        &lt;stop offset="0%" stopColor="#FF0055" /&gt;
+        &lt;stop offset="16%" stopColor="#FF5722" /&gt;
+        &lt;stop offset="33%" stopColor="#FFD600" /&gt;
+        &lt;stop offset="50%" stopColor="#00E676" /&gt;
+        &lt;stop offset="66%" stopColor="#00E5FF" /&gt;
+        &lt;stop offset="83%" stopColor="#2979FF" /&gt;
+        &lt;stop offset="100%" stopColor="#D500F9" /&gt;
+      &lt;/linearGradient&gt;
+    &lt;/defs&gt;
     &lt;g className="official-wings" fill={fillColor}&gt;
       &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
       &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
     &lt;/g&gt;
     &lt;g className={fillColor === "#09090B" ? "official-center-diamond-light" : "official-center-diamond-dark"} fill={fillColor}&gt;
       &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
+    &lt;/g&gt;
+    &lt;g fill="none" stroke={rainbow ? "url(#rainbowLaserGrad)" : fillColor} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"&gt;
+      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
+      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
+      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
     &lt;/g&gt;
   &lt;/svg&gt;
 );
