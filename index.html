@@ -33,56 +33,56 @@
       100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9)); }
     }
     @keyframes centerDiamondYSpinDark {
-      0% { transform: perspective(600px) rotateY(0deg); opacity: 0.9; }
-      50% { transform: perspective(600px) rotateY(180deg); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
-      100% { transform: perspective(600px) rotateY(360deg); opacity: 0.9; }
+      0% { transform: perspective(600px) rotateY(0deg); }
+      50% { transform: perspective(600px) rotateY(180deg); filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)); }
+      100% { transform: perspective(600px) rotateY(360deg); }
     }
     @keyframes centerDiamondYSpinLight {
-      0% { transform: perspective(600px) rotateY(0deg); opacity: 0.9; }
-      50% { transform: perspective(600px) rotateY(180deg); opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35)); }
-      100% { transform: perspective(600px) rotateY(360deg); opacity: 0.9; }
+      0% { transform: perspective(600px) rotateY(0deg); }
+      50% { transform: perspective(600px) rotateY(180deg); filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.35)); }
+      100% { transform: perspective(600px) rotateY(360deg); }
     }
-    @keyframes leftWingDiagonalSpinSilky {
-      0% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg); opacity: 0.9; }
-      50% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
-      100% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg); opacity: 0.9; }
+    @keyframes leftWingDiagonalSpinPure {
+      0% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg); }
+      50% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg); filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)); }
+      100% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg); }
     }
-    @keyframes rightWingDiagonalSpinSilky {
-      0% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg); opacity: 0.9; }
-      50% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
-      100% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg); opacity: 0.9; }
+    @keyframes rightWingDiagonalSpinPure {
+      0% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg); }
+      50% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg); filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)); }
+      100% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg); }
     }
 
     .official-laser {
       stroke-dasharray: 120 280;
-      animation: officialLaserTrace 3.6s linear infinite !important;
+      animation: officialLaserTrace 2.2s linear infinite !important;
       transform-origin: 48.88px 45.96px;
     }
     .official-laser-rainbow {
       stroke-dasharray: 120 280;
-      animation: officialLaserTrace 3.6s linear infinite, rainbowHueShift 4.5s linear infinite !important;
+      animation: officialLaserTrace 2.2s linear infinite, rainbowHueShift 3.3s linear infinite !important;
       transform-origin: 48.88px 45.96px;
     }
     .official-left-wing {
       transform-origin: 22.13px 45.96px !important;
       transform-style: preserve-3d !important;
-      animation: leftWingDiagonalSpinSilky 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+      animation: leftWingDiagonalSpinPure 2.2s linear infinite !important;
     }
     .official-right-wing {
       transform-origin: 75.63px 45.96px !important;
       transform-style: preserve-3d !important;
-      animation: rightWingDiagonalSpinSilky 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+      animation: rightWingDiagonalSpinPure 2.2s linear infinite !important;
     }
     .official-center-diamond-dark,
     .official-center-diamond {
       transform-origin: 48.64px 55.7px !important;
       transform-style: preserve-3d !important;
-      animation: centerDiamondYSpinDark 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+      animation: centerDiamondYSpinDark 2.2s linear infinite !important;
     }
     .official-center-diamond-light {
       transform-origin: 48.64px 55.7px !important;
       transform-style: preserve-3d !important;
-      animation: centerDiamondYSpinLight 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+      animation: centerDiamondYSpinLight 2.2s linear infinite !important;
     }
   </style>
 </head>
@@ -113,7 +113,7 @@
           <h1 class="text-lg font-semibold tracking-tight text-white">
             GenLayer Animated Spinner Showcase
           </h1>
-          <p class="text-xs text-brand-muted">Silky Slow-Motion 3.6s Continuous 3D Diagonal Spins</p>
+          <p class="text-xs text-brand-muted">Pure Linear Unbroken 360° 3D Spins (Zero Pause)</p>
         </div>
       </div>
     </div>
@@ -124,13 +124,13 @@
 
     <div class="text-center max-w-2xl mx-auto mb-14">
       <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Silky 3.6s Slow-Motion 3D Rotation
+        Continuous Linear Unbroken Motion
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Silky 3.6s 3D Diagonal Wing & Center Y-Spin
+        Pure 2.2s Continuous 360° 3D Spins
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        Smooth, relaxed, continuous 360° 3D diagonal spins anchored at exact geometric axes at 60fps with zero rush.
+        Zero pause, zero hold. The logo elements perform continuous unbroken 360° 3D spins with smooth linear 60fps easing.
       </p>
     </div>
 
@@ -538,19 +538,19 @@
   <script>
     const codeSnippets = {
       1: {
-        file: "GenLayerRainbowDarkSpinner.tsx (Silky 3.6s 3D Diagonal Spin + 3D Y-Spin + Rainbow Laser)",
+        file: "GenLayerRainbowDarkSpinner.tsx (Fixed-Axis 360° 3D Spins + Rainbow Laser)",
         code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       },
       2: {
-        file: "GenLayerRainbowLightSpinner.tsx (Silky 3.6s 3D Diagonal Spin + 3D Y-Spin + Rainbow Laser)",
+        file: "GenLayerRainbowLightSpinner.tsx (Fixed-Axis 360° 3D Spins + Rainbow Laser)",
         code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGradLight" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       },
       3: {
-        file: "GenLayerMonochromeDarkSpinner.tsx (Silky 3.6s 3D Diagonal Spin + 3D Y-Spin + White Laser)",
-        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+        file: "GenLayerMonochromeDarkSpinner.tsx (Fixed-Axis 360° 3D Spins + White Laser)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" stroke-linejoin="round" className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       },
       4: {
-        file: "GenLayerMonochromeLightSpinner.tsx (Silky 3.6s 3D Diagonal Spin + 3D Y-Spin + Black Laser)",
+        file: "GenLayerMonochromeLightSpinner.tsx (Fixed-Axis 360° 3D Spins + Black Laser)",
         code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       }
     };
