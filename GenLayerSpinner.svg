@@ -7,7 +7,7 @@
       }
       @keyframes officialPulse {
         0%, 100% { opacity: 0.85; transform: scale(0.96); }
-        50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
+        50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); }
       }
       .official-laser {
         stroke-dasharray: 120 280;
@@ -21,17 +21,17 @@
     </style>
   </defs>
 
-  <!-- Official GenLayer Symbol Solid Base -->
+  <!-- Official GenLayer Symbol Solid Base (All 3 Polygons Same Color #FFFFFF) -->
   <g class="official-core" fill="#FFFFFF">
     <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
-    <!-- Negative Space Center Diamond (Dark Fill for Cutout) -->
-    <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" fill="#09090B" />
+    <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
   </g>
 
   <!-- Laser Beam Path Trace over Official Coordinates -->
   <g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <polygon class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+    <polygon class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
   </g>
 </svg>
