@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -20 153.76 131.93" width="128" height="128" style="overflow: visible;" role="status" aria-label="Loading GenLayer...">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -22 161.76 135.93" width="128" height="128" style="overflow: visible;" role="status" aria-label="Loading GenLayer...">
   <defs>
     <!-- 7-Color Rainbow RGB Linear Gradient -->
     <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -49,30 +49,30 @@
           opacity: 0.85;
         }
       }
-      /* Left Wing Split Outward & Return */
-      @keyframes leftWingSplit {
+      /* Left Wing 3D Diagonal Tilt & Split Outward */
+      @keyframes leftWingDiagonalSplit {
         0%, 35% {
-          transform: perspective(600px) translateX(0px) scale(0.97);
+          transform: perspective(600px) translateX(0px) rotate3d(1, 1, 0, 0deg) scale(0.97);
         }
         52% {
-          transform: perspective(600px) translateX(-10px) scale(0.99);
-          filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+          transform: perspective(600px) translateX(-12px) rotate3d(1, 1, 0, -25deg) scale(1.02);
+          filter: drop-shadow(-4px 4px 12px rgba(255, 255, 255, 0.9));
         }
         75%, 100% {
-          transform: perspective(600px) translateX(0px) scale(0.97);
+          transform: perspective(600px) translateX(0px) rotate3d(1, 1, 0, 0deg) scale(0.97);
         }
       }
-      /* Right Wing Split Outward & Return */
-      @keyframes rightWingSplit {
+      /* Right Wing 3D Diagonal Tilt & Split Outward */
+      @keyframes rightWingDiagonalSplit {
         0%, 35% {
-          transform: perspective(600px) translateX(0px) scale(0.97);
+          transform: perspective(600px) translateX(0px) rotate3d(1, -1, 0, 0deg) scale(0.97);
         }
         52% {
-          transform: perspective(600px) translateX(10px) scale(0.99);
-          filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+          transform: perspective(600px) translateX(12px) rotate3d(1, -1, 0, 25deg) scale(1.02);
+          filter: drop-shadow(4px 4px 12px rgba(255, 255, 255, 0.9));
         }
         75%, 100% {
-          transform: perspective(600px) translateX(0px) scale(0.97);
+          transform: perspective(600px) translateX(0px) rotate3d(1, -1, 0, 0deg) scale(0.97);
         }
       }
 
@@ -84,12 +84,12 @@
       .official-left-wing {
         transform-origin: 22px 45.96px;
         transform-style: preserve-3d;
-        animation: leftWingSplit 1.6s ease-in-out infinite;
+        animation: leftWingDiagonalSplit 1.6s ease-in-out infinite;
       }
       .official-right-wing {
         transform-origin: 75px 45.96px;
         transform-style: preserve-3d;
-        animation: rightWingSplit 1.6s ease-in-out infinite;
+        animation: rightWingDiagonalSplit 1.6s ease-in-out infinite;
       }
       .official-center-diamond {
         transform-origin: 48.64px 55.7px;
@@ -99,13 +99,13 @@
     </style>
   </defs>
 
-  <!-- Left Wing (Solid + Laser Beam lockstep together) -->
+  <!-- Left Wing (3D Diagonal Axis Tilt & Split) -->
   <g class="official-left-wing">
     <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
   </g>
 
-  <!-- Right Wing (Solid + Laser Beam lockstep together) -->
+  <!-- Right Wing (3D Diagonal Axis Tilt & Split) -->
   <g class="official-right-wing">
     <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />

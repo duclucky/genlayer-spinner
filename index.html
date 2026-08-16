@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Animated Spinner Showcase</title>
+  <title>GenLayer Logo Animated Spinner Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -70,28 +70,28 @@
         opacity: 0.85;
       }
     }
-    @keyframes leftWingSplit {
+    @keyframes leftWingDiagonalSplit {
       0%, 35% {
-        transform: perspective(600px) translateX(0px) scale(0.97);
+        transform: perspective(600px) translateX(0px) rotate3d(1, 1, 0, 0deg) scale(0.97);
       }
       52% {
-        transform: perspective(600px) translateX(-10px) scale(0.99);
-        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+        transform: perspective(600px) translateX(-12px) rotate3d(1, 1, 0, -25deg) scale(1.02);
+        filter: drop-shadow(-4px 4px 12px rgba(255, 255, 255, 0.9));
       }
       75%, 100% {
-        transform: perspective(600px) translateX(0px) scale(0.97);
+        transform: perspective(600px) translateX(0px) rotate3d(1, 1, 0, 0deg) scale(0.97);
       }
     }
-    @keyframes rightWingSplit {
+    @keyframes rightWingDiagonalSplit {
       0%, 35% {
-        transform: perspective(600px) translateX(0px) scale(0.97);
+        transform: perspective(600px) translateX(0px) rotate3d(1, -1, 0, 0deg) scale(0.97);
       }
       52% {
-        transform: perspective(600px) translateX(10px) scale(0.99);
-        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+        transform: perspective(600px) translateX(12px) rotate3d(1, -1, 0, 25deg) scale(1.02);
+        filter: drop-shadow(4px 4px 12px rgba(255, 255, 255, 0.9));
       }
       75%, 100% {
-        transform: perspective(600px) translateX(0px) scale(0.97);
+        transform: perspective(600px) translateX(0px) rotate3d(1, -1, 0, 0deg) scale(0.97);
       }
     }
 
@@ -108,12 +108,12 @@
     .official-left-wing {
       transform-origin: 22px 45.96px !important;
       transform-style: preserve-3d !important;
-      animation: leftWingSplit 1.6s ease-in-out infinite !important;
+      animation: leftWingDiagonalSplit 1.6s ease-in-out infinite !important;
     }
     .official-right-wing {
       transform-origin: 75px 45.96px !important;
       transform-style: preserve-3d !important;
-      animation: rightWingSplit 1.6s ease-in-out infinite !important;
+      animation: rightWingDiagonalSplit 1.6s ease-in-out infinite !important;
     }
     .official-center-diamond-dark {
       transform-origin: 48.64px 55.7px !important;
@@ -135,7 +135,7 @@
       <div class="flex items-center space-x-3">
         <!-- Live Animated Spinner in Header -->
         <div class="w-8 h-8">
-          <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+          <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-full h-full">
             <g class="official-left-wing">
               <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
               <polygon fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -154,7 +154,7 @@
           <h1 class="text-lg font-semibold tracking-tight text-white">
             GenLayer Animated Spinner Showcase
           </h1>
-          <p class="text-xs text-brand-muted">Wing-Split & Lockstep Laser Vector Motion</p>
+          <p class="text-xs text-brand-muted">3D Diagonal Wing Tilt & Synchronized Center Y-Spin</p>
         </div>
       </div>
     </div>
@@ -165,13 +165,13 @@
 
     <div class="text-center max-w-2xl mx-auto mb-14">
       <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        Synchronized Wing-Split Motion
+        3D Diagonal Wing Tilt Motion
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Wing Split & Center Core 3D Y-Spin
+        3D Diagonal Wing Tilt & Center Y-Spin
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        When the center diamond spins 360° on Y-axis, the left & right wings dynamically split outward (-10px / +10px) with the laser beam adhering 100% to their contours.
+        When splitting outward, the wings tilt 25° along their 3D diagonal axis like spatial shuttles, then return back to form the solid emblem.
       </p>
     </div>
 
@@ -186,7 +186,7 @@
         <!-- Main Preview Box -->
         <div class="w-full h-44 rounded-2xl bg-black flex items-center justify-center relative transition mb-4 overflow-hidden border border-zinc-900">
           <div class="w-24 h-24">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+            <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-full h-full">
               <defs>
                 <linearGradient id="rainbowGradDarkCard1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#FF0055" />
@@ -219,7 +219,7 @@
         <div class="w-full bg-black/80 rounded-xl p-3 border border-zinc-800 flex items-center justify-around text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-4 h-4">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-4 h-4">
                 <g class="official-left-wing">
                   <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="url(#rainbowGradDarkCard1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -235,10 +235,9 @@
             </div>
             <span class="text-[10px] font-mono font-bold text-white">16px</span>
           </div>
-
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-6 h-6 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-6 h-6">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-6 h-6">
                 <g class="official-left-wing">
                   <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="url(#rainbowGradDarkCard1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -254,10 +253,9 @@
             </div>
             <span class="text-[10px] font-mono font-bold text-white">24px</span>
           </div>
-
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-8 h-8 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-8 h-8">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-8 h-8">
                 <g class="official-left-wing">
                   <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="url(#rainbowGradDarkCard1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -284,7 +282,7 @@
         <!-- Main Preview Box -->
         <div class="w-full h-44 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-4 overflow-hidden border border-gray-200">
           <div class="w-24 h-24">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+            <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-full h-full">
               <defs>
                 <linearGradient id="rainbowGradLightCard2" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#FF0055" />
@@ -317,7 +315,7 @@
         <div class="w-full bg-gray-100 rounded-xl p-3 border border-gray-200 flex items-center justify-around text-xs text-gray-700">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-4 h-4">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-4 h-4">
                 <g class="official-left-wing">
                   <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="url(#rainbowGradLightCard2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -335,7 +333,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-6 h-6 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-6 h-6">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-6 h-6">
                 <g class="official-left-wing">
                   <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="url(#rainbowGradLightCard2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -353,7 +351,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-8 h-8 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-8 h-8">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-8 h-8">
                 <g class="official-left-wing">
                   <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="url(#rainbowGradLightCard2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -380,7 +378,7 @@
         <!-- Main Preview Box -->
         <div class="w-full h-44 rounded-2xl bg-black flex items-center justify-center relative transition mb-4 overflow-hidden border border-zinc-900">
           <div class="w-24 h-24">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+            <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-full h-full">
               <g class="official-left-wing">
                 <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -401,7 +399,7 @@
         <div class="w-full bg-black/80 rounded-xl p-3 border border-zinc-800 flex items-center justify-around text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-4 h-4">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-4 h-4">
                 <g class="official-left-wing">
                   <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -419,7 +417,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-6 h-6 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-6 h-6">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-6 h-6">
                 <g class="official-left-wing">
                   <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -437,7 +435,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-8 h-8 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-8 h-8">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-8 h-8">
                 <g class="official-left-wing">
                   <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -464,7 +462,7 @@
         <!-- Main Preview Box -->
         <div class="w-full h-44 rounded-2xl bg-gray-50 flex items-center justify-center relative transition mb-4 overflow-hidden border border-gray-200 text-black">
           <div class="w-24 h-24">
-            <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-full h-full">
+            <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-full h-full">
               <g class="official-left-wing">
                 <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon fill="none" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -485,7 +483,7 @@
         <div class="w-full bg-gray-100 rounded-xl p-3 border border-gray-200 flex items-center justify-around text-xs text-gray-700">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-4 h-4">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-4 h-4">
                 <g class="official-left-wing">
                   <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="#09090B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -503,7 +501,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-6 h-6 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-6 h-6">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-6 h-6">
                 <g class="official-left-wing">
                   <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="#09090B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -521,7 +519,7 @@
           </div>
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-8 h-8 flex items-center justify-center">
-              <svg viewBox="-20 -20 137.76 131.93" style="overflow: visible;" class="w-8 h-8">
+              <svg viewBox="-32 -22 161.76 135.93" style="overflow: visible;" class="w-8 h-8">
                 <g class="official-left-wing">
                   <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                   <polygon fill="none" stroke="#09090B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
@@ -579,20 +577,20 @@
   <script>
     const codeSnippets = {
       1: {
-        file: "GenLayerRainbowDarkSpinner.tsx (Wing-Split + 3D Y-Spin + Rainbow Laser)",
-        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+        file: "GenLayerRainbowDarkSpinner.tsx (3D Diagonal Wing Split + 3D Y-Spin + Rainbow Laser)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-32 -22 161.76 135.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       },
       2: {
-        file: "GenLayerRainbowLightSpinner.tsx (Wing-Split + 3D Y-Spin + Rainbow Laser)",
-        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGradLight" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="url(#rainbowGradLightCard2)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="url(#rainbowGradLightCard2)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+        file: "GenLayerRainbowLightSpinner.tsx (3D Diagonal Wing Split + 3D Y-Spin + Rainbow Laser)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-32 -22 161.76 135.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGradLight" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       },
       3: {
-        file: "GenLayerMonochromeDarkSpinner.tsx (Wing-Split + 3D Y-Spin + White Laser)",
-        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+        file: "GenLayerMonochromeDarkSpinner.tsx (3D Diagonal Wing Split + 3D Y-Spin + White Laser)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-32 -22 161.76 135.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark">\n      <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       },
       4: {
-        file: "GenLayerMonochromeLightSpinner.tsx (Wing-Split + 3D Y-Spin + Black Laser)",
-        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+        file: "GenLayerMonochromeLightSpinner.tsx (3D Diagonal Wing Split + 3D Y-Spin + Black Laser)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-32 -22 161.76 135.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-left-wing">\n      <polygon fill="#09090B" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n    </g>\n    <g className="official-right-wing">\n      <polygon fill="#09090B" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light">\n      <polygon fill="#09090B" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n      <polygon fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" class="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
       }
     };
 
