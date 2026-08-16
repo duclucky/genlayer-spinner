@@ -7,6 +7,10 @@ The motion uses the recognizable GenLayer symbol geometry in a two-phase infinit
 1. the logo stays still while a short light beam traces its outline;
 2. the beam fades out and the symbol performs one smooth 360? 3D rotation.
 
+## Live demo
+
+https://genlayer-spinner-umber.vercel.app
+
 ## Requirements covered
 
 - Web-ready SVG, CSS, and React formats.
