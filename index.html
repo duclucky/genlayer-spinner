@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer Logo Animated Spinner (7-Color Rainbow RGB & Monochrome)</title>
+  <title>GenLayer Logo Animated Spinner Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -128,7 +128,7 @@
       </div>
 
       <a href="#code-section" class="px-4 py-2 text-xs font-semibold text-black bg-white rounded-lg hover:bg-zinc-200 transition">
-        Get Assets
+        Get Code Assets
       </a>
     </div>
   </header>
@@ -148,7 +148,7 @@
       </p>
     </div>
 
-    <!-- 4 Showcase Cards (Without redundant top-right badges) -->
+    <!-- 4 Showcase Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
 
       <!-- 1. RAINBOW MODE - DARK BACKGROUND -->
@@ -189,7 +189,7 @@
           </div>
         </div>
 
-        <!-- LIVE ANIMATED Small Sizes Matrix (16px, 24px, 32px) -->
+        <!-- Small Sizes Matrix (16px, 24px, 32px) -->
         <div class="w-full bg-black/80 rounded-xl p-3 border border-zinc-800 flex items-center justify-around text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
@@ -288,7 +288,7 @@
           </div>
         </div>
 
-        <!-- LIVE ANIMATED Small Sizes Matrix (16px, 24px, 32px) -->
+        <!-- Small Sizes Matrix (16px, 24px, 32px) -->
         <div class="w-full bg-gray-100 rounded-xl p-3 border border-gray-200 flex items-center justify-around text-xs text-gray-700">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
@@ -372,7 +372,7 @@
           </div>
         </div>
 
-        <!-- LIVE ANIMATED Small Sizes Matrix (16px, 24px, 32px) -->
+        <!-- Small Sizes Matrix -->
         <div class="w-full bg-black/80 rounded-xl p-3 border border-zinc-800 flex items-center justify-around text-xs text-zinc-400">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
@@ -456,7 +456,7 @@
           </div>
         </div>
 
-        <!-- LIVE ANIMATED Small Sizes Matrix (16px, 24px, 32px) -->
+        <!-- Small Sizes Matrix (16px, 24px, 32px) -->
         <div class="w-full bg-gray-100 rounded-xl p-3 border border-gray-200 flex items-center justify-around text-xs text-gray-700">
           <div class="flex flex-col items-center gap-1.5">
             <div class="w-4 h-4 flex items-center justify-center">
@@ -517,38 +517,85 @@
 
     </div>
 
-    <!-- Code Section -->
+    <!-- 4-Tab Interactive Code Viewer Section -->
     <section id="code-section" class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
-      <h3 class="text-base font-semibold mb-4 text-white">Full Live Animated Micro-Legibility React Code</h3>
+      <h3 class="text-base font-semibold mb-4 text-white">Interactive React Component Code Viewer</h3>
+
+      <!-- 4 Tabs for the 4 Logo Variants -->
+      <div class="flex flex-wrap gap-2 mb-4 border-b border-zinc-800 pb-3" id="tabContainer">
+        <button onclick="switchTab(1)" id="tabBtn1" class="px-4 py-2 text-xs font-semibold rounded-lg bg-white text-black transition">
+          1. Rainbow (Dark BG)
+        </button>
+        <button onclick="switchTab(2)" id="tabBtn2" class="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 text-zinc-400 hover:text-white transition">
+          2. Rainbow (Light BG)
+        </button>
+        <button onclick="switchTab(3)" id="tabBtn3" class="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 text-zinc-400 hover:text-white transition">
+          3. Monochrome (Dark BG)
+        </button>
+        <button onclick="switchTab(4)" id="tabBtn4" class="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 text-zinc-400 hover:text-white transition">
+          4. Monochrome (Light BG)
+        </button>
+      </div>
+
       <div>
         <div class="flex items-center justify-between bg-black text-zinc-400 px-4 py-2.5 rounded-t-lg text-xs font-mono border-b border-zinc-800">
-          <span>GenLayerMicroAnimatedSpinner.tsx (React Component)</span>
-          <button onclick="navigator.clipboard.writeText(document.getElementById('codeLiveSmall').innerText)" class="text-white hover:text-zinc-300 font-semibold">Copy Code</button>
+          <span id="tabFileName">GenLayerRainbowDarkSpinner.tsx</span>
+          <button onclick="copyCurrentTabCode()" class="text-white hover:text-emerald-400 font-bold transition flex items-center gap-1">
+            <span>Copy Active Code</span>
+          </button>
         </div>
-        <pre id="codeLiveSmall" class="bg-black text-emerald-400 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed">
-import React from 'react';
-import './GenLayerSpinner.css';
-
-export const GenLayerMicroAnimatedSpinner = ({ size = 16, rainbow = false, fillColor = "#FFFFFF", className = '' }) => (
-  &lt;svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={`inline-block ${className}`} role="status"&gt;
-    &lt;g className="official-wings" fill={fillColor}&gt;
-      &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-      &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-    &lt;/g&gt;
-    &lt;g className={fillColor === "#09090B" ? "official-center-diamond-light" : "official-center-diamond-dark"} fill={fillColor}&gt;
-      &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
-    &lt;/g&gt;
-    &lt;g fill="none" stroke={rainbow ? "url(#rainbowGrad)" : fillColor} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"&gt;
-      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-      &lt;polygon className={rainbow ? "official-laser-rainbow" : "official-laser"} points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-    &lt;/g&gt;
-  &lt;/svg&gt;
-);
-        </pre>
+        <pre id="codeDisplay" class="bg-black text-pink-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto leading-relaxed"></pre>
       </div>
     </section>
 
   </main>
 
+  <!-- Interactive 4-Tab Code Switching Script -->
+  <script>
+    const codeSnippets = {
+      1: {
+        file: "GenLayerRainbowDarkSpinner.tsx (Rainbow Mode - Dark Background)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGrad" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-wings" fill="#FFFFFF">\n      <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark" fill="#FFFFFF">\n      <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n    <g fill="none" stroke="url(#rainbowLaserGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">\n      <polygon className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+      },
+      2: {
+        file: "GenLayerRainbowLightSpinner.tsx (Rainbow Mode - Light Background)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerRainbowLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <defs>\n      <linearGradient id="rainbowLaserGradLight" x1="0%" y1="0%" x2="100%" y2="100%">\n        <stop offset="0%" stopColor="#FF0055" />\n        <stop offset="16%" stopColor="#FF5722" />\n        <stop offset="33%" stopColor="#FFD600" />\n        <stop offset="50%" stopColor="#00E676" />\n        <stop offset="66%" stopColor="#00E5FF" />\n        <stop offset="83%" stopColor="#2979FF" />\n        <stop offset="100%" stopColor="#D500F9" />\n      </linearGradient>\n    </defs>\n    <g className="official-wings" fill="#09090B">\n      <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light" fill="#09090B">\n      <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n    <g fill="none" stroke="url(#rainbowLaserGradLight)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">\n      <polygon className="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon className="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon className="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+      },
+      3: {
+        file: "GenLayerMonochromeDarkSpinner.tsx (Monochrome Mode - Dark Background)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeDarkSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-wings" fill="#FFFFFF">\n      <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-dark" fill="#FFFFFF">\n      <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n    <g fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">\n      <polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
+      <polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+      },
+      4: {
+        file: "GenLayerMonochromeLightSpinner.tsx (Monochrome Mode - Light Background)",
+        code: `import React from 'react';\nimport './GenLayerSpinner.css';\n\nexport const GenLayerMonochromeLightSpinner = ({ size = 32, className = '' }) => (\n  <svg width={size} height={size} viewBox="-20 -20 137.76 131.93" style={{ overflow: 'visible' }} className={\`inline-block \${className}\`} role="status">\n    <g className="official-wings" fill="#09090B">\n      <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n    </g>\n    <g className="official-center-diamond-light" fill="#09090B">\n      <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n    <g fill="none" stroke="#09090B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">\n      <polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />\n      <polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />\n      <polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />\n    </g>\n  </svg>\n);`
+      }
+    };
+
+    let activeTabId = 1;
+
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tabBtn${i}`);
+        if (i === tabId) {
+          btn.className = "px-4 py-2 text-xs font-bold rounded-lg bg-white text-black transition shadow";
+        } else {
+          btn.className = "px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 text-zinc-400 hover:text-white transition";
+        }
+      }
+      document.getElementById('tabFileName').innerText = codeSnippets[tabId].file;
+      document.getElementById('codeDisplay').innerText = codeSnippets[tabId].code;
+    }
+
+    function copyCurrentTabCode() {
+      navigator.clipboard.writeText(codeSnippets[activeTabId].code);
+    }
+
+    // Initialize default Tab 1 on load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab(1);
+    });
+  </script>
 </body>
 </html>
