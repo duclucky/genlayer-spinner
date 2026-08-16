@@ -1,22 +1,40 @@
 /* ==========================================================================
-   GenLayer True 3D Logo Emblem - CSS 3D Layer Extrusion Matrix
-   Pure CSS Volumetric 3D Transforms (60FPS Hardware Accelerated)
+   GenLayer Minimalist Matte Titanium & Monochrome CSS Suite
+   Clean Geometry, High-Contrast Black/White/Silver, Zero Gradient
    ========================================================================== */
 
-/* 1. Master 3D Spatial Matrix Rotation */
-@keyframes rotate3DMatrix {
-  0% {
-    transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg);
-  }
-  50% {
-    transform: rotateX(-15deg) rotateY(180deg) rotateZ(10deg);
-  }
-  100% {
-    transform: rotateX(20deg) rotateY(360deg) rotateZ(0deg);
-  }
+/* 1. Continuous 360 Degree Rotation */
+@keyframes spinClockwise {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-/* 2. 3D Viewport & Object Containers */
+/* 2. Minimalist Rhythmic Pulse */
+@keyframes pulseMono {
+  0%, 100% { transform: scale(0.94); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4)); }
+}
+
+/* 3. CSS 3D Layer Matrix Rotation */
+@keyframes rotate3DMatrix {
+  0% { transform: rotateX(20deg) rotateY(0deg); }
+  50% { transform: rotateX(-15deg) rotateY(180deg); }
+  100% { transform: rotateX(20deg) rotateY(360deg); }
+}
+
+/* --- Animation Classes --- */
+.anim-orbit-mono {
+  transform-origin: 50px 50px !important;
+  animation: spinClockwise 1.3s linear infinite !important;
+  stroke-dasharray: 190 70;
+}
+
+.anim-pulse-mono {
+  transform-origin: 50px 50px !important;
+  animation: pulseMono 1.6s ease-in-out infinite !important;
+}
+
+/* --- Pure CSS 3D Volumetric Extrusion Matrix --- */
 .css-3d-viewport {
   perspective: 800px;
   transform-style: preserve-3d;
@@ -24,15 +42,13 @@
 
 .css-3d-object {
   transform-style: preserve-3d;
-  animation: rotate3DMatrix 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  animation: rotate3DMatrix 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
   will-change: transform;
 }
 
-/* 3. Stacked Z-Layers Creating 3D Thickness & Depth */
-.layer-z-1 { transform: translateZ(-8px) scale(0.96); filter: brightness(0.4); }
-.layer-z-2 { transform: translateZ(-6px) scale(0.97); filter: brightness(0.5); }
-.layer-z-3 { transform: translateZ(-4px) scale(0.98); filter: brightness(0.65); }
-.layer-z-4 { transform: translateZ(-2px) scale(0.99); filter: brightness(0.8); }
-.layer-z-5 { transform: translateZ(0px) scale(1); filter: brightness(1); }
-.layer-z-6 { transform: translateZ(2px) scale(1.01); filter: brightness(1.1); }
-.layer-z-7 { transform: translateZ(4px) scale(1.02); filter: brightness(1.25); }
+.layer-m-1 { transform: translateZ(-6px) scale(0.97); fill: #18181B; }
+.layer-m-2 { transform: translateZ(-4px) scale(0.98); fill: #27272A; }
+.layer-m-3 { transform: translateZ(-2px) scale(0.99); fill: #52525B; }
+.layer-m-4 { transform: translateZ(0px) scale(1); fill: #A1A1AA; }
+.layer-m-5 { transform: translateZ(2px) scale(1.01); fill: #E4E4E7; }
+.layer-m-6 { transform: translateZ(4px) scale(1.02); fill: #FFFFFF; }
