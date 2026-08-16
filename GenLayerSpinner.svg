@@ -1,17 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -26 157.76 148" width="128" height="128" role="status" aria-label="Loading GenLayer...">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 137.76 131.93" width="128" height="128" style="overflow: visible;" role="status" aria-label="Loading GenLayer...">
   <defs>
+    <!-- Soft Glow Filter with Extended 200% Bounds -->
+    <filter id="softGlowFilter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
     <style>
       @keyframes officialLaserTrace {
         0% { stroke-dashoffset: 400; }
         100% { stroke-dashoffset: 0; }
       }
       @keyframes officialPulse {
-        0%, 100% { opacity: 0.85; transform: scale(0.96); }
-        50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); }
-      }
-      @keyframes officialOrbit {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+        0%, 100% { opacity: 0.85; transform: scale(0.96); filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)); }
+        50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95)); }
       }
       .official-laser {
         stroke-dasharray: 120 280;
@@ -22,20 +27,11 @@
         transform-origin: 48.88px 45.96px;
         animation: officialPulse 2s ease-in-out infinite;
       }
-      .official-orbit-ring {
-        transform-origin: 48.88px 45.96px;
-        animation: officialOrbit 1.4s linear infinite;
-        stroke-dasharray: 230 110;
-      }
     </style>
   </defs>
 
-  <!-- Larger Outer Orbit Ring (Bao trọn toàn bộ Logo GenLayer) -->
-  <circle cx="48.88" cy="45.96" r="72" stroke="#27272A" stroke-width="4" fill="none" />
-  <circle class="official-orbit-ring" cx="48.88" cy="45.96" r="72" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" />
-
-  <!-- Official GenLayer Symbol Solid Base -->
-  <g class="official-core" fill="#FFFFFF">
+  <!-- Official GenLayer Symbol (Centered with 20px Glow Margin padding on all sides) -->
+  <g class="official-core" fill="#FFFFFF" filter="url(#softGlowFilter)">
     <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
     <polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
