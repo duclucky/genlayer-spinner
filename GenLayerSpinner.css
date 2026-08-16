@@ -1,84 +1,38 @@
 /* ==========================================================================
-   GenLayer High-Concept Animation Suite
-   Neural Reactor, Holographic HUD, 3D Layer Split & Cyber Helix
+   GenLayer True 3D Logo Emblem - CSS 3D Layer Extrusion Matrix
+   Pure CSS Volumetric 3D Transforms (60FPS Hardware Accelerated)
    ========================================================================== */
 
-/* 1. Neural Reactor Core Pulse & Glow */
-@keyframes reactorPulse {
-  0%, 100% {
-    transform: scale(0.92);
-    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.6));
+/* 1. Master 3D Spatial Matrix Rotation */
+@keyframes rotate3DMatrix {
+  0% {
+    transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg);
   }
   50% {
-    transform: scale(1.12);
-    filter: drop-shadow(0 0 25px rgba(236, 72, 153, 0.95));
-  }
-}
-
-/* 2. Finality Shockwave Ripples */
-@keyframes shockwaveExpand {
-  0% {
-    r: 10px;
-    opacity: 0.95;
-    stroke-width: 4px;
+    transform: rotateX(-15deg) rotateY(180deg) rotateZ(10deg);
   }
   100% {
-    r: 48px;
-    opacity: 0;
-    stroke-width: 1px;
+    transform: rotateX(20deg) rotateY(360deg) rotateZ(0deg);
   }
 }
 
-/* 3. Radar Beam Sweep */
-@keyframes radarSweep {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+/* 2. 3D Viewport & Object Containers */
+.css-3d-viewport {
+  perspective: 800px;
+  transform-style: preserve-3d;
 }
 
-/* 4. 3D Architecture Layer Split & Snap */
-@keyframes layerSplitTop {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-10px) scale(0.95); opacity: 0.8; }
+.css-3d-object {
+  transform-style: preserve-3d;
+  animation: rotate3DMatrix 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  will-change: transform;
 }
 
-@keyframes layerSplitBot {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(10px) scale(0.95); opacity: 0.8; }
-}
-
-/* 5. Cyber Helix Rotation */
-@keyframes helixSpin {
-  0% { transform: rotateX(65deg) rotateZ(0deg); }
-  100% { transform: rotateX(65deg) rotateZ(360deg); }
-}
-
-/* --- High-Concept Classes --- */
-.anim-reactor-core {
-  transform-origin: 50px 50px !important;
-  animation: reactorPulse 1.6s ease-in-out infinite !important;
-}
-
-.anim-shockwave {
-  transform-origin: 50px 50px !important;
-  animation: shockwaveExpand 1.6s ease-out infinite !important;
-}
-
-.anim-radar-line {
-  transform-origin: 50px 50px !important;
-  animation: radarSweep 1.8s linear infinite !important;
-}
-
-.anim-split-top {
-  transform-origin: 50px 50px !important;
-  animation: layerSplitTop 2.2s ease-in-out infinite !important;
-}
-
-.anim-split-bot {
-  transform-origin: 50px 50px !important;
-  animation: layerSplitBot 2.2s ease-in-out infinite !important;
-}
-
-.anim-helix-ring {
-  transform-origin: 50px 50px !important;
-  animation: helixSpin 2s linear infinite !important;
-}
+/* 3. Stacked Z-Layers Creating 3D Thickness & Depth */
+.layer-z-1 { transform: translateZ(-8px) scale(0.96); filter: brightness(0.4); }
+.layer-z-2 { transform: translateZ(-6px) scale(0.97); filter: brightness(0.5); }
+.layer-z-3 { transform: translateZ(-4px) scale(0.98); filter: brightness(0.65); }
+.layer-z-4 { transform: translateZ(-2px) scale(0.99); filter: brightness(0.8); }
+.layer-z-5 { transform: translateZ(0px) scale(1); filter: brightness(1); }
+.layer-z-6 { transform: translateZ(2px) scale(1.01); filter: brightness(1.1); }
+.layer-z-7 { transform: translateZ(4px) scale(1.02); filter: brightness(1.25); }
