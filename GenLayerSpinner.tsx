@@ -6,7 +6,9 @@ export interface GenLayerOfficialSymbolSpinnerProps {
   size?: number;
   /** Custom CSS class names */
   className?: string;
-  /** Fill color for all 3 polygons (default: #FFFFFF) */
+  /** Show enclosing orbit ring (default: false) */
+  showOrbit?: boolean;
+  /** Primary fill color (default: #FFFFFF) */
   fillColor?: string;
   /** Accessibility label */
   label?: string;
@@ -15,6 +17,7 @@ export interface GenLayerOfficialSymbolSpinnerProps {
 export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
   size = 32,
   className = '',
+  showOrbit = false,
   fillColor = '#FFFFFF',
   label = 'Loading GenLayer Portal state...',
 }) => {
@@ -22,11 +25,28 @@ export const GenLayerSpinner: React.FC<GenLayerOfficialSymbolSpinnerProps> = ({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 97.76 91.93"
+      viewBox={showOrbit ? "-30 -26 157.76 148" : "0 0 97.76 91.93"}
       className={`inline-block shrink-0 ${className}`}
       role="status"
       aria-label={label}
     >
+      <!-- Optional Enclosing Orbit Ring (r=72) -->
+      {showOrbit && (
+        <>
+          <circle cx="48.88" cy="45.96" r="72" stroke="#27272A" strokeWidth="4" fill="none" />
+          <circle
+            className="official-orbit-ring"
+            cx="48.88"
+            cy="45.96"
+            r="72"
+            stroke={fillColor}
+            strokeWidth="4"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </>
+      )}
+
       <!-- All 3 Official GenLayer Polygons (Unified Color) -->
       <g className="official-core" fill={fillColor}>
         <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />

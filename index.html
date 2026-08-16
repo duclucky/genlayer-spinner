@@ -50,7 +50,7 @@
     .official-orbit-ring {
       transform-origin: 48.88px 45.96px;
       animation: officialOrbit 1.4s linear infinite !important;
-      stroke-dasharray: 180 80;
+      stroke-dasharray: 230 110;
     }
   </style>
 </head>
@@ -62,7 +62,9 @@
       <div class="flex items-center space-x-3">
         <!-- Official Logo Spinner in Header -->
         <div class="w-8 h-8">
-          <svg viewBox="0 0 97.76 91.93" class="w-full h-full">
+          <svg viewBox="-30 -26 157.76 148" class="w-full h-full">
+            <circle cx="48.88" cy="45.96" r="72" stroke="#27272A" stroke-width="6" fill="none"/>
+            <circle class="official-orbit-ring" cx="48.88" cy="45.96" r="72" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
             <g class="official-core" fill="#FFFFFF">
               <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
               <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
@@ -74,7 +76,7 @@
           <h1 class="text-lg font-semibold tracking-tight text-white">
             Official GenLayer Spinner
           </h1>
-          <p class="text-xs text-brand-muted">Monochromatic All-Solid 3 Polygons</p>
+          <p class="text-xs text-brand-muted">Larger Balanced Orbit Ring</p>
         </div>
       </div>
 
@@ -89,13 +91,13 @@
 
     <div class="text-center max-w-2xl mx-auto mb-14">
       <span class="px-3 py-1 text-xs font-medium uppercase tracking-widest text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
-        100% Unified Solid Polygons
+        Balanced Proportion & Enclosing Orbit Ring
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-        Official Monochromatic GenLayer Motion
+        Official GenLayer Symbol Motion
       </h2>
       <p class="mt-3 text-sm text-brand-muted">
-        All 3 polygons (Left Wing, Right Wing, and Center Core) unified in pure monochromatic white.
+        The outer orbital ring is now expanded to cleanly enclose the entire GenLayer emblem with proportional spacing.
       </p>
     </div>
 
@@ -107,7 +109,7 @@
         <div class="absolute top-3 right-3 bg-zinc-800 text-zinc-300 text-[11px] font-mono px-2.5 py-1 rounded-md border border-zinc-700">
           Flagship Style 1
         </div>
-        <h3 class="text-base font-semibold mb-1 text-white">1. Unified Laser Vector Trace</h3>
+        <h3 class="text-base font-semibold mb-1 text-white">1. Official Laser Vector Trace</h3>
         <p class="text-xs text-brand-muted mb-8 text-center">Laser light beam traveling along all 3 official polygon outlines.</p>
 
         <!-- Preview Box -->
@@ -163,16 +165,16 @@
         </div>
       </div>
 
-      <!-- Style 2: Official Precision Orbit -->
+      <!-- Style 2: Official Precision Orbit (Larger Enclosing Ring) -->
       <div class="bg-brand-card rounded-2xl p-8 border border-brand-border flex flex-col items-center relative overflow-hidden">
-        <h3 class="text-base font-semibold mb-1 text-white">2. All-Solid Symbol + Orbit</h3>
-        <p class="text-xs text-brand-muted mb-8 text-center">Unified solid symbol centered inside rotating orbital ring.</p>
+        <h3 class="text-base font-semibold mb-1 text-white">2. Official Symbol + Larger Orbit</h3>
+        <p class="text-xs text-brand-muted mb-8 text-center">Expanded orbital ring enclosing the entire GenLayer emblem.</p>
 
         <div class="w-full h-56 rounded-xl bg-black flex items-center justify-center relative transition mb-6 overflow-hidden border border-zinc-800">
           <div class="w-28 h-28">
-            <svg viewBox="-20 -20 137.76 131.93" class="w-full h-full">
-              <circle cx="48.88" cy="45.96" r="58" stroke="#27272A" stroke-width="4" fill="none"/>
-              <circle class="official-orbit-ring" cx="48.88" cy="45.96" r="58" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <svg viewBox="-30 -26 157.76 148" class="w-full h-full">
+              <circle cx="48.88" cy="45.96" r="72" stroke="#27272A" stroke-width="4" fill="none"/>
+              <circle class="official-orbit-ring" cx="48.88" cy="45.96" r="72" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
               <g class="official-core" fill="#FFFFFF">
                 <polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
                 <polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
@@ -183,7 +185,7 @@
         </div>
 
         <div class="text-xs text-zinc-400 font-mono">
-          Unified 3 Polygons + Orbit Ring
+          Enclosing Orbit Ring (r=72)
         </div>
       </div>
 
@@ -214,7 +216,7 @@
     <!-- UI Component Demo -->
     <section class="bg-brand-card rounded-2xl p-8 border border-brand-border mb-16">
       <h3 class="text-base font-semibold mb-2 text-white">Portal Button & Card Loading States</h3>
-      <p class="text-xs text-brand-muted mb-6">Demonstrating the unified GenLayer symbol spinner in real Portal UI elements.</p>
+      <p class="text-xs text-brand-muted mb-6">Demonstrating the official GenLayer symbol spinner in real Portal UI elements.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-5 rounded-xl border border-zinc-800 bg-black flex flex-col gap-3">
@@ -262,17 +264,18 @@
 import React from 'react';
 import './GenLayerSpinner.css';
 
-export const GenLayerOfficialSymbolSpinner = ({ size = 32, className = '', color = '#FFFFFF' }) => (
-  &lt;svg width={size} height={size} viewBox="0 0 97.76 91.93" className={`inline-block ${className}`} role="status"&gt;
-    &lt;g className="official-core" fill={color}&gt;
+export const GenLayerOfficialSymbolSpinner = ({ size = 32, className = '', showOrbit = true }) => (
+  &lt;svg width={size} height={size} viewBox={showOrbit ? "-30 -26 157.76 148" : "0 0 97.76 91.93"} className={`inline-block ${className}`} role="status"&gt;
+    {showOrbit && (
+      &lt;&gt;
+        &lt;circle cx="48.88" cy="45.96" r="72" stroke="#27272A" strokeWidth="4" fill="none" /&gt;
+        &lt;circle className="official-orbit-ring" cx="48.88" cy="45.96" r="72" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" /&gt;
+      &lt;/&gt;
+    )}
+    &lt;g className="official-core" fill="#FFFFFF"&gt;
       &lt;polygon points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
       &lt;polygon points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
       &lt;polygon points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
-    &lt;/g&gt;
-    &lt;g fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"&gt;
-      &lt;polygon className="official-laser" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" /&gt;
-      &lt;polygon className="official-laser" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" /&gt;
-      &lt;polygon className="official-laser" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" /&gt;
     &lt;/g&gt;
   &lt;/svg&gt;
 );
