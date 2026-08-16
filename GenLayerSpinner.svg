@@ -29,51 +29,25 @@
         0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(255, 0, 85, 0.9)); }
         100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9)); }
       }
-      /* Center Diamond 360 Degree Y-Spin */
-      @keyframes centerDiamondYSpin {
-        0%, 35% {
-          transform: perspective(600px) rotateY(0deg) scale(0.96);
-          opacity: 0.85;
-        }
-        52% {
-          transform: perspective(600px) rotateY(180deg) scale(1.22);
-          opacity: 1;
-          filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
-        }
-        70% {
-          transform: perspective(600px) rotateY(360deg) scale(1);
-          opacity: 0.9;
-        }
-        100% {
-          transform: perspective(600px) rotateY(360deg) scale(0.96);
-          opacity: 0.85;
-        }
+      /* SVG-Compliant 360 Degree Y-Axis Center Diamond Flip Spin */
+      @keyframes centerDiamondYFlipDark {
+        0%, 30% { transform: scaleX(1) scaleY(1); opacity: 0.85; }
+        45% { transform: scaleX(0) scaleY(1.1); opacity: 0.95; }
+        60% { transform: scaleX(-1) scaleY(1.15); opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        75% { transform: scaleX(0) scaleY(1.1); opacity: 0.95; }
+        90%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.85; }
       }
-      /* Left Wing 3D Diagonal Tilt & Split Outward */
-      @keyframes leftWingDiagonalSplit {
-        0%, 35% {
-          transform: perspective(600px) translateX(0px) rotate3d(1, 1, 0, 0deg) scale(0.97);
-        }
-        52% {
-          transform: perspective(600px) translateX(-12px) rotate3d(1, 1, 0, -25deg) scale(1.02);
-          filter: drop-shadow(-4px 4px 12px rgba(255, 255, 255, 0.9));
-        }
-        75%, 100% {
-          transform: perspective(600px) translateX(0px) rotate3d(1, 1, 0, 0deg) scale(0.97);
-        }
+      /* Left Wing Split & Tilt Rotate (-12px, -15deg) */
+      @keyframes leftWingSplitTilt {
+        0%, 30% { transform: translateX(0px) rotate(0deg); }
+        55% { transform: translateX(-12px) rotate(-15deg); filter: drop-shadow(-4px 4px 10px rgba(255, 255, 255, 0.8)); }
+        80%, 100% { transform: translateX(0px) rotate(0deg); }
       }
-      /* Right Wing 3D Diagonal Tilt & Split Outward */
-      @keyframes rightWingDiagonalSplit {
-        0%, 35% {
-          transform: perspective(600px) translateX(0px) rotate3d(1, -1, 0, 0deg) scale(0.97);
-        }
-        52% {
-          transform: perspective(600px) translateX(12px) rotate3d(1, -1, 0, 25deg) scale(1.02);
-          filter: drop-shadow(4px 4px 12px rgba(255, 255, 255, 0.9));
-        }
-        75%, 100% {
-          transform: perspective(600px) translateX(0px) rotate3d(1, -1, 0, 0deg) scale(0.97);
-        }
+      /* Right Wing Split & Tilt Rotate (+12px, +15deg) */
+      @keyframes rightWingSplitTilt {
+        0%, 30% { transform: translateX(0px) rotate(0deg); }
+        55% { transform: translateX(12px) rotate(15deg); filter: drop-shadow(4px 4px 10px rgba(255, 255, 255, 0.8)); }
+        80%, 100% { transform: translateX(0px) rotate(0deg); }
       }
 
       .official-laser-rainbow {
@@ -83,35 +57,32 @@
       }
       .official-left-wing {
         transform-origin: 22px 45.96px;
-        transform-style: preserve-3d;
-        animation: leftWingDiagonalSplit 1.6s ease-in-out infinite;
+        animation: leftWingSplitTilt 1.6s ease-in-out infinite;
       }
       .official-right-wing {
         transform-origin: 75px 45.96px;
-        transform-style: preserve-3d;
-        animation: rightWingDiagonalSplit 1.6s ease-in-out infinite;
+        animation: rightWingSplitTilt 1.6s ease-in-out infinite;
       }
       .official-center-diamond {
         transform-origin: 48.64px 55.7px;
-        transform-style: preserve-3d;
-        animation: centerDiamondYSpin 1.6s ease-in-out infinite;
+        animation: centerDiamondYFlipDark 1.6s ease-in-out infinite;
       }
     </style>
   </defs>
 
-  <!-- Left Wing (3D Diagonal Axis Tilt & Split) -->
+  <!-- Left Wing (Splits Outward -12px & Tilts -15deg) -->
   <g class="official-left-wing">
     <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
   </g>
 
-  <!-- Right Wing (3D Diagonal Axis Tilt & Split) -->
+  <!-- Right Wing (Splits Outward +12px & Tilts +15deg) -->
   <g class="official-right-wing">
     <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
   </g>
 
-  <!-- 360 Degree Y-Spin Center Diamond Core -->
+  <!-- 360 Degree Y-Axis Center Diamond Flip Spin -->
   <g class="official-center-diamond">
     <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
