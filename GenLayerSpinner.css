@@ -1,66 +1,109 @@
 /* ==========================================================================
-   GenLayer 3D & 2D Animated Spinner - Keyframe Animations & Stylesheet
-   Pure CSS 3D Spatial Transforms & Hardware Acceleration (60FPS)
+   GenLayer Official Animated Spinner - Consolidated Master CSS
+   Guaranteed 60FPS Animations for 2D, 3D, SVG, and HTML Previews
    ========================================================================== */
 
-/* 1. Pure CSS 3D Spatial Rotation & Tumble */
-@keyframes genlayer3DTumble {
-  0% {
-    transform: perspective(600px) rotateX(20deg) rotateY(0deg) rotateZ(0deg);
-  }
-  50% {
-    transform: perspective(600px) rotateX(25deg) rotateY(180deg) rotateZ(12deg);
-  }
-  100% {
-    transform: perspective(600px) rotateX(20deg) rotateY(360deg) rotateZ(0deg);
-  }
-}
-
-/* 2. 3D Orbital Ring Counter-Rotation */
-@keyframes genlayer3DOrbitRotate {
+/* 1. Continuous 360 Degree Rotation (Clockwise) */
+@keyframes genlayerSpin {
   0% {
     transform: rotate(0deg);
-    stroke-dasharray: 190 70;
-    stroke-dashoffset: 0;
   }
   100% {
     transform: rotate(360deg);
-    stroke-dasharray: 190 70;
-    stroke-dashoffset: -260;
   }
 }
 
-/* 3. 3D Crystal Multi-Depth Floating */
-@keyframes genlayerCrystalFloat {
+/* 2. Counter Rotation (Counter-Clockwise) */
+@keyframes genlayerSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* 3. Emblem Pulse & Glow Effect */
+@keyframes genlayerPulse {
   0%, 100% {
-    transform: perspective(500px) rotateY(-15deg) translateY(0px);
+    transform: scale(0.92);
+    opacity: 0.85;
   }
   50% {
-    transform: perspective(500px) rotateY(20deg) translateY(-4px);
+    transform: scale(1.1);
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.9));
   }
 }
 
-/* --- 3D Spinner CSS Classes --- */
+/* 4. Pure CSS 3D Spatial Tumble */
+@keyframes genlayer3DTumble {
+  0% {
+    transform: perspective(600px) rotateX(20deg) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(600px) rotateX(25deg) rotateY(180deg);
+  }
+  100% {
+    transform: perspective(600px) rotateX(20deg) rotateY(360deg);
+  }
+}
+
+/* 5. Dash Shift Sweep */
+@keyframes genlayerDash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -300;
+  }
+}
+
+/* ==========================================================================
+   CSS CLASSES & SELECTORS
+   ========================================================================== */
+
+/* Outer Orbit Rings */
+.genlayer-orbit-ring,
+.genlayer-3d-orbit,
+.spinner-outer-ring {
+  transform-origin: 50px 50px;
+  animation: genlayerSpin 1.3s linear infinite !important;
+  stroke-dasharray: 190 70;
+}
+
+.spinner-dashed-ring {
+  transform-origin: 50px 50px;
+  animation: genlayerSpinReverse 2.5s linear infinite !important;
+}
+
+/* GenLayer Logo Emblem Core */
+.genlayer-emblem-core,
+.genlayer-logo-spinner g {
+  transform-origin: 50px 50px;
+  animation: genlayerPulse 1.6s ease-in-out infinite !important;
+}
+
+/* Spinning Emblem Variant */
+.spinning-emblem {
+  transform-origin: 50px 50px;
+  animation: genlayerSpin 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+/* 3D Scene Classes */
 .genlayer-3d-spinner {
   transform-origin: center;
   perspective: 600px;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 
-.genlayer-3d-spinner .genlayer-3d-scene {
+.genlayer-3d-scene {
   transform-origin: 50px 50px;
   transform-style: preserve-3d;
-  animation: genlayer3DTumble 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.genlayer-3d-spinner .genlayer-3d-orbit {
-  transform-origin: 50px 50px;
-  animation: genlayer3DOrbitRotate 1.4s linear infinite;
+  animation: genlayer3DTumble 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }
 
 .genlayer-3d-crystal .crystal-scene {
   transform-origin: 50px 50px;
-  transform-style: preserve-3d;
-  animation: genlayerCrystalFloat 2.8s ease-in-out infinite;
+  animation: genlayerSpin 4s linear infinite !important;
 }

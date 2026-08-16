@@ -1,37 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" class="genlayer-logo-spinner" role="status" aria-label="Loading GenLayer...">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" role="status" aria-label="Loading GenLayer...">
   <defs>
-    <linearGradient id="genlayerExactLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="svgGenLayerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#6366F1" />
       <stop offset="50%" stop-color="#A855F7" />
       <stop offset="100%" stop-color="#EC4899" />
     </linearGradient>
     <style>
-      @keyframes genlayerOrbitRotate {
+      @keyframes svgSpin {
         0% { transform: rotate(0deg); }
         100% { transform: rotate(360deg); }
       }
-      @keyframes genlayerEmblemPulse {
+      @keyframes svgPulse {
         0%, 100% { transform: scale(0.92); opacity: 0.85; }
-        50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.8)); }
+        50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8)); }
       }
-      .genlayer-orbit-ring {
+      .svg-orbit-ring {
         transform-origin: 50px 50px;
-        animation: genlayerOrbitRotate 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        animation: svgSpin 1.3s linear infinite;
         stroke-dasharray: 190 70;
       }
-      .genlayer-emblem-core {
+      .svg-emblem-core {
         transform-origin: 50px 50px;
-        animation: genlayerEmblemPulse 1.6s ease-in-out infinite;
+        animation: svgPulse 1.6s ease-in-out infinite;
       }
     </style>
   </defs>
 
-  <!-- Outer Orbital Ring -->
-  <circle cx="50" cy="50" r="44" stroke="currentColor" opacity="0.12" stroke-width="5" fill="none" />
-  <circle class="genlayer-orbit-ring" cx="50" cy="50" r="44" stroke="url(#genlayerExactLogoGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+  <!-- Background Track -->
+  <circle cx="50" cy="50" r="44" stroke="#6366F1" opacity="0.15" stroke-width="5" fill="none" />
 
-  <!-- Exact GenLayer Logo Symbol (Left & Right Wings with Vertical Split & Inner Cavity) -->
-  <g class="genlayer-emblem-core" fill="url(#genlayerExactLogoGrad)">
+  <!-- Animated Outer Orbiting Ring -->
+  <circle class="svg-orbit-ring" cx="50" cy="50" r="44" stroke="url(#svgGenLayerGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+
+  <!-- Animated GenLayer Emblem Core Logo -->
+  <g class="svg-emblem-core" fill="url(#svgGenLayerGrad)">
     <!-- Left Wing -->
     <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
     <!-- Right Wing -->

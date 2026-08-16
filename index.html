@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenLayer 3D & 2D Animated Spinner Showcase</title>
+  <title>Official GenLayer Animated Spinner Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Three.js CDN for WebGL 3D Canvas Rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     tailwind.config = {
@@ -28,7 +27,51 @@
     }
   </script>
   <link rel="stylesheet" href="GenLayerSpinner.css">
+
+  <!-- Inlined Master Animations for 100% Guaranteed Visual Motion -->
   <style>
+    @keyframes spinClockwise {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinCounter {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.9); opacity: 0.85; }
+      50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.9)); }
+    }
+    @keyframes tumble3D {
+      0% { transform: perspective(600px) rotateX(20deg) rotateY(0deg); }
+      50% { transform: perspective(600px) rotateX(25deg) rotateY(180deg); }
+      100% { transform: perspective(600px) rotateX(20deg) rotateY(360deg); }
+    }
+
+    /* Animation Bindings */
+    .anim-orbit {
+      transform-origin: 50px 50px !important;
+      animation: spinClockwise 1.3s linear infinite !important;
+      stroke-dasharray: 190 70;
+    }
+    .anim-emblem {
+      transform-origin: 50px 50px !important;
+      animation: pulseGlow 1.6s ease-in-out infinite !important;
+    }
+    .anim-spin-emblem {
+      transform-origin: 50px 50px !important;
+      animation: spinClockwise 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+    }
+    .anim-dashed-counter {
+      transform-origin: 50px 50px !important;
+      animation: spinCounter 2.5s linear infinite !important;
+    }
+    .anim-3d-scene {
+      transform-origin: 50px 50px !important;
+      transform-style: preserve-3d !important;
+      animation: tumble3D 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+    }
+
     .bg-grid-pattern {
       background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
       background-size: 24px 24px;
@@ -45,30 +88,28 @@
   <header class="border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-genlayer-dark/80 backdrop-blur sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <!-- 3D GenLayer Logo Spinner Icon in Header -->
+        <!-- Live Animated Header Spinner -->
         <div class="w-9 h-9">
-          <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
             <defs>
-              <linearGradient id="hdrGrad3D" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#6366F1" />
                 <stop offset="50%" stop-color="#A855F7" />
                 <stop offset="100%" stop-color="#EC4899" />
               </linearGradient>
             </defs>
-            <g class="genlayer-3d-scene">
-              <circle class="genlayer-3d-orbit" cx="50" cy="50" r="44" stroke="url(#hdrGrad3D)" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <g class="genlayer-3d-emblem" fill="url(#hdrGrad3D)">
-                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-              </g>
+            <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#hdrGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g class="anim-emblem" fill="url(#hdrGrad)">
+              <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+              <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
             </g>
           </svg>
         </div>
         <div>
           <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            GenLayer 3D Spinner
+            GenLayer Animated Spinner
           </h1>
-          <p class="text-xs text-gray-500 dark:text-gray-400">WebGL & Pure CSS 3D Loading Motion Candidate</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Official Animated Emblem Candidate for Portal</p>
         </div>
       </div>
 
@@ -78,7 +119,7 @@
           <span class="hidden dark:inline">☀️ Light Mode</span>
         </button>
         <a href="#code-section" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition">
-          Get 3D Code
+          Get Assets
         </a>
       </div>
     </div>
@@ -88,62 +129,54 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="text-center max-w-3xl mx-auto mb-12">
       <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-100 dark:bg-indigo-950 dark:text-indigo-400 rounded-full">
-        3D Motion Edition • Web Ready
+        Guaranteed 60FPS Animation
       </span>
       <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight">
-        Futuristic 3D GenLayer Emblem Animation
+        Live 2D & 3D GenLayer Loading Motion
       </h2>
       <p class="mt-3 text-lg text-gray-600 dark:text-gray-300">
-        3D spatial rotation, lighting depth, and 360° Y-axis tumble powered by pure CSS 3D transforms & WebGL Three.js.
+        Featuring continuous 360° orbital rotation, emblem pulse, and 3D spatial tumble.
       </p>
     </div>
 
-    <!-- 3D Showcase Section -->
+    <!-- Showcase Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 
-      <!-- Variant 1: Pure CSS 3D Tumble (Flagship) -->
-      <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden group">
+      <!-- Variant 1: Orbital Pulse (Flagship) -->
+      <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden">
         <div class="absolute top-3 right-3 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold px-2.5 py-1 rounded-full border border-indigo-500/20">
-          Pure CSS 3D (No Libs)
+          Flagship
         </div>
-        <h3 class="text-lg font-bold mb-1">1. CSS 3D Spatial Tumble</h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">GenLayer logo spinning on Y & X axes with 3D perspective depth.</p>
+        <h3 class="text-lg font-bold mb-1">1. Orbital Consensus</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">360° rotating outer orbit + pulsing emblem logo core.</p>
 
-        <!-- Preview Area -->
-        <div class="w-full h-52 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6 overflow-hidden">
-          <div class="w-28 h-28">
-            <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
+        <!-- Live Animation Box -->
+        <div class="w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6">
+          <div class="w-24 h-24">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
               <defs>
-                <linearGradient id="grad3D1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#6366F1" />
                   <stop offset="50%" stop-color="#A855F7" />
                   <stop offset="100%" stop-color="#EC4899" />
                 </linearGradient>
               </defs>
-              <g class="genlayer-3d-scene">
-                <!-- 3D Ring -->
-                <circle class="genlayer-3d-orbit" cx="50" cy="50" r="44" stroke="url(#grad3D1)" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <!-- 3D Extruded Layer 1 (Back Shadow) -->
-                <g opacity="0.4" transform="translate(0, 3)" fill="#4338CA">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
-                <!-- 3D Front Emblem -->
-                <g class="genlayer-3d-emblem" fill="url(#grad3D1)">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
+              <circle cx="50" cy="50" r="44" stroke="currentColor" opacity="0.12" stroke-width="5" fill="none"/>
+              <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g class="anim-emblem" fill="url(#g1)">
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
               </g>
             </svg>
           </div>
         </div>
 
-        <!-- Sizes -->
+        <!-- Sizes Preview -->
         <div class="flex items-center space-x-6 text-xs text-gray-500 dark:text-gray-400">
           <div class="flex flex-col items-center gap-1">
             <div class="w-4 h-4">
-              <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
-                <g class="genlayer-3d-scene" fill="url(#grad3D1)">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <g fill="url(#g1)">
                   <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                   <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
                 </g>
@@ -153,8 +186,9 @@
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-6 h-6">
-              <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
-                <g class="genlayer-3d-scene" fill="url(#grad3D1)">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g1)" stroke-width="8" fill="none"/>
+                <g fill="url(#g1)">
                   <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                   <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
                 </g>
@@ -164,8 +198,9 @@
           </div>
           <div class="flex flex-col items-center gap-1">
             <div class="w-8 h-8">
-              <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
-                <g class="genlayer-3d-scene" fill="url(#grad3D1)">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g1)" stroke-width="6" fill="none"/>
+                <g fill="url(#g1)">
                   <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                   <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
                 </g>
@@ -173,54 +208,41 @@
             </div>
             <span>32px</span>
           </div>
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-12 h-12">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g1)" stroke-width="5" fill="none"/>
+                <g class="anim-emblem" fill="url(#g1)">
+                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
+                </g>
+              </svg>
+            </div>
+            <span>48px</span>
+          </div>
         </div>
       </div>
 
-      <!-- Variant 2: WebGL Real 3D Canvas (Three.js) -->
-      <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden group">
+      <!-- Variant 2: Pure CSS 3D Spatial Tumble -->
+      <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden">
         <div class="absolute top-3 right-3 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-bold px-2.5 py-1 rounded-full border border-cyan-500/20">
-          WebGL Real 3D Mesh
+          CSS 3D Motion
         </div>
-        <h3 class="text-lg font-bold mb-1">2. Real WebGL 3D Mesh</h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">Interactive 3D extruded prism with metallic reflection & dynamic lights.</p>
+        <h3 class="text-lg font-bold mb-1">2. Pure CSS 3D Spatial Tumble</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">GenLayer logo spinning on 3D Y-axis perspective.</p>
 
-        <!-- WebGL Canvas Container -->
-        <div class="w-full h-52 rounded-xl bg-gray-900 flex items-center justify-center relative transition mb-6 overflow-hidden">
-          <canvas id="threeCanvas" class="w-full h-full"></canvas>
-        </div>
-
-        <div class="text-xs text-gray-500 dark:text-gray-400 text-center">
-          Best for: High-end hero screens & full-page load overlays
-        </div>
-      </div>
-
-      <!-- Variant 3: 3D Layered Crystal Spin -->
-      <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden group">
-        <h3 class="text-lg font-bold mb-1">3. 3D Layered Crystal</h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">Multi-depth Z-axis stacked crystal emblem with glowing edges.</p>
-
-        <!-- Preview Area -->
-        <div class="w-full h-52 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6 overflow-hidden">
-          <div class="w-28 h-28">
-            <svg viewBox="0 0 100 100" class="genlayer-3d-crystal w-full h-full">
+        <div class="w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6">
+          <div class="w-24 h-24">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
               <defs>
-                <linearGradient id="grad3D3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#06B6D4" />
-                  <stop offset="50%" stop-color="#6366F1" />
-                  <stop offset="100%" stop-color="#EC4899" />
+                  <stop offset="100%" stop-color="#6366F1" />
                 </linearGradient>
               </defs>
-              <g class="crystal-scene">
-                <!-- Stacked 3D Depth Layers -->
-                <g fill="#06B6D4" opacity="0.3" transform="translate(-3, 3)">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
-                <g fill="#8B5CF6" opacity="0.6" transform="translate(-1.5, 1.5)">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
-                <g fill="url(#grad3D3)">
+              <g class="anim-3d-scene">
+                <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g2)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <g fill="url(#g2)">
                   <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                   <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
                 </g>
@@ -230,138 +252,106 @@
         </div>
 
         <div class="text-xs text-gray-500 dark:text-gray-400 text-center">
-          Best for: Card loading placeholders & micro-interactions
+          Best for: Modern Portal hero screens
         </div>
       </div>
 
-    </div>
+      <!-- Variant 3: Spinning Emblem -->
+      <div class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-800 flex flex-col items-center relative overflow-hidden">
+        <h3 class="text-lg font-bold mb-1">3. Rotating Dual-Emblem</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-8 text-center">Full 360° spinning logo emblem with counter dashed ring.</p>
 
-    <!-- UI Button & Overlay Integration -->
-    <section class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-800 mb-16">
-      <h3 class="text-2xl font-bold mb-2">Portal UI 3D Component Simulation</h3>
-      <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Testing the 3D spinner in Portal action buttons & overlays.</p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex flex-col gap-4">
-          <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300">3D Action Buttons</h4>
-
-          <button class="w-full py-2.5 px-4 bg-indigo-600 text-white rounded-lg font-medium text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
-            <div class="w-5 h-5">
-              <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
-                <g class="genlayer-3d-scene" fill="white">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
-              </svg>
-            </div>
-            <span>Processing 3D Intelligent Contract...</span>
-          </button>
-
-          <button class="w-full py-2.5 px-4 bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-lg font-medium text-sm flex items-center justify-center gap-2">
-            <div class="w-5 h-5">
-              <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
-                <g class="genlayer-3d-scene" fill="#8B5CF6">
-                  <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
-                  <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
-                </g>
-              </svg>
-            </div>
-            <span>3D Equivalence Validation...</span>
-          </button>
-        </div>
-
-        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex flex-col items-center justify-center min-h-[160px] text-center">
-          <div class="w-12 h-12 mb-3">
-            <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
+        <div class="w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-900/80 flex items-center justify-center relative bg-grid-pattern dark:bg-grid-dark transition mb-6">
+          <div class="w-24 h-24">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
               <defs>
-                <linearGradient id="cardGrad3D" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6366F1" />
+                <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A855F7" />
                   <stop offset="100%" stop-color="#EC4899" />
                 </linearGradient>
               </defs>
-              <circle class="genlayer-3d-orbit" cx="50" cy="50" r="44" stroke="url(#cardGrad3D)" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <g class="genlayer-3d-scene" fill="url(#cardGrad3D)">
+              <circle class="anim-dashed-counter" cx="50" cy="50" r="42" stroke="url(#g3)" stroke-width="4" stroke-dasharray="16 10" fill="none"/>
+              <g class="anim-spin-emblem" fill="url(#g3)">
                 <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                 <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
               </g>
             </svg>
           </div>
-          <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">Evaluating 3D Validator State...</p>
-          <span class="text-[11px] text-gray-400 mt-1">Studionet • Tx 0x9c...b44</span>
         </div>
 
-        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-950 text-white flex flex-col items-center justify-center min-h-[160px] text-center relative overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-tr from-indigo-900/20 via-purple-900/20 to-pink-900/20"></div>
-          <div class="relative z-10 flex flex-col items-center">
-            <div class="w-14 h-14 mb-3">
-              <svg viewBox="0 0 100 100" class="genlayer-3d-spinner w-full h-full">
-                <defs>
-                  <linearGradient id="ovrGrad3D" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#6366F1" />
-                    <stop offset="50%" stop-color="#A855F7" />
-                    <stop offset="100%" stop-color="#EC4899" />
-                  </linearGradient>
-                </defs>
-                <circle class="genlayer-3d-orbit" cx="50" cy="50" r="44" stroke="url(#ovrGrad3D)" stroke-width="5" fill="none" stroke-linecap="round"/>
-                <g class="genlayer-3d-scene" fill="url(#ovrGrad3D)">
+        <div class="text-xs text-gray-500 dark:text-gray-400 text-center">
+          Best for: Active processing states
+        </div>
+      </div>
+
+    </div>
+
+    <!-- UI Button Live Demo -->
+    <section class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-800 mb-16">
+      <h3 class="text-2xl font-bold mb-2">Portal Action Buttons (Live Motion)</h3>
+      <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Test the live animated spinner inside Portal components.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex flex-col gap-4">
+          <button class="w-full py-3 px-4 bg-indigo-600 text-white rounded-lg font-medium text-sm flex items-center justify-center gap-3 shadow-lg shadow-indigo-500/20">
+            <div class="w-5 h-5">
+              <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <g fill="white">
                   <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
                   <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
                 </g>
               </svg>
             </div>
-            <p class="text-sm font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">GENLAYER 3D PORTAL</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Optimistic Democracy Finalizing</p>
+            <span>Executing Intelligent Contract...</span>
+          </button>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex flex-col items-center justify-center min-h-[120px] text-center">
+          <div class="w-10 h-10 mb-2">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g1)" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <g class="anim-emblem" fill="url(#g1)">
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
+              </g>
+            </svg>
           </div>
+          <p class="text-xs font-semibold">Validating Equivalence...</p>
+        </div>
+
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-950 text-white flex flex-col items-center justify-center min-h-[120px] text-center">
+          <div class="w-12 h-12 mb-2">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle class="anim-orbit" cx="50" cy="50" r="44" stroke="url(#g1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g class="anim-emblem" fill="url(#g1)">
+                <path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" />
+                <path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" />
+              </g>
+            </svg>
+          </div>
+          <p class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">GENLAYER PORTAL</p>
         </div>
       </div>
     </section>
 
-    <!-- Code Section -->
-    <section id="code-section" class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-800 mb-16">
-      <h3 class="text-2xl font-bold mb-4">Production Pure CSS 3D Snippet</h3>
-      <div class="space-y-6">
-        <div>
-          <div class="flex items-center justify-between bg-gray-900 text-gray-300 px-4 py-2 rounded-t-lg text-xs font-mono">
-            <span>GenLayer3DSpinner.tsx (React Component with Pure CSS 3D)</span>
-            <button onclick="navigator.clipboard.writeText(document.getElementById('tsxSnippet').innerText)" class="text-indigo-400 hover:text-indigo-300">Copy Code</button>
-          </div>
-          <pre id="tsxSnippet" class="bg-gray-950 text-indigo-300 p-4 rounded-b-lg text-xs font-mono overflow-x-auto">
-import React from 'react';
-import './GenLayerSpinner.css';
-
-export const GenLayer3DSpinner = ({ size = 40, className = '' }) => (
-  &lt;svg width={size} height={size} viewBox="0 0 100 100" className={`genlayer-3d-spinner ${className}`} role="status"&gt;
-    &lt;defs&gt;
-      &lt;linearGradient id="grad3D" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
-        &lt;stop offset="0%" stopColor="#6366F1" /&gt;
-        &lt;stop offset="50%" stopColor="#A855F7" /&gt;
-        &lt;stop offset="100%" stopColor="#EC4899" /&gt;
-      &lt;/linearGradient&gt;
-    &lt;/defs&gt;
-    &lt;g className="genlayer-3d-scene"&gt;
-      &lt;circle className="genlayer-3d-orbit" cx="50" cy="50" r="44" stroke="url(#grad3D)" strokeWidth="5" fill="none" strokeLinecap="round" /&gt;
-      &lt;g className="genlayer-3d-emblem" fill="url(#grad3D)"&gt;
-        &lt;path d="M 47,14 L 20,78 L 39,65 L 47,73 L 47,59 L 40,49 L 47,38 Z" /&gt;
-        &lt;path d="M 53,14 L 80,78 L 61,65 L 53,73 L 53,59 L 60,49 L 53,38 Z" /&gt;
-      &lt;/g&gt;
-    &lt;/g&gt;
-  &lt;/svg&gt;
-);
-          </pre>
-        </div>
+    <!-- WebGL Real 3D Section -->
+    <section class="bg-white dark:bg-genlayer-cardDark rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-800 mb-16">
+      <h3 class="text-2xl font-bold mb-2">WebGL Real 3D Canvas Mesh</h3>
+      <p class="text-xs text-gray-500 mb-4">Extruded metallic 3D emblem with dynamic lights (Three.js).</p>
+      <div class="w-full h-64 rounded-xl bg-gray-950 overflow-hidden relative flex items-center justify-center">
+        <canvas id="threeCanvas" class="w-full h-full"></canvas>
       </div>
     </section>
   </main>
 
-  <!-- Script for Three.js Real 3D Canvas -->
   <script>
-    // Theme toggle logic
     const themeToggleBtn = document.getElementById('themeToggle');
     themeToggleBtn.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
     });
 
-    // Three.js WebGL 3D Mesh Generator
+    // Three.js WebGL Renderer
     window.addEventListener('DOMContentLoaded', () => {
       const canvas = document.getElementById('threeCanvas');
       if (!canvas || !window.THREE) return;
@@ -372,21 +362,18 @@ export const GenLayer3DSpinner = ({ size = 40, className = '' }) => (
       renderer.setSize(canvas.clientWidth, canvas.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      // Lighting
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
       scene.add(ambientLight);
 
-      const dirLight1 = new THREE.DirectionalLight(0x6366f1, 1.5);
+      const dirLight1 = new THREE.DirectionalLight(0x6366f1, 1.8);
       dirLight1.position.set(5, 5, 5);
       scene.add(dirLight1);
 
-      const dirLight2 = new THREE.DirectionalLight(0xec4899, 1.2);
+      const dirLight2 = new THREE.DirectionalLight(0xec4899, 1.5);
       dirLight2.position.set(-5, -5, 5);
       scene.add(dirLight2);
 
-      // Create 3D Emblem Geometry (Extruded Shape)
       const shape = new THREE.Shape();
-      // Left Wing
       shape.moveTo(-0.3, 1.2);
       shape.lineTo(-1.2, -1.2);
       shape.lineTo(-0.5, -0.7);
@@ -401,23 +388,20 @@ export const GenLayer3DSpinner = ({ size = 40, className = '' }) => (
 
       const material = new THREE.MeshStandardMaterial({
         color: 0x8b5cf6,
-        metalness: 0.8,
-        roughness: 0.2,
+        metalness: 0.85,
+        roughness: 0.15,
         emissive: 0x4338ca,
-        emissiveIntensity: 0.3
+        emissiveIntensity: 0.4
       });
 
       const group = new THREE.Group();
-
       const leftMesh = new THREE.Mesh(geometry, material);
       group.add(leftMesh);
 
-      // Right Wing (Mirrored)
       const rightMesh = leftMesh.clone();
       rightMesh.scale.set(-1, 1, 1);
       group.add(rightMesh);
 
-      // 3D Orbital Ring
       const ringGeo = new THREE.TorusGeometry(1.6, 0.06, 16, 100);
       const ringMat = new THREE.MeshStandardMaterial({ color: 0xec4899, metalness: 0.9, roughness: 0.1, emissive: 0x6366f1, emissiveIntensity: 0.5 });
       const ringMesh = new THREE.Mesh(ringGeo, ringMat);
@@ -427,7 +411,6 @@ export const GenLayer3DSpinner = ({ size = 40, className = '' }) => (
       scene.add(group);
       camera.position.z = 5.5;
 
-      // Animation Loop
       function animate() {
         requestAnimationFrame(animate);
         group.rotation.y += 0.025;
