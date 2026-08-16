@@ -1,5 +1,6 @@
 /* ==========================================================================
    Official GenLayer Symbol Animated Spinner Stylesheet
+   Dual Light Mode & Dark Mode Support
    ========================================================================== */
 
 /* 1. Official Polygon Laser Vector Path Tracing */
@@ -12,39 +13,47 @@
   }
 }
 
-/* 2. Official Symbol Micro Breathing Pulse */
-@keyframes officialPulse {
+/* 2. Dark Mode Symbol Pulse (White Glow) */
+@keyframes officialPulseDark {
   0%, 100% {
     opacity: 0.85;
     transform: scale(0.96);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
   }
   50% {
     opacity: 1;
-    transform: scale(1.03);
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
   }
 }
 
-/* 3. Orbit Rotation (r=72 Enclosing Ring) */
-@keyframes officialOrbit {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+/* 3. Light Mode Symbol Pulse (Subtle Dark Shadow) */
+@keyframes officialPulseLight {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.15));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+  }
 }
 
-/* --- Official Classes --- */
+/* --- Classes --- */
 .official-laser {
   stroke-dasharray: 120 280;
   animation: officialLaserTrace 1.6s linear infinite !important;
   transform-origin: 48.88px 45.96px;
 }
 
-.official-core {
+.official-core-dark {
   transform-origin: 48.88px 45.96px;
-  animation: officialPulse 2s ease-in-out infinite !important;
+  animation: officialPulseDark 2s ease-in-out infinite !important;
 }
 
-.official-orbit-ring {
+.official-core-light {
   transform-origin: 48.88px 45.96px;
-  animation: officialOrbit 1.4s linear infinite !important;
-  stroke-dasharray: 230 110;
+  animation: officialPulseLight 2s ease-in-out infinite !important;
 }
