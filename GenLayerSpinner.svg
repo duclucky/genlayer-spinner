@@ -21,10 +21,9 @@
     </filter>
 
     <style>
-      /* Phase 1: Laser Light Runs ALL THE WAY First (0% - 40%), then pauses (40% - 100%) */
-      @keyframes sequentialLaserTrace {
+      /* Pure Linear Unbroken Laser Trace */
+      @keyframes officialLaserTrace {
         0% { stroke-dashoffset: 400; }
-        40% { stroke-dashoffset: 0; }
         100% { stroke-dashoffset: 0; }
       }
       @keyframes rainbowHueShift {
@@ -32,105 +31,63 @@
         100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(213, 0, 249, 0.9)); }
       }
 
-      /* Phase 2: Left Wing STAYS STILL (0% - 45%), THEN Spins 360° (45% - 80%), THEN Settles (80% - 100%) */
-      @keyframes leftWingSequentialSpin {
-        0%, 45% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg);
-          opacity: 0.85;
-        }
-        62.5% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg);
-          opacity: 1;
-          filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
-        }
-        80% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
-          opacity: 0.9;
-        }
-        88%, 100% {
-          transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg);
-          opacity: 0.85;
-        }
+      /* Pure Linear Unbroken Center Diamond 360° Y-Spin (ZERO PAUSE) */
+      @keyframes centerDiamondYSpinPure {
+        0% { transform: perspective(600px) rotateY(0deg); }
+        50% { transform: perspective(600px) rotateY(180deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        100% { transform: perspective(600px) rotateY(360deg); }
       }
 
-      /* Phase 2: Right Wing STAYS STILL (0% - 45%), THEN Spins 360° (45% - 80%), THEN Settles (80% - 100%) */
-      @keyframes rightWingSequentialSpin {
-        0%, 45% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg);
-          opacity: 0.85;
-        }
-        62.5% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg);
-          opacity: 1;
-          filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
-        }
-        80% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
-          opacity: 0.9;
-        }
-        88%, 100% {
-          transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg);
-          opacity: 0.85;
-        }
+      /* Pure Linear Unbroken Left Wing 360° 3D Diagonal Axis Spin (ZERO PAUSE) */
+      @keyframes leftWingDiagonalSpinPure {
+        0% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 0deg); }
+        50% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 180deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        100% { transform: perspective(600px) rotate3d(-0.43, 0.90, 0.2, 360deg); }
       }
 
-      /* Phase 2: Center Diamond STAYS STILL (0% - 45%), THEN Spins 360° (45% - 80%), THEN Settles (80% - 100%) */
-      @keyframes centerDiamondSequentialSpinDark {
-        0%, 45% {
-          transform: perspective(600px) rotateY(0deg);
-          opacity: 0.85;
-        }
-        62.5% {
-          transform: perspective(600px) rotateY(180deg);
-          opacity: 1;
-          filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.95));
-        }
-        80% {
-          transform: perspective(600px) rotateY(360deg);
-          opacity: 0.9;
-        }
-        88%, 100% {
-          transform: perspective(600px) rotateY(360deg);
-          opacity: 0.85;
-        }
+      /* Pure Linear Unbroken Right Wing 360° 3D Diagonal Axis Spin (ZERO PAUSE) */
+      @keyframes rightWingDiagonalSpinPure {
+        0% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 0deg); }
+        50% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 180deg); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)); }
+        100% { transform: perspective(600px) rotate3d(0.43, 0.90, 0.2, 360deg); }
       }
 
       .official-laser-rainbow {
         stroke-dasharray: 120 280;
-        animation: sequentialLaserTrace 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite, rainbowHueShift 3.6s linear infinite;
+        animation: officialLaserTrace 2.4s linear infinite, rainbowHueShift 3.6s linear infinite;
         transform-origin: 48.88px 45.96px;
       }
       .official-left-wing {
         transform-origin: 22.13px 45.96px;
         transform-style: preserve-3d;
-        animation: leftWingSequentialSpin 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        animation: leftWingDiagonalSpinPure 2.4s linear infinite;
       }
       .official-right-wing {
         transform-origin: 75.63px 45.96px;
         transform-style: preserve-3d;
-        animation: rightWingSequentialSpin 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        animation: rightWingDiagonalSpinPure 2.4s linear infinite;
       }
       .official-center-diamond {
         transform-origin: 48.64px 55.7px;
         transform-style: preserve-3d;
-        animation: centerDiamondSequentialSpinDark 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        animation: centerDiamondYSpinPure 2.4s linear infinite;
       }
     </style>
   </defs>
 
-  <!-- Left Wing -->
+  <!-- Left Wing (Pure Unbroken Linear 360° Spin) -->
   <g class="official-left-wing">
     <polygon fill="#FFFFFF" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0 44.26 32.35" />
   </g>
 
-  <!-- Right Wing -->
+  <!-- Right Wing (Pure Unbroken Linear 360° Spin) -->
   <g class="official-right-wing">
     <polygon fill="#FFFFFF" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0 53.5 32.35" />
   </g>
 
-  <!-- Center Diamond Core -->
+  <!-- Center Diamond (Pure Unbroken Linear 360° Spin) -->
   <g class="official-center-diamond">
     <polygon fill="#FFFFFF" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
     <polygon fill="none" stroke="url(#rainbowLaserGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="official-laser-rainbow" points="48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92" />
